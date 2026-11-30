@@ -1,0 +1,27 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Visualiser le débat sous forme d'arbre
+    %% User story : En tant qu'utilisateur, je pouvoir créer un débat
+    %% ============================================================
+    autonumber
+
+    actor U as Utilisateur
+    participant FE as Frontend Angular
+    participant API as Serveur Spring Boot
+    participant DB as MySQL
+
+    %% ===== Ouverture du débat =====
+    U->>FE: Créer un débat
+    FE->>API: GET /threads/{threadId}/tree
+    API->>DB: Vérifie si le débat existe
+
+    alt Fil trouvé
+        API-->>FE: Erreur : Page existante
+        FE-->>U: Indique que le débat existe déjà
+    else Fil inexistant
+	API->>DB: Ajouter une ligne dans la table DEBATE
+        API-->>FE: 200 OK
+        FE-->>U: Affiche l'arbre
+    end
+
+

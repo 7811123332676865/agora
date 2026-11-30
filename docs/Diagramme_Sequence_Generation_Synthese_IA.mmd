@@ -1,0 +1,58 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Génération de la synthèse par l'IA (V1)
+    %% Cas d'utilisation : UC_SYNTH (Synthétiser le débat) — US-31
+    %% Acteur principal : IA (API externe)
+    %% Textes en français, noms de classes / méthodes / variables en anglais.
+    %%
+    %% Fonctionnement :
+    %% - Chaque fil a un timer de durée prédéfinie.
+    %% - Un nouveau commentaire sur le fil remet ce timer à zéro.
+    %% - Quand le timer arrive à son terme, l'IA synthétise la thread
+    %%   entière, la synthèse est inscrite en base, puis le timer repart.
+    %% ============================================================
+    autonumber
+
+    actor U as Utilisateur
+
+    box rgb(237, 235, 252) Serveur Spring Boot
+        participant PSVC as PostService
+        participant TIMER as SummaryScheduler<br/>(un timer par fil)
+        participant SVC as SummaryService
+        participant REPO as Repositories<br/>(Thread, Post, Summary)
+        participant DB as MySQL
+    end
+
+    participant IA as 🤖 API IA (externe)
+
+    loop Tant que le débat est ouvert
+
+        %% ===== Remise à zéro du timer =====
+        opt Un utilisateur publie un nouveau commentaire
+            U->>PSVC: Publie un commentaire sur le fil
+            PSVC-)TIMER: Événement « nouveau commentaire » (threadId)
+            TIMER->>TIMER: Remet le timer du fil à zéro
+        end
+
+        %% ===== Fin du timer : génération =====
+        TIMER->>TIMER: Timer écoulé
+        TIMER->>SVC: generateSummary(threadId)
+        SVC->>REPO: findThreadWithPostsAndArguments(threadId)
+        REPO->>DB: SELECT thread, posts, arguments
+        DB-->>REPO: Fil complet
+        REPO-->>SVC: Fil + arbre des posts et arguments
+        SVC->>SVC: Construit le prompt à partir<br/>de toute la thread
+        SVC->>IA: Demande de synthèse (prompt)
+
+        alt Erreur ou délai dépassé
+            IA-->>SVC: Erreur
+            SVC->>SVC: Journalise l'erreur,<br/>l'ancienne synthèse reste en base
+        else Synthèse générée
+            IA-->>SVC: Texte de la synthèse
+            SVC->>REPO: save(Summary : text, date, threadId)
+            REPO->>DB: INSERT summary
+            DB-->>REPO: OK
+        end
+
+        SVC-->>TIMER: Fin du traitement
+    end

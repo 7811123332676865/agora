@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agora · Topic (thème sombre) — règles d'éco-conception</title>
+<style>
+  /* Règle 3 : aucune police téléchargée, uniquement des polices système */
+  :root{
+    --bg:#0e1829; --bg-hero:#1a2944; --bg-comments:#0f1a2f;
+    --card:#17253f; --card-2:#1d2d4b; --line:#2b3c5c;
+    --text:#e8ebf1; --muted:#a2adc0; --gold:#d8a842; --gold-2:#e7bf63;
+    --rule:#3fd0c0; --rule-bg:rgba(63,208,192,.12); --ok:#6fcf86; --todo:#f0a35e; --err:#ff7a7a;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 var(--sans)}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .sc{font-family:var(--serif);font-variant:small-caps;letter-spacing:.06em}
+
+  /* ---------- Header ---------- */
+  header{height:82px;display:flex;align-items:center;gap:56px;padding:0 40px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+  .brand{display:flex;align-items:center;gap:22px;text-decoration:none}
+  .brand b{font-family:var(--serif);font-size:40px;letter-spacing:.12em;color:var(--gold-2);font-weight:600}
+  .search{flex:0 1 560px;position:relative}
+  .search form{display:flex;align-items:center;height:44px;border:1px solid #7f8aa0;border-radius:6px;background:#15223a}
+  .search input{flex:1;background:none;border:0;color:var(--text);font:inherit;padding:0 14px;outline:none;height:100%}
+  .search input::placeholder{color:var(--muted)}
+  .search form button{background:none;border:0;padding:0 14px;height:100%;color:var(--muted);display:flex;align-items:center}
+  .search form button:hover{color:var(--gold-2)}
+  .suggest{position:absolute;left:0;right:0;top:48px;background:var(--card-2);border:1px solid var(--line);border-radius:6px;list-style:none;margin:0;padding:4px 0;display:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .suggest li{padding:7px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+  .suggest li:hover,.suggest li[aria-selected=true]{background:#263a5e}
+  .suggest small{color:var(--muted)}
+  .suggest mark{background:none;color:var(--gold-2);font-weight:700}
+  .auth{margin-left:auto;display:flex;gap:12px}
+  .btn{height:44px;padding:0 22px;border-radius:6px;font-weight:600;border:1px solid var(--gold);background:none;color:var(--gold-2)}
+  .btn.fill{background:var(--gold);color:#1a1a1a}
+  .btn.sm{height:32px;padding:0 12px;font-size:13px}
+  .rules-toggle{height:44px;padding:0 16px;border-radius:6px;border:1px dashed var(--rule);background:var(--rule-bg);color:var(--rule);font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:248px minmax(0,1fr)}
+  aside.nav{border-right:1px solid var(--line);padding:24px 12px;min-height:calc(100vh - 82px)}
+  .nav a,.nav button.item{display:flex;align-items:center;gap:16px;padding:12px;border-radius:6px;text-decoration:none;font-weight:500;background:none;border:0;width:100%;text-align:left}
+  .nav a:hover,.nav button.item:hover{background:#18263f}
+  .nav svg{width:20px;height:20px;flex:none;color:var(--gold-2)}
+  .nav h3{font-size:13px;color:var(--muted);margin:16px 12px 6px;font-weight:600}
+  .nav .dot{width:22px;height:22px;border-radius:6px;background:#e9c97a;flex:none}
+  .nav hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+
+  .hero{background:var(--bg-hero);padding:36px 48px 28px;display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:40px;border-bottom:1px solid var(--line)}
+  .tags{display:flex;gap:8px;margin-bottom:12px}
+  .tag{font-size:12px;font-weight:700;padding:3px 12px;border-radius:5px;border:1px solid var(--line);color:var(--gold-2)}
+  .tag.f{background:#2a3c5f;border-color:#2a3c5f}
+  .title-row{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}
+  h1{font-family:var(--serif);font-variant:small-caps;letter-spacing:.05em;font-size:34px;line-height:1.3;margin:0;font-weight:600}
+  .title-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:10px}
+  .icon-btn{width:44px;height:44px;border-radius:6px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;letter-spacing:2px}
+  .meta{color:var(--muted);font-size:14px;margin:18px 0 12px}
+  .lead{font-size:17px;line-height:1.7;margin:0 0 20px}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ph{aspect-ratio:3/2;border:1px solid var(--line);border-radius:6px;background:#22345a;display:grid;place-items:center;color:var(--gold);position:relative}
+  .ph .fmt{position:absolute;left:8px;bottom:8px;font-size:11px;color:var(--muted);background:rgba(0,0,0,.35);padding:2px 6px;border-radius:4px}
+  .synth{margin-top:18px;border:1px solid var(--line);border-radius:8px;background:#172540;display:flex;align-items:center;gap:14px;padding:12px 20px}
+  .synth .sc{font-size:20px}
+  .synth .ai{font-size:12px;background:#2a3c5f;color:var(--gold-2);padding:3px 10px;border-radius:4px}
+  .synth .chev{margin-left:auto;color:var(--muted)}
+
+  .forum{border:1px solid var(--line);border-radius:10px;padding:20px;align-self:start;background:#16233c}
+  .forum small{font-size:12px;color:var(--muted)}
+  .forum h2{margin:2px 0;font-size:20px;font-weight:600}
+  .forum .slug{color:var(--muted);font-size:13px}
+  .forum .btn{width:100%;margin:18px 0}
+  .forum h4{font-size:16px;margin:0 0 12px;font-weight:600;border-top:1px solid var(--line);padding-top:16px}
+  .forum ol{margin:0;padding:0;list-style:none;counter-reset:r}
+  .forum li{counter-increment:r;display:flex;gap:16px;font-size:14px;margin-bottom:10px}
+  .forum li::before{content:counter(r);color:var(--gold-2);font-weight:700}
+
+  /* ---------- Commentaires ---------- */
+  .comments{background:var(--bg-comments);padding:36px 48px 60px}
+  .comments-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .comments-head h2{font-size:26px;margin:0;font-weight:600}
+  .comments-head p{margin:0;color:var(--muted);font-size:13px}
+  .pager{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--muted);font-size:13px}
+  .pager button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold-2);font-size:18px}
+  .pager button:disabled{opacity:.35;cursor:default}
+
+  .reply-form{display:flex;gap:14px;margin:20px 0 6px;align-items:flex-start}
+  .reply-form .field{flex:1}
+  .reply-form textarea{width:100%;height:48px;min-height:48px;resize:vertical;background:#15223a;border:1px solid #7f8aa0;border-radius:6px;color:var(--text);font:inherit;padding:12px 16px;outline:none}
+  .reply-form textarea:focus{border-color:var(--gold)}
+  .reply-form textarea[aria-invalid=true]{border-color:var(--err)}
+  .hint{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;min-height:18px}
+  .hint .err{color:var(--err)}
+  .hint .okmsg{color:var(--ok)}
+  .reply-form .btn{height:48px}
+
+  .threads{display:flex;gap:56px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 8px;scrollbar-width:thin;scrollbar-color:#2b3c5c transparent}
+  .thread{flex:0 0 340px;scroll-snap-align:start}
+  .c{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+  .c-head{display:flex;align-items:center;gap:10px;font-size:13px}
+  .av{width:24px;height:24px;border-radius:50%;background:#2c4069;display:grid;place-items:center;font-size:11px;font-weight:700}
+  .c-head b{font-weight:700}
+  .c-head time{margin-left:auto;color:var(--muted);font-size:12px}
+  .c p{font-size:14px;margin:12px 0}
+  .c-foot{display:flex;align-items:center;gap:8px}
+  .vote{width:28px;height:28px;border-radius:5px;border:1px solid #7f8aa0;background:none;font-size:10px;color:var(--gold-2)}
+  .score{font-weight:700;font-size:14px;margin-right:auto;margin-left:4px}
+  .more{width:32px;height:30px;border-radius:5px;border:1px solid #7f8aa0;background:none;font-weight:700;letter-spacing:1px}
+  .c-foot .btn{height:32px;padding:0 10px;font-size:13px}
+  .replies{margin:14px 0 0 20px;padding-left:20px;border-left:1px solid #42557a;display:flex;flex-direction:column;gap:14px}
+  .collapsed{display:flex;gap:14px;align-items:center;margin-left:-20px}
+  .collapsed::before{content:"";width:20px;border-top:1px solid #42557a}
+  .collapsed button{width:40px;height:40px;border-radius:50%;border:1px solid #7f8aa0;background:var(--bg-comments);font-weight:700;font-size:13px;color:var(--gold-2)}
+  .collapsed button:hover{border-color:var(--gold)}
+  .load-more{flex:0 0 220px;scroll-snap-align:start;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:20px;align-self:flex-start;min-height:180px}
+  .load-more .btn{margin-top:10px}
+  .skeleton{flex:0 0 340px;border-radius:8px;height:180px;background:linear-gradient(90deg,#16233c 25%,#1f3050 50%,#16233c 75%);background-size:200% 100%;animation:sk 1.2s infinite}
+  @keyframes sk{to{background-position:-200% 0}}
+
+  footer{border-top:1px solid var(--line);padding:22px 40px;display:flex;gap:28px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--text)}
+
+  /* ---------- Annotations des règles ---------- */
+  .rt{position:relative}
+  button.pin{display:none;position:absolute;z-index:15;width:26px;height:26px;border-radius:50%;background:var(--rule);color:#05201d;font:700 13px/26px var(--sans);text-align:center;border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(63,208,192,.35);cursor:pointer;padding:0}
+  button.pin:hover{transform:scale(1.15)}
+  body.show-rules button.pin{display:block}
+  body.show-rules .rt{outline:1px dashed rgba(63,208,192,.55);outline-offset:4px;border-radius:6px}
+  body.show-rules .rt.hl{outline:2px solid var(--rule);background-color:var(--rule-bg)}
+  .note{display:none;font-size:12px;color:var(--rule);margin-top:6px}
+  body.show-rules .note{display:block}
+
+  .drawer{position:fixed;top:82px;right:0;bottom:0;width:340px;background:#0b1424;border-left:1px solid var(--rule);z-index:30;transform:translateX(100%);transition:transform .25s;overflow-y:auto;padding:22px 22px 40px}
+  body.show-rules .drawer{transform:none}
+  body.show-rules main,body.show-rules footer{margin-right:340px}
+  .drawer h2{margin:0 0 4px;font-size:20px;color:var(--rule);font-weight:600}
+  .drawer > p{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .rule{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px;cursor:pointer;transition:border-color .15s}
+  .rule:hover,.rule.hl{border-color:var(--rule);background:var(--rule-bg)}
+  .rule header{all:unset;display:flex;align-items:center;gap:10px}
+  .rule .n{width:24px;height:24px;border-radius:50%;background:var(--rule);color:#05201d;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+  .rule h3{margin:0;font-size:15px}
+  .status{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+  .status.todo{color:var(--todo);border:1px solid var(--todo)}
+  .status.ok{color:var(--ok);border:1px solid var(--ok)}
+  .status.impl{color:var(--gold-2);border:1px solid var(--gold-2)}
+  .rule dl{margin:10px 0 0;font-size:13px}
+  .rule dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:6px}
+  .rule dd{margin:2px 0 0}
+  .rule code{font-size:12px;background:#17253f;padding:1px 5px;border-radius:4px;color:var(--rule)}
+
+  /* Règle 4 : flèches sur PC, défilement tactile sur mobile */
+  @media (max-width:820px){
+    header{gap:12px;padding:0 14px}
+    .brand b,.auth .btn{display:none}
+    .brand svg{width:64px}
+    .layout{grid-template-columns:minmax(0,1fr)}
+    header .search{flex:1;min-width:0}
+    .title-row{flex-direction:column}
+    .title-actions{flex-direction:row;margin-top:0}
+    h1{font-size:26px}
+    aside.nav{display:none}
+    .hero{grid-template-columns:minmax(0,1fr);padding:24px 16px}
+    .comments{padding:24px 16px}
+    .pager{display:none}
+    .thread{flex-basis:86vw}
+    .drawer{width:100%}
+    body.show-rules main{margin-right:0}
+  }
+</style>
+</head>
+<body class="show-rules">
+
+<header>
+  <a class="brand rt" data-rule="5" href="#" aria-label="Agora, accueil">
+    <svg width="112" height="68" viewBox="0 0 112 68" aria-hidden="true">
+      <g fill="none" stroke="#d8a842" stroke-width="3">
+        <path d="M6 66 A50 50 0 0 1 106 66"/><path d="M16 66 A40 40 0 0 1 96 66"/><path d="M26 66 A30 30 0 0 1 86 66"/>
+      </g>
+      <path d="M40 66 V30 L46 18 L52 26 H60 L66 18 L72 30 V66 Z" fill="#e7bf63"/>
+      <circle cx="49" cy="34" r="5" fill="#fff"/><circle cx="63" cy="34" r="5" fill="#fff"/>
+      <circle cx="49" cy="34" r="2.2" fill="#1a1a1a"/><circle cx="63" cy="34" r="2.2" fill="#1a1a1a"/>
+      <path d="M53 40 L56 45 L59 40 Z" fill="#b5822a"/>
+    </svg>
+    <b>AGORA</b>
+  </a>
+
+  <div class="search rt" data-rule="1">
+    <form id="searchForm" role="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Rechercher sur Agora" aria-label="Rechercher sur Agora"
+             aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+      <button type="submit" aria-label="Lancer la recherche">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      </button>
+    </form>
+    <ul class="suggest" id="suggest" role="listbox"></ul>
+  </div>
+
+  <div class="auth">
+    <button class="rules-toggle" id="rulesToggle" aria-pressed="true" aria-controls="drawer">◎ Règles (7)</button>
+    <button class="btn">Connexion</button>
+    <button class="btn fill">Inscription</button>
+  </div>
+</header>
+
+<main>
+<div class="layout">
+  <aside class="nav rt" data-rule="5" aria-label="Navigation principale">
+    <button class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Replier</button>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10H3z"/></svg>Accueil</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg>Forums populaires</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Forums d'actualité</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Épinglés / favoris</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12v9H8l-4 4zM20 9v11l-4-3h-6"/></svg>Mes débats</a>
+    <h3>Mes forums épinglés</h3>
+    <a href="#"><span class="dot"></span>Société &amp; débats</a>
+    <a href="#"><span class="dot"></span>Patrimoine de la Loire</a>
+    <a href="#"><span class="dot" style="background:#d8a842"></span>Histoire</a>
+    <hr>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Paramètres</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Thème clair</a>
+    <p class="note">Logo, icônes, CSS et JS versionnés : servis depuis le cache du navigateur pendant la durée choisie.</p>
+  </aside>
+
+  <div>
+    <section class="hero">
+      <article>
+        <div class="tags"><span class="tag f">Société</span><span class="tag">Avis tranchés</span></div>
+        <div class="title-row">
+          <h1 class="rt" data-rule="3">Le vote obligatoire renforcerait-il la démocratie&nbsp;?</h1>
+          <div class="title-actions">
+            <button class="icon-btn" aria-label="Plus d'actions">···</button>
+            <button class="btn">⤴ Partager</button>
+          </div>
+        </div>
+        <p class="meta">Posté par Clémence_R · 30 octobre 2026 · 612 commentaires</p>
+        <p class="lead rt" data-rule="6">Plusieurs pays, dont la Belgique et l'Australie, ont adopté le vote obligatoire pour lutter contre l'abstention. Ses partisans y voient un devoir civique qui renforce la légitimité des élus ; ses détracteurs, une atteinte à la liberté de ne pas choisir. Quels arguments vous paraissent les plus solides&nbsp;?</p>
+
+        <div class="gallery rt" data-rule="2">
+          <!-- En production : <picture><source type="image/webp" srcset="…-thumb.webp 1x, …-520.webp 2x"><img src="….jpg" loading="lazy" width="260" height="173" alt="…"></picture> -->
+          <figure class="ph" style="margin:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg><span class="fmt">WEBP · vignette 520 px</span></figure>
+          <figure class="ph" style="margin:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg><span class="fmt">WEBP · vignette 520 px</span></figure>
+          <figure class="ph" style="margin:0"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg><span class="fmt">JPEG (repli) · lazy</span></figure>
+        </div>
+
+        <div class="synth">
+          <span style="color:var(--gold-2);font-size:20px">✧</span>
+          <span class="sc">Synthèse</span><span class="ai sc">Générée par IA</span>
+          <span class="chev">⌄</span>
+        </div>
+      </article>
+
+      <aside class="forum">
+        <small>Forum</small>
+        <h2 class="sc">Société &amp; débats</h2>
+        <div class="slug">f/societe-debats</div>
+        <button class="btn fill">Rejoindre</button>
+        <h4 class="sc">Règles de modération</h4>
+        <ol>
+          <li>Respecter les personnes, contester les idées</li>
+          <li>Argumenter plutôt qu'affirmer</li>
+          <li>Citer ses sources</li>
+          <li>Rester dans le sujet du débat</li>
+          <li>Pas de publicité ni de spam</li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="comments" aria-labelledby="ch">
+      <div class="comments-head">
+        <h2 id="ch" class="sc">Commentaires</h2>
+        <p>612 commentaires · <span id="loadedInfo">3 fils chargés sur 48</span></p>
+        <div class="pager rt" data-rule="4">
+          <button id="prev" aria-label="Fils précédents">‹</button>
+          <span id="pageInfo">1 / 16</span>
+          <button id="next" aria-label="Fils suivants">›</button>
+        </div>
+      </div>
+
+      <form class="reply-form rt" data-rule="7" id="replyForm" novalidate>
+        <div class="field">
+          <textarea id="comment" aria-label="Écrire un commentaire" placeholder="Écrire un commentaire…"
+                    minlength="10" maxlength="2000" required aria-describedby="commentHint"></textarea>
+          <div class="hint" id="commentHint"><span id="commentMsg">10 à 2000 caractères, pas de lien publicitaire.</span><span id="counter">0 / 2000</span></div>
+        </div>
+        <button class="btn fill" type="submit">Répondre</button>
+      </form>
+
+      <div class="rt" data-rule="4"><div class="threads" id="threads" tabindex="0" aria-label="Fils de commentaires, défilement horizontal"></div></div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <span>© 2026 Agora</span>
+  <a href="#">Mentions légales</a><a href="#">Conditions d'utilisation</a><a href="#">Règles de la plateforme</a><a href="#">Accessibilité</a>
+</footer>
+
+<!-- ---------- Panneau des règles (source : Topic — thème sombre.xlsx) ---------- -->
+<aside class="drawer" id="drawer" aria-label="Règles d'éco-conception">
+  <h2 class="sc">Règles d'éco-conception</h2>
+  <p>Issues du fichier « Topic — thème sombre ». Survolez une règle pour voir les zones concernées, cliquez sur une pastille de la page pour retrouver sa règle.</p>
+  <div id="rulesList"></div>
+</aside>
+
+<script>
+/* ---------- Règles du fichier Excel ---------- */
+const RULES = [
+  { n:1, title:"Champ de recherche", status:["impl","Front + API"],
+    front:"Chargement de la liste pour saisie prédictive dès le départ, en un seul appel API.",
+    back:"Appel API uniquement au clic sur le bouton de recherche (ou Entrée).",
+    demo:"Tapez « vot » : les suggestions viennent de la liste déjà en mémoire, sans requête." },
+  { n:2, title:"Images", status:["impl","Front + API"],
+    front:"Format WebP si possible, sinon JPEG. Taille max = 2× le cadre CSS. Chargement différé (<code>loading=\"lazy\"</code>).",
+    back:"À l'upload : redimensionnement + génération d'une vignette (thumb).",
+    demo:"Les 3 cadres affichent le format servi." },
+  { n:3, title:"Polices", status:["ok","Respecté"],
+    front:"Réduire le nombre de polices téléchargées.",
+    back:"—",
+    demo:"<b>0 police téléchargée.</b> 2 familles système : <code>system-ui</code> pour le texte, <code>Georgia</code> en petites capitales pour les titres. Graisses utilisées : 400, 500, 600, 700." +
+         "<br><b>À surveiller :</b> si on reprend les polices web de la maquette Figma (1 serif titres + 1 sans texte), compter 1 fichier par graisse. Limiter à 400 + 700 pour le texte et 600 pour les titres, soit 3 fichiers WOFF2." },
+  { n:4, title:"Pagination", status:["impl","Front + API"],
+    front:"Par flèches sur PC, par défilement (scroll) sur mobile.",
+    back:"Ne charger que quelques fils, puis le reste à la demande.",
+    demo:"Flèches ‹ › en haut à droite (masquées sous 820 px). Les réponses repliées (pastilles chiffrées) et les fils suivants se chargent au clic." },
+  { n:5, title:"Le cache", status:["todo","À prévoir"],
+    front:"Ce qui n'a pas changé reste dans le cache du navigateur, pendant une durée au choix.",
+    back:`Durée de conservation : au choix (ex. : 1 semaine).
+      <br>En-tête <code>Cache-Control: max-age=…</code> sur logo, icônes, images, CSS et JS.
+      <br><code>ETag</code> sur les réponses API : le navigateur redemande, le serveur répond <code>304</code> si rien n'a changé.`,
+    demo:"Logo, icônes de navigation, CSS et JS : téléchargés une fois, puis repris du cache pendant la durée choisie." },
+  { n:6, title:"La compression", status:["todo","À prévoir"],
+    front:"Le serveur compresse le texte avant de l'envoyer.",
+    back:"<code>Content-Encoding: br</code> (ou gzip) sur HTML, CSS, JS et JSON.",
+    demo:"Concerne tout le texte : sujet, commentaires, réponses API." },
+  { n:7, title:"Les formulaires", status:["ok","Prévu"],
+    front:"Le frontend vérifie le format d'une saisie avant de l'envoyer à l'API.",
+    back:"L'API revalide quand même côté serveur.",
+    demo:"Essayez d'envoyer un commentaire vide ou trop court : aucun appel réseau." },
+];
+
+const list = document.getElementById('rulesList');
+list.innerHTML = RULES.map(r => `
+  <article class="rule" data-rule="${r.n}" id="rule-${r.n}">
+    <header><span class="n">${r.n}</span><h3>${r.title}</h3><span class="status ${r.status[0]}">${r.status[1]}</span></header>
+    <dl>
+      <dt>Règle (front)</dt><dd>${r.front}</dd>
+      <dt>Mise en œuvre (back)</dt><dd>${r.back}</dd>
+      <dt>Sur la maquette</dt><dd>${r.demo}</dd>
+    </dl>
+  </article>`).join('');
+
+/* Pastilles sur les zones concernées */
+function addPins(root=document){
+  root.querySelectorAll('.rt[data-rule]').forEach(el => {
+    if (el.querySelector(':scope > .pin')) return;
+    const b = document.createElement('button');
+    b.className = 'pin'; b.textContent = el.dataset.rule; b.type = 'button';
+    b.setAttribute('aria-label', 'Règle ' + el.dataset.rule);
+    b.style.top = '-12px'; b.style.right = '-12px';
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); focusRule(el.dataset.rule); });
+    el.appendChild(b);
+  });
+}
+function highlight(n, on){
+  document.querySelectorAll(`[data-rule="${n}"]`).forEach(el => el.classList.toggle('hl', on));
+}
+function focusRule(n){
+  document.body.classList.add('show-rules');
+  const card = document.getElementById('rule-' + n);
+  card.scrollIntoView({behavior:'smooth', block:'center'});
+  highlight(n, true); setTimeout(() => highlight(n, false), 1500);
+}
+list.addEventListener('mouseover', e => { const c = e.target.closest('.rule'); if (c) highlight(c.dataset.rule, true); });
+list.addEventListener('mouseout',  e => { const c = e.target.closest('.rule'); if (c) highlight(c.dataset.rule, false); });
+list.addEventListener('click', e => {
+  const c = e.target.closest('.rule'); if (!c) return;
+  const t = document.querySelector(`.rt[data-rule="${c.dataset.rule}"]`);
+  t && t.scrollIntoView({behavior:'smooth', block:'center'});
+});
+const toggle = document.getElementById('rulesToggle');
+toggle.addEventListener('click', () => {
+  const on = document.body.classList.toggle('show-rules');
+  toggle.setAttribute('aria-pressed', on);
+});
+
+/* ---------- Règle 1 : recherche prédictive ---------- */
+// Un seul appel au démarrage (simulé) : GET /api/search/index
+const SEARCH_INDEX = [
+  ["Le vote obligatoire renforcerait-il la démocratie ?","Société & débats"],
+  ["Vote blanc : faut-il le comptabiliser ?","Société & débats"],
+  ["Voter à 16 ans, bonne ou mauvaise idée ?","Société & débats"],
+  ["Châteaux de la Loire oubliés","Patrimoine de la Loire"],
+  ["Abbaye de Fontevraud : restauration","Patrimoine de la Loire"],
+  ["La Révolution en Anjou","Histoire"],
+  ["Abstention et démocratie locale","Société & débats"],
+];
+const q = document.getElementById('q'), sug = document.getElementById('suggest');
+const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const norm = s => s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+q.addEventListener('input', () => {
+  const v = norm(q.value.trim());
+  const hits = v.length < 2 ? [] : SEARCH_INDEX.filter(([t]) => norm(t).includes(v)).slice(0,6);
+  sug.innerHTML = hits.map(([t,f]) => {
+    const i = norm(t).indexOf(v);
+    return `<li role="option">${esc(t.slice(0,i))}<mark>${esc(t.slice(i,i+v.length))}</mark>${esc(t.slice(i+v.length))}<small>${esc(f)}</small></li>`;
+  }).join('');
+  sug.style.display = hits.length ? 'block' : 'none';
+  q.setAttribute('aria-expanded', hits.length > 0);
+});
+sug.addEventListener('click', e => { const li = e.target.closest('li'); if (li){ q.value = li.firstChild.textContent + li.querySelector('mark').textContent + li.querySelector('mark').nextSibling.textContent; sug.style.display='none'; }});
+document.addEventListener('click', e => { if (!e.target.closest('.search')) sug.style.display = 'none'; });
+document.getElementById('searchForm').addEventListener('submit', e => {
+  e.preventDefault(); sug.style.display = 'none';
+  if (q.value.trim()) alert('Appel API unique : GET /api/search?q=' + encodeURIComponent(q.value.trim()));
+});
+
+/* ---------- Règle 4 : fils chargés par lots ---------- */
+const THREADS = [
+  { a:"Clémence_R", t:"il y a 3 j", s:248, p:"Quand un tiers des inscrits s'abstient, le résultat représente de moins en moins le pays. Voter, c'est le minimum du contrat social.",
+    r:[["ArnaudL","il y a 3 j",57,"Le contrat social n'oblige pas à choisir entre des offres qui ne nous représentent pas. Le vote blanc doit d'abord compter."],
+       ["Sofiane","il y a 2 j",31,"En Belgique, la participation dépasse 85 % depuis plus d'un siècle. Difficile d'y voir une démocratie affaiblie."]], more:[12,4,1,-3] },
+  { a:"Hélène.M", t:"il y a 3 j", s:131, p:"Obliger à voter sans reconnaître le vote blanc revient à confisquer le message de ceux qui refusent l'offre actuelle.",
+    r:[["p_dubois","il y a 2 j",24,"Reconnaître le blanc, oui, mais cela suppose d'accepter des élections invalidées. Sommes-nous prêts ?"],
+       ["Marie-Lou","il y a 1 j",15,"Plusieurs pays le comptent déjà à part, sans invalider le scrutin."]], more:[5,2] },
+  { a:"Julien.T", t:"il y a 3 j", s:203, p:"L'abstention est un symptôme, pas la maladie. Sans meilleure offre politique, on obtiendrait juste des bulletins sans conviction.",
+    r:[["Camille_B","il y a 2 j",88,"D'accord sur le symptôme, mais voter par habitude crée aussi de la conviction : c'est ce que montrent plusieurs études."]], more:[14,6,3] },
+  { a:"Yanis_K", t:"il y a 2 j", s:96, p:"Une amende symbolique suffit en Australie. Le vrai enjeu, c'est de rendre le vote plus simple : vote anticipé, par correspondance.",
+    r:[["Odile","il y a 1 j",19,"Le vote par correspondance pose d'autres questions de sécurité, mais l'idée de simplifier est juste."]], more:[7,2] },
+  { a:"Bastien", t:"il y a 2 j", s:74, p:"Contraindre un citoyen désintéressé, c'est ajouter du bruit au résultat. La qualité du vote compte autant que la quantité.",
+    r:[["Inès.V","il y a 1 j",33,"Qui décide de qui est « intéressé » ? C'est une pente glissante."]], more:[9,1] },
+  { a:"Margaux", t:"il y a 1 j", s:61, p:"On oublie l'éducation civique : sans elle, ni l'obligation ni la liberté ne changeront grand-chose.",
+    r:[["Léo_P","il y a 1 j",12,"Entièrement d'accord, c'est par là que tout commence."]], more:[4] },
+];
+const BATCH = 3; let loaded = 0;
+const box = document.getElementById('threads');
+const card = (a,t,s,p,reply) => `
+  <div class="c">
+    <div class="c-head"><span class="av">${a[0].toUpperCase()}</span><b>${a}</b><time>${t}</time></div>
+    <p>${p}</p>
+    <div class="c-foot"><button class="vote" aria-label="Voter pour">▲</button><button class="vote" aria-label="Voter contre">▼</button>
+      <span class="score">${s}</span><button class="more" aria-label="Plus d'actions">···</button><button class="btn">Répondre</button></div>
+  </div>`;
+function renderThread(th){
+  const el = document.createElement('div'); el.className = 'thread';
+  el.innerHTML = card(th.a,th.t,th.s,th.p) + `<div class="replies">${th.r.map(r => card(...r)).join('')}
+    <div class="collapsed">${th.more.map(m => `<button title="${Math.abs(m)} réponse(s) repliée(s), chargées au clic">${m}</button>`).join('')}</div></div>`;
+  return el;
+}
+function loadBatch(){
+  box.querySelector('.load-more')?.remove();
+  const sk = document.createElement('div'); sk.className = 'skeleton'; box.appendChild(sk);
+  setTimeout(() => {           // simule GET /api/topics/42/threads?offset=…&limit=3
+    sk.remove();
+    THREADS.slice(loaded, loaded + BATCH).forEach(th => box.appendChild(renderThread(th)));
+    loaded = Math.min(loaded + BATCH, THREADS.length);
+    document.getElementById('loadedInfo').textContent = `${loaded} fils chargés sur 48`;
+    if (loaded < THREADS.length){
+      const lm = document.createElement('div'); lm.className = 'load-more';
+      lm.innerHTML = `<div>Fils suivants non chargés<br><small>chargés à l'arrivée en bout de liste</small><br><button class="btn sm">Charger 3 fils</button></div>`;
+      lm.querySelector('button').onclick = loadBatch;
+      box.appendChild(lm);
+    }
+    updatePager();
+  }, loaded ? 500 : 0);
+}
+// Chargement automatique quand on arrive au bout (scroll mobile ou flèches)
+box.addEventListener('scroll', () => {
+  updatePager();
+  if (box.scrollLeft + box.clientWidth >= box.scrollWidth - 40 && box.querySelector('.load-more')) loadBatch();
+});
+const prev = document.getElementById('prev'), next = document.getElementById('next');
+const step = () => box.querySelector('.thread').offsetWidth + 56;
+prev.onclick = () => box.scrollBy({left:-step(), behavior:'smooth'});
+next.onclick = () => box.scrollBy({left: step(), behavior:'smooth'});
+function updatePager(){
+  prev.disabled = box.scrollLeft <= 2;
+  const i = Math.round(box.scrollLeft / step()) + 1;
+  document.getElementById('pageInfo').textContent = `${i} / 48`;
+}
+box.addEventListener('click', e => {
+  const b = e.target.closest('.collapsed button'); if (!b) return;
+  b.textContent = '…'; setTimeout(() => { b.textContent = '✓'; b.title = 'Réponses chargées'; }, 400);
+});
+loadBatch();
+
+/* ---------- Règle 7 : validation avant envoi ---------- */
+const ta = document.getElementById('comment'), msg = document.getElementById('commentMsg'), counter = document.getElementById('counter');
+const AD = /(https?:\/\/\S+){3,}|bit\.ly|promo|gagnez/i;
+function check(){
+  const v = ta.value.trim();
+  if (!v) return 'Le commentaire est vide.';
+  if (v.length < 10) return `Encore ${10 - v.length} caractère(s) minimum.`;
+  if (v.length > 2000) return 'Maximum 2000 caractères.';
+  if (AD.test(v)) return 'Liens publicitaires interdits (règle 5 du forum).';
+  return '';
+}
+ta.addEventListener('input', () => {
+  counter.textContent = `${ta.value.length} / 2000`;
+  if (ta.getAttribute('aria-invalid') === 'true'){ const e = check(); msg.className = e ? 'err' : ''; msg.textContent = e || 'Format correct.'; ta.setAttribute('aria-invalid', !!e); }
+});
+document.getElementById('replyForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = check();
+  ta.setAttribute('aria-invalid', !!err);
+  msg.className = err ? 'err' : 'okmsg';
+  msg.textContent = err ? err + ' Aucun appel API envoyé.' : 'Format validé : POST /api/topics/42/comments envoyé.';
+  if (err) ta.focus(); else { ta.value = ''; counter.textContent = '0 / 2000'; }
+});
+
+addPins();
+if (matchMedia("(max-width:820px)").matches){ document.body.classList.remove("show-rules"); toggle.setAttribute("aria-pressed", false); }
+</script>
+</body>
+</html>

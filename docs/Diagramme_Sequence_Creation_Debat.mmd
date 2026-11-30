@@ -1,0 +1,138 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Créer un fil de débat (V2)
+    %% Cas d'utilisation : « Gérer ses fils de discussion » (création)
+    %% Acteur principal : Utilisateur authentifié
+    %% Acteur secondaire : IA (« Proposer des sources en lien avec le sujet »)
+    %% Conventions :
+    %%   ->>   appel synchrone
+    %%   -->>  réponse
+    %%   -)    message asynchrone (événement)
+    %% ============================================================
+    autonumber
+
+    actor UA as 👤 Utilisateur authentifié
+    participant FE as Frontend Angular
+
+    box rgb(238, 236, 252) Serveur Spring Boot
+        participant SEC as Spring Security<br/>(filtres)
+        participant CTRL as DebatController<br/>/threads
+        participant SVC as DebatService
+        participant FREPO as FilRepository
+        participant SREPO as SourceRepository
+        participant LISTENER as DebatEventListener<br/>@Async
+        participant DB as MySQL
+    end
+
+    participant IA as 🤖 API IA (externe)
+
+    %% ──────────────────────────────────────────────
+    %% 1. Saisie côté frontend
+    %% ──────────────────────────────────────────────
+    UA->>FE: Clique sur « Nouveau débat »
+    FE-->>UA: Affiche le formulaire
+    UA->>FE: Saisit titre, question et description<br/>puis valide
+    FE->>FE: Validation côté client<br/>(champs obligatoires, longueurs)
+
+    alt Formulaire invalide
+        FE-->>UA: Messages d'erreur sous les champs
+    else Formulaire valide
+
+        %% ──────────────────────────────────────────────
+        %% 2. Appel API + contrôles de sécurité
+        %% ──────────────────────────────────────────────
+        FE->>SEC: POST /threads<br/>Authorization: Bearer JWT<br/>corps : CreerDebatDTO
+
+        SEC->>SEC: Rate-limit (quota utilisateur)
+        SEC->>SEC: Vérifie signature + expiration JWT
+        SEC->>SEC: Charge utilisateur courant<br/>(rôle + statut actif/banni)
+
+        alt Trop de requêtes
+            SEC-->>FE: 429 Too Many Requests
+            FE-->>UA: « Réessayez plus tard »
+        else JWT absent / invalide / expiré
+            SEC-->>FE: 401 Unauthorized
+            FE-->>UA: Redirection vers la page de connexion
+        else Rôle insuffisant (anonyme)
+            SEC-->>FE: 403 Forbidden
+            FE-->>UA: Invitation à créer un compte
+        else Utilisateur banni
+            SEC-->>FE: 403 Forbidden
+            FE-->>UA: Affiche la sanction en cours
+        else Accès autorisé
+
+            SEC->>CTRL: Requête authentifiée + utilisateur courant
+            CTRL->>CTRL: Validation technique du DTO (@Valid)
+
+            alt DTO invalide
+                CTRL-->>FE: 400 Bad Request + erreurs de validation
+                FE-->>UA: Affiche les erreurs
+            else DTO valide
+
+                %% ──────────────────────────────────────────────
+                %% 3. Création du débat (transactionnelle)
+                %% ──────────────────────────────────────────────
+                CTRL->>SVC: creerDebat(dto, auteur)
+
+                Note over SVC,DB: @Transactional
+
+                SVC->>SVC: Construit FilDiscussion<br/>(statut = OUVERT, dateCréation, auteur)
+
+                %% Contrôles métier supplémentaires
+                SVC->>FREPO: existsByTitreIgnoreCase / existsByQuestion...
+                FREPO->>DB: SELECT (contrôle doublon)
+                DB-->>FREPO: résultat
+                FREPO-->>SVC: booléen
+
+                alt Débat déjà existant (doublon)
+                    SVC-->>CTRL: BusinessException
+                    CTRL-->>FE: 409 Conflict
+                    FE-->>UA: « Un débat similaire existe déjà »
+                else Pas de doublon
+
+                    SVC->>FREPO: save(fil)
+                    FREPO->>DB: INSERT INTO fil_discussion
+                    DB-->>FREPO: id généré
+                    FREPO-->>SVC: FilDiscussion persisté
+
+                    %% Publication de l'événement APRÈS le commit
+                    SVC-)LISTENER: Publie DebatCreeEvent(id, titre, question, description)
+                    Note over SVC,LISTENER: @TransactionalEventListener(phase = AFTER_COMMIT)
+
+                    SVC-->>CTRL: FilDiscussionDTO
+                    CTRL-->>FE: 201 Created<br/>Location: /threads/{id}<br/>corps : FilDiscussionDTO
+                    FE-->>UA: Redirection vers la page du nouveau débat
+
+                    %% ──────────────────────────────────────────────
+                    %% 4. Enrichissement IA (asynchrone, non bloquant)
+                    %% ──────────────────────────────────────────────
+                    rect rgb(245, 245, 245)
+                        Note over LISTENER,IA: Enrichissement par l'IA — exécuté APRÈS la réponse HTTP
+
+                        LISTENER->>FREPO: findById(id) (rechargement optionnel)
+                        FREPO->>DB: SELECT
+                        DB-->>FREPO: FilDiscussion
+                        FREPO-->>LISTENER: entité
+
+                        LISTENER->>IA: Demande de sources<br/>(titre + question + description)<br/>timeout configuré
+
+                        alt Réponse IA réussie
+                            IA-->>LISTENER: Liste de sources proposées
+                            LISTENER->>SREPO: saveAll(sources)
+                            SREPO->>DB: INSERT INTO source
+                            DB-->>SREPO: ids générés
+                            SREPO-->>LISTENER: Sources persistées
+
+                            %% Notification temps réel (optionnel mais recommandé)
+                            LISTENER-)FE: Notification WebSocket / SSE<br/>« Sources disponibles »
+                            Note over LISTENER,FE: L'utilisateur voit les sources apparaître<br/>sans recharger la page
+                        else Erreur / timeout / circuit ouvert
+                            IA-->>LISTENER: Erreur ou timeout
+                            LISTENER->>LISTENER: Journalise l'erreur<br/>(sans faire échouer le débat)
+                            Note over LISTENER: Le débat reste publié sans sources
+                        end
+                    end
+                end
+            end
+        end
+    end

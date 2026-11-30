@@ -1,0 +1,61 @@
+sequenceDiagram
+  actor U as Utilisateur
+  participant F as Front Angular
+  participant API as API Spring
+  participant DB as MySQL
+
+  %% Connexion — US-05
+  U->>+F: Saisit e-mail + mot de passe
+  F->>+API: POST /api/auth/login
+  alt Quota dépassé
+    API-->>F: 429 Trop de tentatives
+  else Quota OK
+    API->>+DB: SELECT user WHERE email
+    DB-->>-API: user ou vide
+    alt Identifiants invalides
+      API-->>F: 401 Identifiants incorrects
+    else Identifiants valides
+      API->>DB: UPDATE last_login_at
+      API-->>F: 200 JWT + user
+    end
+  end
+  deactivate API
+  F-->>-U: Redirection ou message d'erreur
+
+  %% Compte temporaire — US-06
+  U->>+F: Continuer en anonyme
+  F->>+API: POST /api/auth/anonymous (browserToken?)
+  API->>+DB: SELECT user WHERE browser_token valide
+  alt Compte temporaire valide
+    DB-->>API: user TEMPORARY
+  else Absent ou expiré
+    API->>DB: INSERT users TEMPORARY + pseudonyme
+    DB-->>API: user créé
+  end
+  deactivate DB
+  API-->>-F: 200 JWT + browserToken + pseudonyme
+  F-->>-U: Affiche le pseudonyme
+
+  %% Route protégée
+  U->>+F: Ouvre une route protégée
+  alt Pas de JWT (AuthGuard)
+    F-->>U: Redirection /login
+  else JWT présent
+    F->>+API: GET /api/auth/me (Bearer)
+    alt JWT invalide ou expiré
+      API-->>F: 401 Unauthorized
+    else Rôle insuffisant
+      API-->>F: 403 Forbidden
+    else JWT valide
+      API-->>F: 200 Profil utilisateur
+    end
+    deactivate API
+    F-->>U: Page affichée ou redirection
+  end
+  deactivate F
+
+  %% Déconnexion — US-05
+  U->>+F: Clique Déconnexion
+  F->>+API: POST /api/auth/logout
+  API-->>-F: 204 No Content
+  F-->>-U: JWT supprimé, retour accueil

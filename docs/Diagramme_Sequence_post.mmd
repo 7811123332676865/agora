@@ -1,0 +1,150 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Publier un post sur un fil (V4)
+    %% Cas d'utilisation : UC_COMMENT (Commenter un fil)
+    %% Un post est publié sur un fil de discussion et contient
+    %% un ou plusieurs arguments. Il peut répondre à un autre post
+    %% du même fil (arbre n-aire des posts).
+    %%
+    %% Corrections V3 (priorités Haute + Moyenne) :
+    %% - Spring Security ne contacte plus directement les repositories
+    %%   (passage par UserDetailsService)
+    %% - Bloc parentId restructuré (opt + alt cohérents, enregistrement
+    %%   uniquement sur les chemins valides)
+    %% - Utilisateur désormais explicitement authentifié (JWT obligatoire)
+    %% - Cascade JPA simplifiée (plus de loop artificiel)
+    %%
+    %% Corrections V4 :
+    %% - Enregistrement écrit une seule fois : vérification du parent
+    %%   dans un opt, erreurs du parent dans des blocs break
+    %% - Erreur base de données : plus de retour "ids générés" avant
+    %%   l'erreur SQL
+    %% - Note de cascade corrigée : un seul save(), un INSERT par argument
+    %% - @Transactional placé au début de publierPost, COMMIT à la fin
+    %% ============================================================
+    autonumber
+
+    actor U as Utilisateur<br/>(authentifié)
+    participant FE as Frontend Angular
+
+    box rgb(237, 235, 252) Serveur Spring Boot (Docker)
+        participant SEC as Spring Security
+        participant UDS as UserDetailsService
+        participant CTRL as ThreadController
+        participant EH as GlobalExceptionHandler<br/>(@ControllerAdvice)
+        participant SVC as PostService
+        participant REPO as Repositories<br/>(Utilisateur, Fil, Post)
+        participant DB as MySQL
+    end
+
+    %% ===== Saisie =====
+    U->>FE: Rédige un post et ses arguments sur un fil<br/>(éventuellement en réponse à un post), puis clique sur Publier
+    FE->>FE: Contrôles de saisie (contenu non vide, au moins un argument)
+
+    alt Saisie invalide
+        FE-->>U: Affiche les erreurs, aucun appel au serveur
+    else Saisie valide
+        FE->>SEC: POST /threads/{filId}/posts<br/>(contenu, arguments[], parentId?)<br/>Authorization: Bearer JWT
+
+        %% ===== Sécurité =====
+        SEC->>SEC: Vérifier le JWT<br/>(signature, expiration, claims)
+
+        alt JWT absent ou invalide
+            SEC-->>FE: 401 Unauthorized
+            FE-->>U: Redirige vers la connexion
+        else JWT valide
+            SEC->>UDS: loadUserByUsername(userId / subject)
+            UDS->>REPO: UtilisateurRepository.findById(userId)
+            REPO->>DB: SELECT utilisateur (statut de bannissement)
+            DB-->>REPO: Ligne utilisateur
+            REPO-->>UDS: Utilisateur
+            UDS-->>SEC: UserDetails
+
+            SEC->>SEC: Vérifier le bannissement et le rate limit
+
+            alt Utilisateur banni
+                SEC-->>FE: 403 Forbidden
+                FE-->>U: Affiche le motif et la durée du ban
+            else Trop de requêtes
+                SEC-->>FE: 429 Too Many Requests
+                FE-->>U: Demande de patienter
+            else Requête autorisée
+                SEC->>CTRL: Transmet la requête authentifiée<br/>(Authentication dans le SecurityContext)
+
+                %% ===== Contrôleur =====
+                CTRL->>CTRL: Valider PostCreateDTO (@Valid)
+
+                alt DTO invalide
+                    CTRL-->>EH: MethodArgumentNotValidException
+                    EH-->>FE: 400 Bad Request
+                    FE-->>U: Affiche les erreurs du formulaire
+                else DTO valide
+                    CTRL->>SVC: publierPost(filId, dto, auteur)
+                    Note over SVC,DB: @Transactional sur publierPost : la transaction commence ici<br/>et couvre les lectures et l'enregistrement
+
+                    %% ===== Vérification du fil =====
+                    SVC->>REPO: FilRepository.findById(filId)
+                    REPO->>DB: SELECT fil
+                    DB-->>REPO: Ligne trouvée ou vide
+                    REPO-->>SVC: Optional[Fil]
+                    SVC->>SVC: Vérifier l'état du fil et les droits<br/>de publication de l'auteur
+
+                    alt Fil introuvable ou masqué par la modération
+                        SVC-->>EH: RessourceIntrouvableException
+                        EH-->>FE: 404 Not Found
+                        FE-->>U: Indique que le fil n'existe plus
+                    else Fil clôturé
+                        SVC-->>EH: FilClotureException
+                        EH-->>FE: 409 Conflict
+                        FE-->>U: Indique que le débat est terminé
+                    else Auteur non autorisé sur ce fil
+                        SVC-->>EH: AccesRefuseException
+                        EH-->>FE: 403 Forbidden
+                        FE-->>U: Indique que la participation à ce débat est réservée
+                    else Fil ouvert et auteur autorisé
+
+                        %% ===== Vérification du post parent (réponse) =====
+                        opt parentId fourni
+                            SVC->>REPO: PostRepository.findById(parentId)
+                            REPO->>DB: SELECT post parent
+                            DB-->>REPO: Ligne trouvée ou vide
+                            REPO-->>SVC: Optional[Post]
+                            SVC->>SVC: Vérifier que le parent existe<br/>et appartient au même fil
+
+                            break Post parent introuvable
+                                SVC-->>EH: RessourceIntrouvableException
+                                EH-->>FE: 404 Not Found
+                                FE-->>U: Indique que le post auquel il répond n'existe plus
+                            end
+                            break Post parent d'un autre fil
+                                SVC-->>EH: ParentInvalideException
+                                EH-->>FE: 400 Bad Request
+                                FE-->>U: Indique que la réponse est invalide
+                            end
+                        end
+
+                        %% ===== Enregistrement (une seule fois) =====
+                        SVC->>REPO: PostRepository.save(post)<br/>(@OneToMany cascade = ALL)
+                        Note right of REPO: Cascade JPA : un seul appel à save(),<br/>puis Hibernate exécute l'INSERT du post<br/>puis un INSERT par argument
+                        REPO->>DB: INSERT post, puis INSERT de chaque argument
+
+                        alt Enregistrement réussi
+                            DB-->>REPO: ids générés
+                            REPO-->>SVC: Post enregistré avec ses arguments
+                            Note over SVC,DB: Fin de publierPost : COMMIT
+                            SVC-->>CTRL: Post
+                            CTRL-->>FE: 201 Created + PostDTO
+                            FE-->>U: Affiche le post et ses arguments dans le fil
+                        else Erreur base de données
+                            DB-->>REPO: Erreur SQL
+                            REPO-->>SVC: DataAccessException
+                            Note over SVC,DB: ROLLBACK : ni le post ni ses arguments<br/>ne sont enregistrés
+                            SVC-->>EH: DataAccessException
+                            EH-->>FE: 500 Internal Server Error
+                            FE-->>U: Indique que la publication a échoué, réessayer plus tard
+                        end
+                    end
+                end
+            end
+        end
+    end

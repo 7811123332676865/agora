@@ -1,0 +1,33 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Commenter dans un fil de discussion
+    %% User story : Un utilisateur peut commenter dans le fil de
+    %% discussion, que ce soit directement à sa racine ou en réponse
+    %% à un autre commentaire.
+    %% ============================================================
+    autonumber
+
+    actor U as Utilisateur
+    participant FE as Frontend Angular
+    participant API as Serveur Spring Boot
+    participant DB as MySQL
+
+    %% ===== Saisie =====
+    U->>FE: Rédige un commentaire, à la racine du fil<br/>ou en réponse à un commentaire, puis publie
+    FE->>API: POST /threads/{threadId}/comments<br/>(contenu, parentId?)
+
+    %% ===== Vérifications =====
+    API->>DB: Vérifie que le fil existe
+    opt Réponse à un commentaire (parentId fourni)
+        API->>DB: Vérifie que le commentaire parent existe dans ce fil
+    end
+
+    alt Fil ou commentaire parent introuvable
+        API-->>FE: 404 Not Found
+        FE-->>U: Indique que le fil ou le commentaire n'existe plus
+    else Vérifications OK
+        API->>DB: Enregistre le commentaire<br/>(à la racine, ou rattaché à son parent)
+        DB-->>API: id du commentaire
+        API-->>FE: 201 Created + commentaire
+        FE-->>U: Affiche le commentaire à sa place dans le fil
+    end

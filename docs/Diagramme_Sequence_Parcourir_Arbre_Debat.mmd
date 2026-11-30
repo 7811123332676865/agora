@@ -1,0 +1,41 @@
+sequenceDiagram
+    %% ============================================================
+    %% Diagramme de séquence — Visualiser le débat sous forme d'arbre
+    %% User story : En tant qu'utilisateur, je veux visualiser le débat
+    %% sous forme d'arbre afin de comprendre la structure des arguments.
+    %% ============================================================
+    autonumber
+
+    actor U as Utilisateur
+    participant FE as Frontend Angular
+    participant API as Serveur Spring Boot
+    participant DB as MySQL
+
+    %% ===== Ouverture du débat =====
+    U->>FE: Ouvre un débat
+    FE->>API: GET /threads/{threadId}/tree
+    API->>DB: Lit les premiers niveaux de l'arbre
+    DB-->>API: Nœuds (cœur, score, nb de développements)
+
+    alt Fil introuvable
+        API-->>FE: 404 Page introuvable
+        FE-->>U: Indique que le débat n'existe pas
+    else Fil trouvé
+        API-->>FE: 200 OK + arbre partiel
+        FE-->>U: Affiche l'arbre
+    end
+
+    %% ===== Replier / déplier =====
+    U->>FE: Replie ou déplie une branche de commentaire
+    FE-->>U: Met à jour l'affichage (sans appel serveur)
+
+    %% ===== Chargement progressif =====
+    U->>FE: Déplie une branche de commentaire non chargée
+    FE->>API: GET /threads/{threadId}/posts/{postId}/children
+    API->>DB: Lit les niveaux suivants
+    DB-->>API: Nœuds enfants
+    API-->>FE: 200 OK + sous-arbre
+    FE-->>U: Affiche les développements
+
+    Note over U,FE: Sur mobile : indentation limitée<br/>et navigation niveau par niveau
+
