@@ -1,0 +1,92 @@
+<app-auth-layout>
+  <form
+    class="auth-card narrow"
+    aria-labelledby="login-title"
+    novalidate
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+    <h1 id="login-title">Connexion</h1>
+    <button type="button" class="btn full">
+      <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
+    </button>
+    <div class="or"><span>ou</span></div>
+
+    <div class="field">
+      <label for="identifier"
+        >Pseudo ou e-mail<span class="required" aria-hidden="true">*</span></label
+      >
+      <input
+        class="input"
+        id="identifier"
+        type="text"
+        formControlName="identifier"
+        autocomplete="username"
+        required
+        [attr.aria-invalid]="showError('identifier')"
+        [attr.aria-describedby]="showError('identifier') ? 'identifier-error' : null"
+      />
+      @if (showError('identifier')) {
+        <p id="identifier-error" class="field-error" role="alert">
+          Saisissez votre pseudo ou votre e-mail.
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe<span class="required" aria-hidden="true">*</span></label>
+      <div class="password">
+        <input
+          class="input"
+          id="password"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          formControlName="password"
+          autocomplete="current-password"
+          required
+          [attr.aria-invalid]="showError('password')"
+          [attr.aria-describedby]="showError('password') ? 'password-error' : null"
+        />
+        <button
+          type="button"
+          class="eye"
+          aria-label="Afficher le mot de passe"
+          [attr.aria-pressed]="passwordVisible()"
+          (click)="passwordVisible.set(!passwordVisible())"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M2 12C5 6.5 8.5 5 12 5s7 1.5 10 7c-3 5.5-6.5 7-10 7s-7-1.5-10-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+      @if (showError('password')) {
+        <p id="password-error" class="field-error" role="alert">Saisissez votre mot de passe.</p>
+      }
+    </div>
+
+    <div class="options">
+      <label class="choice"
+        ><input type="checkbox" formControlName="rememberMe" />Rester connecté</label
+      >
+      <a class="link" routerLink="/mot-de-passe-oublie">Mot de passe oublié ?</a>
+    </div>
+
+    <p class="notice" role="status">{{ notice() }}</p>
+
+    <button type="submit" class="btn gold full">Se connecter</button>
+    <hr />
+    <p class="muted center">
+      Pas encore de compte ? <a class="link" routerLink="/inscription">Créer un compte</a>
+    </p>
+  </form>
+</app-auth-layout>

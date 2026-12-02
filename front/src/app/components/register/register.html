@@ -1,0 +1,227 @@
+<app-auth-layout>
+  <form
+    class="auth-card"
+    aria-labelledby="register-title"
+    novalidate
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+    <h1 id="register-title">Inscription</h1>
+    <button type="button" class="btn full">
+      <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
+    </button>
+    <div class="or"><span>ou</span></div>
+
+    <div class="fields">
+      <div class="field">
+        <div class="label-row">
+          <label for="pseudo">Pseudo<span class="required" aria-hidden="true">*</span></label>
+          <span id="pseudo-help" class="help">3 à 20 caractères, visible par tous</span>
+        </div>
+        <input
+          class="input"
+          id="pseudo"
+          type="text"
+          formControlName="pseudo"
+          autocomplete="username"
+          required
+          [attr.aria-invalid]="showError('pseudo')"
+          [attr.aria-describedby]="showError('pseudo') ? 'pseudo-help pseudo-error' : 'pseudo-help'"
+        />
+        @if (showError('pseudo')) {
+          <p id="pseudo-error" class="field-error" role="alert">
+            Saisissez un pseudo de 3 à 20 caractères, sans « @ ».
+          </p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Adresse e-mail<span class="required" aria-hidden="true">*</span></label>
+        <input
+          class="input"
+          id="email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          required
+          [attr.aria-invalid]="showError('email')"
+          [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+        />
+        @if (showError('email')) {
+          <p id="email-error" class="field-error" role="alert">
+            Saisissez une adresse e-mail valide.
+          </p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe<span class="required" aria-hidden="true">*</span></label>
+        <div class="password">
+          <input
+            class="input"
+            id="password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="new-password"
+            required
+            [attr.aria-invalid]="showError('password')"
+            [attr.aria-describedby]="
+              showError('password') ? 'password-rules password-error' : 'password-rules'
+            "
+          />
+          <button
+            type="button"
+            class="eye"
+            aria-label="Afficher le mot de passe"
+            [attr.aria-pressed]="passwordVisible()"
+            (click)="passwordVisible.set(!passwordVisible())"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12C5 6.5 8.5 5 12 5s7 1.5 10 7c-3 5.5-6.5 7-10 7s-7-1.5-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        @if (showError('password')) {
+          <p id="password-error" class="field-error" role="alert">
+            Le mot de passe ne respecte pas toutes les conditions.
+          </p>
+        }
+      </div>
+
+      <div class="pw-rules full-row">
+        <div
+          class="box"
+          id="password-rules"
+          [class.complete]="complete()"
+          [class.missing]="showError('password') && !complete()"
+        >
+          <p class="title">
+            <b>{{
+              complete() ? 'Toutes les conditions sont remplies' : 'Le mot de passe doit contenir :'
+            }}</b>
+            <span aria-hidden="true">{{ metCount() }}/{{ rules().length }}</span>
+          </p>
+          <div class="meter" aria-hidden="true">
+            @for (rule of rules(); track rule.id; let index = $index) {
+              <i [class.on]="index < metCount()"></i>
+            }
+          </div>
+          <ul>
+            @for (rule of rules(); track rule.id) {
+              <li [class.met]="rule.met">
+                <span class="mark" aria-hidden="true">
+                  @if (rule.met) {
+                    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  } @else if (showError('password')) {
+                    <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg>
+                  }
+                </span>
+                <span>
+                  {{ rule.label }}
+                  @if (rule.id === 'special') {
+                    <code>{{ specialCharacters }}</code>
+                  }
+                  <span class="vh">{{ rule.met ? '(remplie)' : '(non remplie)' }}</span>
+                </span>
+              </li>
+            }
+          </ul>
+        </div>
+        <p class="vh" aria-live="polite">
+          {{ password() ? metCount() + ' conditions sur ' + rules().length + ' remplies' : '' }}
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="confirmation"
+          >Confirmer le mot de passe<span class="required" aria-hidden="true">*</span></label
+        >
+        <div class="password">
+          <input
+            class="input"
+            id="confirmation"
+            [type]="confirmationVisible() ? 'text' : 'password'"
+            formControlName="confirmation"
+            autocomplete="new-password"
+            required
+            [attr.aria-invalid]="showError('confirmation')"
+            [attr.aria-describedby]="showError('confirmation') ? 'confirmation-error' : null"
+          />
+          <button
+            type="button"
+            class="eye"
+            aria-label="Afficher la confirmation du mot de passe"
+            [attr.aria-pressed]="confirmationVisible()"
+            (click)="confirmationVisible.set(!confirmationVisible())"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 12C5 6.5 8.5 5 12 5s7 1.5 10 7c-3 5.5-6.5 7-10 7s-7-1.5-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        @if (showError('confirmation')) {
+          <p id="confirmation-error" class="field-error" role="alert">
+            Les deux mots de passe doivent être identiques.
+          </p>
+        } @else if (passwordsMatch()) {
+          <p class="field-success" role="status">Les mots de passe correspondent.</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="choice consent">
+        <input
+          id="termsAccepted"
+          type="checkbox"
+          formControlName="termsAccepted"
+          required
+          [attr.aria-invalid]="showError('termsAccepted')"
+          [attr.aria-describedby]="showError('termsAccepted') ? 'terms-error' : null"
+        />
+        <label for="termsAccepted"
+          >J’accepte les conditions d’utilisation et la politique de confidentialité<span
+            class="required"
+            aria-hidden="true"
+            >*</span
+          ></label
+        >
+      </div>
+      @if (showError('termsAccepted')) {
+        <p id="terms-error" class="field-error" role="alert">
+          Vous devez accepter les conditions et la politique de confidentialité.
+        </p>
+      }
+    </div>
+
+    <p class="notice" role="status">{{ notice() }}</p>
+
+    <button type="submit" class="btn gold full">Créer mon compte</button>
+    <hr />
+    <p class="muted center">
+      Déjà un compte ? <a class="link" routerLink="/connexion">Se connecter</a>
+    </p>
+  </form>
+</app-auth-layout>
