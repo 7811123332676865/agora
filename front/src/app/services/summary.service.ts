@@ -3,7 +3,7 @@ import { httpResource, HttpResourceRef } from '@angular/common/http';
 import { isSummary, Summary } from '../models/debate-summary';
 
 /** Mock local en attendant l'API : `${API_URL}/${debateId()}/summary`. */
-const SUMMARY_URL = '/mock/reponse-ia.json';
+const SUMMARY_URL = '/mock/ai-response.json';
 
 function parseSummary(body: unknown): Summary {
   if (!isSummary(body)) {
