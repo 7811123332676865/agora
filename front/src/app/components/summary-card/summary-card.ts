@@ -3,6 +3,8 @@ import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 
+const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
+
 @Component({
   imports: [MarkdownComponent],
   selector: 'app-summary-card',
@@ -17,6 +19,12 @@ export class SummaryCard {
   readonly parsed = computed(() =>
     this.summary.hasValue() ? parseDebateSummary(this.summary.value().summary) : null,
   );
+
+  /** Date de génération en français (ex. « 29 novembre 2026 »), lue dans le Markdown. */
+  readonly generatedAtLabel = computed(() => {
+    const parsed = this.parsed();
+    return parsed ? GENERATED_AT_FORMAT.format(new Date(`${parsed.generatedAt}T00:00:00Z`)) : '';
+  });
 
   readonly rawMarkdown = computed(() =>
     this.summary.hasValue() ? this.summary.value().summary : '',

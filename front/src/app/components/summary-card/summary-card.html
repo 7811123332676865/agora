@@ -96,10 +96,10 @@
 
         <p class="consensus"><strong>Point de consensus</strong> · {{ debate.consensus }}</p>
 
-        <!-- Valeurs en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
+        <!-- La date vient du Markdown ; le nombre de commentaires et d'arguments fusionnés sont en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
         <footer class="summary-footer">
           <p class="summary-meta">
-            Générée le 29 novembre 2026 · à partir de 612 commentaires · 38 arguments fusionnés en 6
+            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> · à partir de 612 commentaires · 38 arguments fusionnés en 6
           </p>
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>

@@ -1,6 +1,8 @@
 import { DebateSummary, OpinionShare, Stance, SummaryArgument } from '../models/debate-summary';
 
 const SUMMARY_HEADING = '## Synthèse du débat';
+const GENERATED_PREFIX = '**Générée le :** ';
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CONSENSUS_PREFIX = '**Consensus :** ';
 const SECTION_HEADINGS: Record<string, Stance> = {
   '### Arguments pour': 'FOR',
@@ -30,8 +32,23 @@ function parseArgumentLine(line: string, stance: Stance): SummaryArgument | null
   return { stance, title, text, contributionCount };
 }
 
+/** Vérifie le format AAAA-MM-JJ et que la date existe réellement (ex. 2026-02-30 est refusée). */
+function isValidIsoDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) {
+    return false;
+  }
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 /**
- * Parse la synthèse IA (Markdown produit par le back).
+ * Parse la synthèse IA (Markdown recopié par l'IA, validé par le back).
+ * Format attendu, lignes vides comprises :
+ *   ## Synthèse du débat
+ *   **Générée le :** AAAA-MM-JJ
+ *   {résumé}
+ *   **Consensus :** {consensus}
+ *   ### Arguments pour / ### Arguments contre (puces d'arguments)
  * Retourne null si le format n'est pas respecté : l'appelant affiche alors le Markdown brut.
  */
 export function parseDebateSummary(markdown: string): DebateSummary | null {
@@ -41,8 +58,18 @@ export function parseDebateSummary(markdown: string): DebateSummary | null {
     return null;
   }
 
+  // La première ligne non vide après le titre est la ligne de date.
+  const generatedIndex = lines.findIndex((line, index) => index > 0 && line !== '');
+  if (generatedIndex < 0 || !lines[generatedIndex].startsWith(GENERATED_PREFIX)) {
+    return null;
+  }
+  const generatedAt = lines[generatedIndex].slice(GENERATED_PREFIX.length).trim();
+  if (!isValidIsoDate(generatedAt)) {
+    return null;
+  }
+
   const consensusIndex = lines.findIndex((line) => line.startsWith(CONSENSUS_PREFIX));
-  if (consensusIndex < 0) {
+  if (consensusIndex <= generatedIndex) {
     return null;
   }
 
@@ -52,7 +79,7 @@ export function parseDebateSummary(markdown: string): DebateSummary | null {
   }
   const consensusEnd = firstSectionIndex < 0 ? lines.length : firstSectionIndex;
 
-  const summary = unescapeMarkdown(lines.slice(1, consensusIndex).join('\n').trim());
+  const summary = unescapeMarkdown(lines.slice(generatedIndex + 1, consensusIndex).join('\n').trim());
   const consensusLines = [
     lines[consensusIndex].slice(CONSENSUS_PREFIX.length),
     ...lines.slice(consensusIndex + 1, consensusEnd),
@@ -97,7 +124,7 @@ export function parseDebateSummary(markdown: string): DebateSummary | null {
     return null;
   }
 
-  return { summary, consensus, arguments: parsedArguments };
+  return { generatedAt, summary, consensus, arguments: parsedArguments };
 }
 
 /** Répartition POUR / CONTRE pondérée par le nombre de contributions (pourcentages entiers, somme = 100). */

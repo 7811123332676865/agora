@@ -23,6 +23,8 @@ export type SummaryArgument = {
 };
 
 export type DebateSummary = {
+  /** Date de génération, ISO AAAA-MM-JJ (recopiée par l'IA depuis le message du back). */
+  generatedAt: string;
   summary: string;
   consensus: string;
   arguments: SummaryArgument[];
