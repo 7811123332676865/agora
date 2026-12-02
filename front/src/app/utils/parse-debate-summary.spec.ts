@@ -3,6 +3,8 @@ import { SummaryArgument } from '../models/debate-summary';
 
 const DEBATE_1 = `## Synthèse du débat
 
+**Générée le :** 2026-11-29
+
 Le débat oppose les gains de productivité et de bien-être attendus de la semaine de 4 jours (essais britanniques et islandais, moins de stress, moins de trajets) à des craintes d'organisation pour les services continus et de fatigue due à des journées plus longues. Côté pour : productivité stable, santé, impact écologique, temps pour la famille. Côté contre : inéquité entre métiers et journées de 9 à 10 heures.
 
 **Consensus :** Les deux camps font de la qualité de vie au travail un enjeu central ; le désaccord porte sur l'organisation des services continus et sur la fatigue des journées plus longues.
@@ -20,6 +22,8 @@ Le débat oppose les gains de productivité et de bien-être attendus de la sema
 `;
 
 const DEBATE_2 = `## Synthèse du débat
+
+**Générée le :** 2026-11-29
 
 Le débat oppose le meilleur bilan carbone de la voiture électrique sur l'ensemble de son cycle de vie, ainsi que la baisse des particules fines et du bruit en ville, à des freins concrets : prix d'achat inaccessible pour les ménages modestes, bornes insuffisantes, extraction du lithium et du cobalt, risque de saturation du réseau électrique. Un contributeur répond que le nombre de bornes publiques double chaque année.
 
@@ -40,6 +44,8 @@ Le débat oppose le meilleur bilan carbone de la voiture électrique sur l'ensem
 `;
 
 const DEBATE_3 = `## Synthèse du débat
+
+**Générée le :** 2026-11-29
 
 Le débat oppose les gains du télétravail (concentration, productivité) à ses risques.
 
@@ -62,6 +68,8 @@ Le débat oppose les gains du télétravail (concentration, productivité) à se
 
 const DEBATE_4 = `## Synthèse du débat
 
+**Générée le :** 2026-11-29
+
 Le débat oppose les effets jugés néfastes des écrans à des objections sur la méthode.
 
 **Consensus :** Le désaccord porte moins sur les risques des écrans que sur le moyen d'agir.
@@ -81,6 +89,8 @@ Le débat oppose les effets jugés néfastes des écrans à des objections sur l
 
 const MINIMAL = `## Synthèse du débat
 
+**Générée le :** 2026-11-29
+
 Résumé.
 
 **Consensus :** Consensus.
@@ -97,6 +107,7 @@ function argumentOf(stance: SummaryArgument['stance'], contributionCount: number
 describe('parseDebateSummary', () => {
   it('parse le débat 1 (valeurs attendues de docs/test/reponse-ia.json)', () => {
     expect(parseDebateSummary(DEBATE_1)).toEqual({
+      generatedAt: '2026-11-29',
       summary:
         "Le débat oppose les gains de productivité et de bien-être attendus de la semaine de 4 jours (essais britanniques et islandais, moins de stress, moins de trajets) à des craintes d'organisation pour les services continus et de fatigue due à des journées plus longues. Côté pour : productivité stable, santé, impact écologique, temps pour la famille. Côté contre : inéquité entre métiers et journées de 9 à 10 heures.",
       consensus:
@@ -152,6 +163,8 @@ describe('parseDebateSummary', () => {
     const markdown = [
       '## Synthèse du débat',
       '',
+      '**Générée le :** 2026-11-29',
+      '',
       'Un \\*résumé\\* avec \\_tiret\\_ et \\`code\\` et \\[lien\\] et \\<b>',
       '\\# pas un titre',
       '',
@@ -163,10 +176,15 @@ describe('parseDebateSummary', () => {
     ].join('\n');
 
     expect(parseDebateSummary(markdown)).toEqual({
+      generatedAt: '2026-11-29',
       summary: 'Un *résumé* avec _tiret_ et `code` et [lien] et <b>\n# pas un titre',
       consensus: 'C*est \\ ok',
       arguments: [{ stance: 'AGAINST', title: 'Titre **gras** _x_', text: 'Texte [a](b) `c`', contributionCount: 2 }],
     });
+  });
+
+  it('lit la date de génération', () => {
+    expect(parseDebateSummary(MINIMAL)?.generatedAt).toBe('2026-11-29');
   });
 
   it('accepte une section de camp absente', () => {
@@ -196,6 +214,10 @@ describe('parseDebateSummary', () => {
       MINIMAL + '\n### Arguments pour\n\n- **B** (1 contribution) : T.\n',
       MINIMAL.replace('### Arguments pour\n\n- **Titre** (1 contribution) : Texte.\n', ''),
       MINIMAL.replace('### Arguments pour', '### Arguments neutres'),
+      MINIMAL.replace('**Générée le :** 2026-11-29\n\n', ''),
+      MINIMAL.replace('2026-11-29', '29/11/2026'),
+      MINIMAL.replace('2026-11-29', '2026-02-30'),
+      MINIMAL.replace('**Générée le :** 2026-11-29\n\nRésumé.\n\n', 'Résumé.\n\n**Générée le :** 2026-11-29\n\n'),
     ];
     for (const markdown of invalids) {
       expect(parseDebateSummary(markdown), markdown).toBeNull();
