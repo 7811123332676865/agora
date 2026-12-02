@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.summary h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.summary h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1rem 0 0.5rem;
+}
+
+.summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.summary li {
+  margin-bottom: 0.75rem;
+}
+
+.count {
+  color: #555;
+  font-size: 0.9rem;
+}

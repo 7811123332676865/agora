@@ -1,1 +1,9 @@
 .env
+.vscode/
+.idea/
+.claude/
+.github/
+/node_modules
+/docs/doc_tmp/
+/docs/mock/
+/docs/test/
