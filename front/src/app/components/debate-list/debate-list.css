@@ -1,0 +1,30 @@
+/* Colonne du fil : 760 px maximum, 20 px entre les cartes (sections 5.1 et 5.2) */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+}
+
+/* Titre de forum : Cinzel 30 px / 600 / +0,03 em (section 4.2) */
+h1 {
+  margin: 0;
+  font-family: var(--font-titre);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+/* Description du forum : texte secondaire */
+h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-texte);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 860px;
+}

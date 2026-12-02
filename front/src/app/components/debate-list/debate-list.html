@@ -1,0 +1,8 @@
+<h1>{{topicForum()}}</h1>
+<h2>{{describeForum()}}</h2>
+@if(forum(); as f){
+    @for(d of f.debates; track debateIds){
+        <app-debate [debate]="d"/>
+    }
+
+}
