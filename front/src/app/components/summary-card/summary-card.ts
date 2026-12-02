@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
-import { computeOpinionShare, parseDebateSummary } from '../../utils/parse-debate-summary';
+import { parseDebateSummary } from '../../utils/parse-debate-summary';
 
 @Component({
   imports: [MarkdownComponent],
@@ -29,9 +29,4 @@ export class SummaryCard {
   readonly argumentsAgainst = computed(
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
-
-  readonly opinionShare = computed(() => {
-    const parsed = this.parsed();
-    return parsed ? computeOpinionShare(parsed.arguments) : null;
-  });
 }

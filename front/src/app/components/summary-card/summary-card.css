@@ -2,29 +2,201 @@
   display: block;
 }
 
-.summary h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+.summary {
+  --indent: 46px;
+  --gutter: 24px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  max-width: 860px;
+  padding: 0 var(--gutter) 24px var(--indent);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-long);
+  font-family: var(--font-text);
 }
 
-.summary h3 {
-  font-size: 1.05rem;
+/* En-tête : pleine largeur de la carte malgré les retraits du conteneur */
+.summary h2 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0 calc(-1 * var(--gutter)) 0 calc(-1 * var(--indent));
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 20px;
   font-weight: 600;
-  margin: 1rem 0 0.5rem;
+}
+
+.summary h2::before {
+  content: '✦' / '';
+  margin-right: 8px;
+  color: var(--ocher);
+}
+
+.summary p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-long);
+  text-wrap: pretty;
+}
+
+/* Résumé */
+.summary > p:nth-of-type(1) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+/* Consensus */
+.summary > p:nth-of-type(2) {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--text-long);
+}
+
+.summary > p:nth-of-type(2) strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Colonnes pour / contre */
+.summary h3 {
+  margin: 0;
+  padding: 16px 16px 8px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--surface);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 .summary ul {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0 16px 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--surface);
+}
+
+.summary > h3:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 3;
+  color: var(--ink);
+}
+
+.summary > ul:nth-of-type(1) {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+.summary > h3:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 3;
+  color: var(--ocher);
+}
+
+.summary > ul:nth-of-type(2) {
+  grid-column: 2;
+  grid-row: 4;
 }
 
 .summary li {
-  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
 }
 
-.count {
-  color: #555;
-  font-size: 0.9rem;
+.summary li + li {
+  border-top: 1px solid var(--line);
+}
+
+.summary li strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.summary li p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-long);
+}
+
+.summary li .count {
+  order: 1;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* États et fallback */
+p[role='status'],
+p[role='alert'],
+markdown {
+  margin: 0;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+p[role='status'] {
+  color: var(--mute);
+}
+
+p[role='alert'] {
+  color: var(--ink);
+}
+
+markdown {
+  display: block;
+  color: var(--text-long);
+}
+
+@media (max-width: 640px) {
+  .summary {
+    --indent: 16px;
+
+    grid-template-columns: 1fr;
+  }
+
+  .summary > h3:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .summary > ul:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .summary > h3:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 5;
+    margin-top: 16px;
+  }
+
+  .summary > ul:nth-of-type(2) {
+    grid-column: 1;
+    grid-row: 6;
+  }
+
+  .summary > p:nth-of-type(2) {
+    grid-row: 7;
+  }
 }
