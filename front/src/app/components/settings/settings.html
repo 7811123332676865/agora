@@ -1,0 +1,48 @@
+<main class="page settings">
+  <div class="settings-top">
+    <h1>Modifier le profil</h1>
+    <a class="btn" routerLink="/profil">
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 5l-7 7 7 7" />
+      </svg>
+      Retour au profil
+    </a>
+  </div>
+
+  <section class="card settings-photo" aria-labelledby="photo-title">
+    <app-avatar />
+    <div class="settings-photo-info">
+      <h2 id="photo-title">Photo de profil</h2>
+      <p class="muted">JPG, PNG ou WebP, 5 Mo maximum. Une image carrée donne le meilleur rendu.</p>
+      <div class="actions">
+        <button class="btn gold" type="button">Importer une photo</button>
+        <button class="btn" type="button">Supprimer la photo</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Sections du profil">
+    @for (section of sections; track section.path) {
+      <a
+        class="btn"
+        [routerLink]="section.path"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >{{ section.label }}</a
+      >
+    }
+  </nav>
+
+  <router-outlet />
+</main>

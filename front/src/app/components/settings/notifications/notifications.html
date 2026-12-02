@@ -1,0 +1,65 @@
+<form
+  class="card settings-form"
+  aria-labelledby="notifications-title"
+  (submit)="$event.preventDefault()"
+>
+  <h2 id="notifications-title">Notifications</h2>
+  <p class="muted">
+    Choisissez où recevoir chaque notification : dans Agora (cloche) et/ou par e-mail.
+  </p>
+
+  <div class="setting-list">
+    @for (option of options; track option.title) {
+      <div class="setting-row" role="group" [attr.aria-label]="option.title">
+        <span>
+          <b>{{ option.title }}</b>
+          <small>{{ option.hint }}</small>
+        </span>
+        <span class="switches">
+          <label class="switch-label"
+            >Agora<input class="switch" type="checkbox" role="switch"
+          /></label>
+          <label class="switch-label"
+            >E-mail<input class="switch" type="checkbox" role="switch"
+          /></label>
+        </span>
+      </div>
+    }
+  </div>
+
+  <h3 class="settings-sub">E-mails</h3>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="email-frequency">Fréquence des e-mails</label>
+      <select class="input" id="email-frequency">
+        <option value="instant">Immédiatement</option>
+        <option value="daily">Un résumé par jour</option>
+        <option value="weekly">Un résumé par semaine</option>
+      </select>
+    </div>
+  </div>
+
+  <h3 class="settings-sub">Ne pas déranger</h3>
+  <label class="setting-row">
+    <span>
+      <b>Suspendre les notifications la nuit</b>
+      <small>Aucune notification entre les heures choisies.</small>
+    </span>
+    <input class="switch" type="checkbox" role="switch" />
+  </label>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="quiet-from">De</label>
+      <input class="input" id="quiet-from" type="time" value="22:00" />
+    </div>
+    <div class="field">
+      <label for="quiet-to">À</label>
+      <input class="input" id="quiet-to" type="time" value="08:00" />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn gold" type="submit">Enregistrer les modifications</button>
+    <a class="btn" routerLink="/profil">Annuler</a>
+  </div>
+</form>

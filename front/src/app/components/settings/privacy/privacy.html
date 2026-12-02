@@ -1,0 +1,67 @@
+<form class="card settings-form" aria-labelledby="privacy-title" (submit)="$event.preventDefault()">
+  <h2 id="privacy-title">Confidentialité</h2>
+  <fieldset class="field">
+    <legend class="label">Qui peut voir mon profil ?</legend>
+    <label class="choice"
+      ><input type="radio" name="visibility" value="public" checked />Tout le monde</label
+    >
+    <label class="choice"
+      ><input type="radio" name="visibility" value="members" />Membres connectés uniquement</label
+    >
+    <label class="choice"
+      ><input type="radio" name="visibility" value="private" />Moi uniquement</label
+    >
+  </fieldset>
+
+  <div class="setting-list">
+    @for (option of options; track option.title) {
+      <label class="setting-row">
+        <span>
+          <b>{{ option.title }}</b>
+          <small>{{ option.hint }}</small>
+        </span>
+        <input class="switch" type="checkbox" role="switch" />
+      </label>
+    }
+  </div>
+
+  <fieldset class="field">
+    <legend class="label">Qui peut me mentionner (@pseudo) ?</legend>
+    <label class="choice"
+      ><input type="radio" name="mentions" value="all" checked />Tous les membres</label
+    >
+    <label class="choice"
+      ><input type="radio" name="mentions" value="forums" />Membres de mes forums</label
+    >
+    <label class="choice"><input type="radio" name="mentions" value="none" />Personne</label>
+  </fieldset>
+
+  <div class="field">
+    <span class="label">Membres bloqués</span>
+    <small class="help">
+      Les membres bloqués ne voient plus votre profil et ne peuvent plus vous mentionner.
+    </small>
+    <div class="empty-inline">Aucun membre bloqué.</div>
+  </div>
+
+  <div class="setting-line">
+    <div>
+      <b>Mes données</b>
+      <small>Recevez une copie de vos débats, commentaires et paramètres.</small>
+    </div>
+    <button class="btn" type="button">Exporter mes données</button>
+  </div>
+
+  <div class="setting-line">
+    <div>
+      <b>Historique de recherche</b>
+      <small>Efface les recherches enregistrées sur votre compte.</small>
+    </div>
+    <button class="btn" type="button">Effacer l’historique</button>
+  </div>
+
+  <div class="actions">
+    <button class="btn gold" type="submit">Enregistrer les modifications</button>
+    <a class="btn" routerLink="/profil">Annuler</a>
+  </div>
+</form>

@@ -1,0 +1,102 @@
+<div class="settings-stack">
+  <form
+    class="card settings-form"
+    aria-labelledby="password-title"
+    (submit)="$event.preventDefault()"
+  >
+    <h2 id="password-title">Mot de passe</h2>
+    <div class="settings-grid">
+      @for (field of passwordFields; track field.id) {
+        <div class="field" [class.full-row]="field.id === 'current'">
+          <label [for]="'pw-' + field.id">{{ field.label }}</label>
+          <div class="password">
+            <input
+              class="input"
+              [id]="'pw-' + field.id"
+              [type]="visible()[field.id] ? 'text' : 'password'"
+              [autocomplete]="field.autocomplete"
+            />
+            <button
+              type="button"
+              class="eye"
+              aria-label="Afficher le mot de passe"
+              [attr.aria-pressed]="visible()[field.id]"
+              (click)="toggle(field.id)"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12C5 6.5 8.5 5 12 5s7 1.5 10 7c-3 5.5-6.5 7-10 7s-7-1.5-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+    <p class="help">
+      12 caractères minimum, avec une majuscule, une minuscule et un caractère spécial.
+    </p>
+    <div class="actions">
+      <button class="btn gold" type="submit">Changer le mot de passe</button>
+    </div>
+  </form>
+
+  <section class="card settings-form" aria-labelledby="mfa-title">
+    <h2 id="mfa-title">Double authentification</h2>
+    <div class="setting-list">
+      <label class="setting-row">
+        <span>
+          <b>Code par application</b>
+          <small>Google Authenticator, Authy ou une application équivalente.</small>
+        </span>
+        <input class="switch" type="checkbox" role="switch" />
+      </label>
+      <label class="setting-row">
+        <span>
+          <b>Code par SMS</b>
+          <small>Un code est envoyé au numéro renseigné dans vos informations personnelles.</small>
+        </span>
+        <input class="switch" type="checkbox" role="switch" />
+      </label>
+    </div>
+    <div class="setting-line">
+      <div>
+        <b>Codes de secours</b>
+        <small>À utiliser si vous n’avez plus accès à votre téléphone.</small>
+      </div>
+      <button class="btn" type="button">Générer des codes</button>
+    </div>
+  </section>
+
+  <section class="card settings-form" aria-labelledby="linked-title">
+    <h2 id="linked-title">Comptes associés</h2>
+    <div class="setting-line">
+      <div class="linked">
+        <img src="google.svg" width="24" height="24" alt="" />
+        <div>
+          <b>Google</b>
+          <small>Non associé</small>
+        </div>
+      </div>
+      <button class="btn" type="button">Associer</button>
+    </div>
+  </section>
+
+  <section class="card settings-form" aria-labelledby="sessions-title">
+    <h2 id="sessions-title">Sessions actives</h2>
+    <p class="muted">Appareils actuellement connectés à votre compte.</p>
+    <div class="empty-inline">Aucune autre session active.</div>
+    <div class="actions">
+      <button class="btn" type="button">Se déconnecter de tous les appareils</button>
+    </div>
+  </section>
+</div>

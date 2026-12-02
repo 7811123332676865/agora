@@ -1,0 +1,65 @@
+<form class="card settings-form" aria-labelledby="account-title" (submit)="$event.preventDefault()">
+  <h2 id="account-title">Informations personnelles</h2>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="pseudo">Pseudo</label>
+      <input class="input" id="pseudo" type="text" autocomplete="username" />
+      <small class="help">Visible par tous les membres. 3 à 20 caractères.</small>
+    </div>
+    <div class="field">
+      <label for="email">Adresse e-mail</label>
+      <input class="input" id="email" type="email" autocomplete="email" />
+      <small class="help">Utilisée pour la connexion et les notifications.</small>
+    </div>
+    <div class="field">
+      <label for="phone">Téléphone (facultatif)</label>
+      <input class="input" id="phone" type="tel" autocomplete="tel" />
+      <small class="help">Utilisé pour la double authentification par SMS.</small>
+    </div>
+    <div class="field">
+      <label for="birthdate">Date de naissance</label>
+      <input class="input" id="birthdate" type="date" autocomplete="bday" />
+      <small class="help">Facultatif. Elle n'est jamais affichée sur votre profil.</small>
+    </div>
+    <div class="field">
+      <label for="first-name">Prénom (facultatif)</label>
+      <input class="input" id="first-name" type="text" autocomplete="given-name" />
+    </div>
+    <div class="field">
+      <label for="last-name">Nom (facultatif)</label>
+      <input class="input" id="last-name" type="text" autocomplete="family-name" />
+      <small class="help">Le prénom et le nom ne sont jamais affichés publiquement.</small>
+    </div>
+    <div class="field">
+      <span class="label">Mot de passe</span>
+      <a class="btn self-start" routerLink="/parametres/securite">Modifier le mot de passe</a>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn gold" type="submit">Enregistrer les modifications</button>
+    <a class="btn" routerLink="/profil">Annuler</a>
+  </div>
+
+  <div class="danger-zone soft" role="group" aria-labelledby="deactivate-title">
+    <div>
+      <h3 id="deactivate-title">Désactiver mon compte</h3>
+      <p>
+        Votre profil est masqué jusqu’à votre prochaine connexion. Vos débats et commentaires
+        restent visibles de façon anonyme.
+      </p>
+    </div>
+    <button class="btn" type="button">Désactiver mon compte</button>
+  </div>
+
+  <div class="danger-zone" role="group" aria-labelledby="delete-title">
+    <div>
+      <h3 id="delete-title">Supprimer mon compte</h3>
+      <p>
+        Cette action est irréversible : votre profil et vos données personnelles seront
+        définitivement supprimés.
+      </p>
+    </div>
+    <button class="btn danger" type="button">Supprimer mon compte</button>
+  </div>
+</form>

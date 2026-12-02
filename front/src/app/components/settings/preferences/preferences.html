@@ -1,0 +1,102 @@
+<form
+  class="card settings-form"
+  aria-labelledby="preferences-title"
+  (submit)="$event.preventDefault()"
+>
+  <h2 id="preferences-title">Préférences de profil</h2>
+  <div class="settings-grid">
+    <div class="field full-row">
+      <label for="bio">Biographie</label>
+      <textarea
+        class="input"
+        id="bio"
+        rows="4"
+        maxlength="200"
+        aria-describedby="bio-count"
+        (input)="bioLength.set(bio.value.length)"
+        #bio
+      ></textarea>
+      <small class="help" id="bio-count">{{ bioLength() }} / 200 caractères</small>
+    </div>
+    <div class="field">
+      <label for="country">Pays</label>
+      <input class="input" id="country" type="text" autocomplete="country-name" />
+      <small class="help">Facultatif.</small>
+    </div>
+    <div class="field">
+      <label for="website">Site web (facultatif)</label>
+      <input class="input" id="website" type="url" autocomplete="url" placeholder="https://" />
+      <small class="help">Affiché sous votre biographie.</small>
+    </div>
+    <div class="field">
+      <label for="language">Langue de l'interface</label>
+      <select class="input" id="language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </div>
+    <fieldset class="field">
+      <legend class="label">Thème</legend>
+      <label class="choice"><input type="radio" name="theme" value="light" checked />Clair</label>
+      <label class="choice"><input type="radio" name="theme" value="dark" />Sombre</label>
+      <label class="choice"
+        ><input type="radio" name="theme" value="system" />Selon mon appareil</label
+      >
+    </fieldset>
+    <fieldset class="field">
+      <legend class="label">Langues des débats affichés</legend>
+      <label class="choice"><input type="checkbox" value="fr" />Français</label>
+      <label class="choice"><input type="checkbox" value="en" />English</label>
+      <label class="choice"><input type="checkbox" value="es" />Español</label>
+    </fieldset>
+  </div>
+
+  <h3 class="settings-sub">Fil d’actualité</h3>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="sort">Tri par défaut des débats</label>
+      <select class="input" id="sort">
+        <option value="relevant">Les plus pertinents</option>
+        <option value="recent">Les plus récents</option>
+        <option value="popular">Les plus populaires</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="comment-sort">Tri par défaut des commentaires</label>
+      <select class="input" id="comment-sort">
+        <option value="relevant">Pertinence</option>
+        <option value="recent">Plus récents</option>
+        <option value="oldest">Plus anciens</option>
+      </select>
+    </div>
+  </div>
+
+  <h3 class="settings-sub">Accessibilité</h3>
+  <div class="settings-grid">
+    <div class="field">
+      <label for="text-size">Taille du texte</label>
+      <select class="input" id="text-size">
+        <option value="normal">Normale</option>
+        <option value="large">Grande</option>
+        <option value="larger">Très grande</option>
+      </select>
+    </div>
+  </div>
+  <div class="setting-list">
+    @for (option of accessibility; track option.title) {
+      <label class="setting-row">
+        <span>
+          <b>{{ option.title }}</b>
+          <small>{{ option.hint }}</small>
+        </span>
+        <input class="switch" type="checkbox" role="switch" />
+      </label>
+    }
+  </div>
+
+  <div class="actions">
+    <button class="btn gold" type="submit">Enregistrer les modifications</button>
+    <a class="btn" routerLink="/profil">Annuler</a>
+  </div>
+</form>
