@@ -1,3 +1,35 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+:root {
+  --bg: #0f1b2d;
+  --surface: #16253b;
+  --sand: #1b2c45;
+  --sand2: #26395a;
+  --line: #2f4466;
+  --ctl: #7d8fa9;
+  --ink: #f2efe6;
+  --text-long: #e6e2d6;
+  --mute: #a9b2c0;
+  --navy: #e3c77a;
+  --onnavy: #0f1b2d;
+  --ocher: #c9a24a;
+  --navy-hover: #f0dc9a;
+  --font-title: 'Cinzel', serif;
+  --font-text: 'Source Sans 3', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.55;
+  padding: 24px 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}

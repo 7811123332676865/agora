@@ -9,15 +9,6 @@
       <p>{{ debate.summary }}</p>
       <p><strong>Consensus :</strong> {{ debate.consensus }}</p>
 
-      @if (opinionShare(); as share) {
-        <p class="share">
-          Répartition des avis : pour {{ share.forPercent }} % ({{ share.forCount }}
-          {{ share.forCount > 1 ? 'contributions' : 'contribution' }}) / contre
-          {{ share.againstPercent }} % ({{ share.againstCount }}
-          {{ share.againstCount > 1 ? 'contributions' : 'contribution' }})
-        </p>
-      }
-
       <h3>Arguments pour</h3>
       <ul>
         @for (argument of argumentsFor(); track $index) {
