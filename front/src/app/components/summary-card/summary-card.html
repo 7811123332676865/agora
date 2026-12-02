@@ -1,0 +1,52 @@
+@if (summary.isLoading()) {
+  <p role="status" id="summary-status">Chargement de la synthèse…</p>
+} @else if (summary.error()) {
+  <p role="alert" id="summary-error">La synthèse n'a pas pu être chargée.</p>
+} @else if (summary.hasValue()) {
+  @if (parsed(); as debate) {
+    <section class="summary" id="summary-text">
+      <h2>Synthèse du débat</h2>
+      <p>{{ debate.summary }}</p>
+      <p><strong>Consensus :</strong> {{ debate.consensus }}</p>
+
+      @if (opinionShare(); as share) {
+        <p class="share">
+          Répartition des avis : pour {{ share.forPercent }} % ({{ share.forCount }}
+          {{ share.forCount > 1 ? 'contributions' : 'contribution' }}) / contre
+          {{ share.againstPercent }} % ({{ share.againstCount }}
+          {{ share.againstCount > 1 ? 'contributions' : 'contribution' }})
+        </p>
+      }
+
+      <h3>Arguments pour</h3>
+      <ul>
+        @for (argument of argumentsFor(); track $index) {
+          <li>
+            <strong>{{ argument.title }}</strong>
+            <span class="count">
+              ({{ argument.contributionCount }}
+              {{ argument.contributionCount > 1 ? 'contributions' : 'contribution' }})
+            </span>
+            <p>{{ argument.text }}</p>
+          </li>
+        }
+      </ul>
+
+      <h3>Arguments contre</h3>
+      <ul>
+        @for (argument of argumentsAgainst(); track $index) {
+          <li>
+            <strong>{{ argument.title }}</strong>
+            <span class="count">
+              ({{ argument.contributionCount }}
+              {{ argument.contributionCount > 1 ? 'contributions' : 'contribution' }})
+            </span>
+            <p>{{ argument.text }}</p>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else {
+    <markdown [data]="rawMarkdown()"></markdown>
+  }
+}
