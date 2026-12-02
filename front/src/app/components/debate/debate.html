@@ -1,7 +1,21 @@
+<article class="carte">
+  <h3 class="titre">{{ debate().topic }}</h3>
+  <p class="resume">{{ debate().description }}</p>
 
-<p>{{debate().title}}</p>
-<p>{{debate().content}}</p>
-<p>{{debate().author}}</p>
-<p>{{debate().createdAt}}</p>
+  <footer class="pied">
+    <p class="meta">
+      <span class="avatar" aria-hidden="true">{{ debate().created_by }}</span>
+      <span>{{ debate().created_by }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ debate().created_at }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ debate().comments.length }} commentaires</span>
+    </p>
+    <button type="button" class="bouton-or"
+            [attr.aria-label]="'Participer au débat : ' + debate().topic">
+      Participer au débat
+    </button>
+  </footer>
 
-<p>Liaison avec les commentaires</p>
+  <p class="liaison">Liaison avec les commentaires</p>
+</article>

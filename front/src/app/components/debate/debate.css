@@ -1,59 +1,58 @@
-/* Carte de débat : surface, bordure 1 px, rayon 14, retrait 22 × 24, écart 16 (section 7.7) */
-:host {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  column-gap: 6px;
-  row-gap: 16px;
+:host { display: block; }
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 24px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 22px 24px;
 }
-
-p {
+.titre {
   margin: 0;
-}
-
-/* Le titre, le contenu et la ligne « Liaison » prennent toute la largeur */
-p:nth-of-type(1),
-p:nth-of-type(2),
-p:nth-of-type(5) {
-  grid-column: 1 / -1;
-}
-
-/* 1er <p> : titre de carte, Cinzel 20 / 1.4 / 600 */
-p:nth-of-type(1) {
-  font-family: var(--font-titre);
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 600;
+  font: 600 20px/1.4 var(--font-titre);
   color: var(--ink);
   text-wrap: balance;
 }
-
-/* 2e <p> : résumé, 16 / 1.55, couleur « texte long » */
-p:nth-of-type(2) {
+.resume {
+  margin: 0;
   font-size: 16px;
   line-height: 1.55;
   color: var(--ink-long);
   text-wrap: pretty;
 }
-
-/* 3e et 4e <p> : auteur et date côte à côte, comme « 248 participants · 612 commentaires » */
-p:nth-of-type(3),
-p:nth-of-type(4) {
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
   font-size: 14px;
   color: var(--mute);
 }
-
-p:nth-of-type(4)::before {
-  content: "· ";
+.avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--avatar);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
 }
-
-/* 5e <p> : provisoire, en attendant les commentaires */
-p:nth-of-type(5) {
+.liaison {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
   font-size: 13px;
   color: var(--mute);
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
 }
