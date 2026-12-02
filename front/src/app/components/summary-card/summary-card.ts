@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
@@ -29,4 +29,11 @@ export class SummaryCard {
   readonly argumentsAgainst = computed(
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
+
+  /** Repliée par défaut (exigence de la charte). */
+  readonly expanded = signal(false);
+
+  toggle(): void {
+    this.expanded.update((open) => !open);
+  }
 }
