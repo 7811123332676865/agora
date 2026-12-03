@@ -13,6 +13,7 @@ export function isSummary(value: unknown): value is Summary {
   );
 }
 
+/** Les types ci-dessous servent uniquement à l'affichage de la synthèse une fois passée par le parser */
 export type Stance = 'FOR' | 'AGAINST';
 
 export type SummaryArgument = {
