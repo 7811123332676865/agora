@@ -1,0 +1,11 @@
+<section>
+    @if(comments()){<p>{{ comments().length }} commentaires. Faites défiler vers la droite pour parcourir les fils.</p>}
+    <form>
+        <input id="input-comment" placeholder="Écrire un commentaire...">
+        <button>Répondre</button>
+    </form>
+    @for(c of comments(); track c.publication_id)
+    {
+        <app-comment [comment]="c"/>
+    }
+</section>

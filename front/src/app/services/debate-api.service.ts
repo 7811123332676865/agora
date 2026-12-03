@@ -1,39 +1,28 @@
-import { Service } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { Debate } from '../models/debate.model';
+import { Serialized, reviveDates } from '../utils/revive-dates';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class DebateApiService {
-    
+    private readonly http = inject(HttpClient);
+
+    async getById(id: Debate['publication_id']): Promise<Debate>
+    {
+        const debates = await this.getAll();
+        const debate = debates.find(d => d.publication_id === id);
+        if (!debate) {
+            throw new Error(`Debate ${id} introuvable`);
+        }
+        return debate;
+    }
+
     async getAll(): Promise<Debate[]>
     {
-        return [
-            {
-                publication_id: "1",
-                topic: "Le barbecue chez les pingouins",
-                description: "C'est pas parce qu'il fait froid qu'on peut pas se griller une chipo. \nBon. P'tite bière ?",
-                summary: undefined,
-                summary_timer: undefined,
-                share_count: 2,
-                closed_at: undefined,
-                forum_id: "126425",
-                comments: [],
-                pictures: [{picture_id: "1", alt:"pingouins-autour-barbecue", source: "pingouins.png"}],
-                created_at: new Date(),
-                updated_at: new Date(),
-                deleted_at: undefined,
-                created_by: {
-                    debater_id: "42",
-                    username: "Penpen",
-                    email: "fgfdkjngdfk@cdfsdf.com",
-                    registered_at: new Date("2026-10-10"),
-                    email_verified_at: new Date("2026-10-10"),
-                    last_login_at: new Date("2026-11-02"),
-                    password_hash: "yjdfvyudhfuighiud",
-                    updated_at: new Date("2026-10-15"),
-                    deleted_at: undefined
-                },
-            }
-          ];
-
+        const raw = await firstValueFrom(
+            this.http.get<Serialized<Debate>[]>('mock/debates.json')
+        );
+        return raw.map(d => reviveDates<Debate>(d));
     }
 }
