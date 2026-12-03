@@ -32,12 +32,6 @@ export const routes: Routes = [
         loadComponent: () => import('./components/settings/account/account').then((m) => m.Account),
       },
       {
-        path: 'securite',
-        title: 'Sécurité – Agora',
-        loadComponent: () =>
-          import('./components/settings/security/security').then((m) => m.Security),
-      },
-      {
         path: 'preferences',
         title: 'Préférences de profil – Agora',
         loadComponent: () =>

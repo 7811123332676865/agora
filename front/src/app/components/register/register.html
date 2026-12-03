@@ -1,25 +1,44 @@
 <app-auth-layout>
   <form
-    class="auth-card"
+    class="flex w-full flex-col gap-[18px] self-start rounded-[14px] border border-line bg-surface px-[18px] py-6 leading-normal desk:px-9 desk:py-7 compact:gap-3 compact:px-7 compact:py-[18px] max-w-[640px] desk:max-w-[760px]"
     aria-labelledby="register-title"
     novalidate
     [formGroup]="form"
     (ngSubmit)="submit()"
   >
-    <h1 id="register-title">Inscription</h1>
-    <button type="button" class="btn full">
+    <h1
+      id="register-title"
+      class="font-display text-[28px] leading-[1.2] font-semibold tracking-[0.03em] max-desk:text-2xl compact:text-2xl"
+    >
+      Inscription
+    </h1>
+    <button
+      type="button"
+      (click)="router.navigate(['/profil'])"
+      class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2 max-desk:min-h-12 compact:min-h-10"
+    >
       <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
     </button>
-    <div class="or"><span>ou</span></div>
+    <div
+      class="flex items-center gap-3.5 text-sm text-mute before:flex-1 before:border-t before:border-line before:content-[''] after:flex-1 after:border-t after:border-line after:content-['']"
+    >
+      <span>ou</span>
+    </div>
 
-    <div class="fields">
-      <div class="field">
-        <div class="label-row">
-          <label for="pseudo">Pseudo<span class="required" aria-hidden="true">*</span></label>
-          <span id="pseudo-help" class="help">3 à 20 caractères, visible par tous</span>
+    <div
+      class="grid grid-cols-[minmax(0,1fr)] items-start gap-[18px] desk:grid-cols-2 desk:gap-x-5 desk:gap-y-3.5 compact:gap-y-2.5"
+    >
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+          <label for="pseudo" class="text-sm font-semibold"
+            >Pseudo<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+          >
+          <span id="pseudo-help" class="text-[13px] text-mute"
+            >3 à 20 caractères, visible par tous</span
+          >
         </div>
         <input
-          class="input"
+          class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
           id="pseudo"
           type="text"
           formControlName="pseudo"
@@ -29,16 +48,26 @@
           [attr.aria-describedby]="showError('pseudo') ? 'pseudo-help pseudo-error' : 'pseudo-help'"
         />
         @if (showError('pseudo')) {
-          <p id="pseudo-error" class="field-error" role="alert">
-            Saisissez un pseudo de 3 à 20 caractères, sans « @ ».
+          <p
+            id="pseudo-error"
+            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
+            role="alert"
+          >
+            <span
+              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
+              aria-hidden="true"
+              >!</span
+            >Saisissez un pseudo de 3 à 20 caractères, sans « @ ».
           </p>
         }
       </div>
 
-      <div class="field">
-        <label for="email">Adresse e-mail<span class="required" aria-hidden="true">*</span></label>
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="email" class="text-sm font-semibold"
+          >Adresse e-mail<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+        >
         <input
-          class="input"
+          class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
           id="email"
           type="email"
           formControlName="email"
@@ -48,17 +77,27 @@
           [attr.aria-describedby]="showError('email') ? 'email-error' : null"
         />
         @if (showError('email')) {
-          <p id="email-error" class="field-error" role="alert">
-            Saisissez une adresse e-mail valide.
+          <p
+            id="email-error"
+            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
+            role="alert"
+          >
+            <span
+              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
+              aria-hidden="true"
+              >!</span
+            >Saisissez une adresse e-mail valide.
           </p>
         }
       </div>
 
-      <div class="field">
-        <label for="password">Mot de passe<span class="required" aria-hidden="true">*</span></label>
-        <div class="password">
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="password" class="text-sm font-semibold"
+          >Mot de passe<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+        >
+        <div class="relative">
           <input
-            class="input"
+            class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px] pr-13"
             id="password"
             [type]="passwordVisible() ? 'text' : 'password'"
             formControlName="password"
@@ -71,7 +110,7 @@
           />
           <button
             type="button"
-            class="eye"
+            class="absolute top-[3px] right-[3px] grid size-10 place-items-center rounded-lg text-mute aria-pressed:bg-sand2 max-desk:top-0.5 max-desk:right-0.5 max-desk:size-11 compact:top-px"
             aria-label="Afficher le mot de passe"
             [attr.aria-pressed]="passwordVisible()"
             (click)="passwordVisible.set(!passwordVisible())"
@@ -93,63 +132,113 @@
           </button>
         </div>
         @if (showError('password')) {
-          <p id="password-error" class="field-error" role="alert">
-            Le mot de passe ne respecte pas toutes les conditions.
+          <p
+            id="password-error"
+            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
+            role="alert"
+          >
+            <span
+              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
+              aria-hidden="true"
+              >!</span
+            >Le mot de passe ne respecte pas toutes les conditions.
           </p>
         }
       </div>
 
-      <div class="pw-rules full-row">
+      <div class="@container desk:order-1 desk:col-span-full">
         <div
-          class="box"
           id="password-rules"
-          [class.complete]="complete()"
-          [class.missing]="showError('password') && !complete()"
+          class="flex flex-col gap-2.5 rounded-[10px] border bg-sand px-3.5 py-3 text-sm leading-normal @min-[440px]:gap-2 @min-[440px]:py-2.5"
+          [class]="
+            complete() ? 'border-success' : showError('password') ? 'border-danger' : 'border-line'
+          "
         >
-          <p class="title">
+          <p class="flex justify-between gap-3">
             <b>{{
               complete() ? 'Toutes les conditions sont remplies' : 'Le mot de passe doit contenir :'
             }}</b>
-            <span aria-hidden="true">{{ metCount() }}/{{ rules().length }}</span>
+            <span class="text-mute tabular-nums" aria-hidden="true"
+              >{{ metCount() }}/{{ rules().length }}</span
+            >
           </p>
-          <div class="meter" aria-hidden="true">
+          <div class="grid auto-cols-fr grid-flow-col gap-1" aria-hidden="true">
             @for (rule of rules(); track rule.id; let index = $index) {
-              <i [class.on]="index < metCount()"></i>
+              <i
+                class="h-1 rounded-xs"
+                [class]="index < metCount() ? (complete() ? 'bg-success' : 'bg-ocher') : 'bg-line'"
+              ></i>
             }
           </div>
-          <ul>
+          <ul
+            class="flex flex-col gap-1.5 @min-[440px]:grid @min-[440px]:grid-cols-2 @min-[440px]:gap-x-5 @min-[440px]:gap-y-1"
+          >
             @for (rule of rules(); track rule.id) {
-              <li [class.met]="rule.met">
-                <span class="mark" aria-hidden="true">
+              <li
+                class="flex items-start gap-2.5 @min-[440px]:last:col-span-full"
+                [class]="
+                  rule.met ? 'text-ink' : showError('password') ? 'text-danger' : 'text-mute'
+                "
+              >
+                <span
+                  class="mt-px grid size-[18px] flex-none place-items-center rounded-full border-[1.5px]"
+                  [class]="
+                    rule.met
+                      ? 'border-success bg-success text-surface'
+                      : showError('password')
+                        ? 'border-danger'
+                        : 'border-ctl'
+                  "
+                  aria-hidden="true"
+                >
                   @if (rule.met) {
-                    <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    <svg
+                      class="size-3 fill-none stroke-current stroke-[3.5]"
+                      viewBox="0 0 24 24"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
                   } @else if (showError('password')) {
-                    <svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg>
+                    <svg
+                      class="size-3 fill-none stroke-current stroke-[3.5]"
+                      viewBox="0 0 24 24"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M7 7l10 10M17 7L7 17" />
+                    </svg>
                   }
                 </span>
                 <span>
                   {{ rule.label }}
                   @if (rule.id === 'special') {
-                    <code>{{ specialCharacters }}</code>
+                    <code
+                      class="block font-mono text-[13px] font-semibold tracking-[0.02em] text-accent @min-[440px]:ml-1.5 @min-[440px]:inline"
+                      >{{ specialCharacters }}</code
+                    >
                   }
-                  <span class="vh">{{ rule.met ? '(remplie)' : '(non remplie)' }}</span>
+                  <span class="sr-only">{{ rule.met ? '(remplie)' : '(non remplie)' }}</span>
                 </span>
               </li>
             }
           </ul>
         </div>
-        <p class="vh" aria-live="polite">
+        <p class="sr-only" aria-live="polite">
           {{ password() ? metCount() + ' conditions sur ' + rules().length + ' remplies' : '' }}
         </p>
       </div>
 
-      <div class="field">
-        <label for="confirmation"
-          >Confirmer le mot de passe<span class="required" aria-hidden="true">*</span></label
+      <div class="flex min-w-0 flex-col gap-1.5">
+        <label for="confirmation" class="text-sm font-semibold"
+          >Confirmer le mot de passe<span class="ml-[3px] text-danger" aria-hidden="true"
+            >*</span
+          ></label
         >
-        <div class="password">
+        <div class="relative">
           <input
-            class="input"
+            class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px] pr-13"
             id="confirmation"
             [type]="confirmationVisible() ? 'text' : 'password'"
             formControlName="confirmation"
@@ -160,7 +249,7 @@
           />
           <button
             type="button"
-            class="eye"
+            class="absolute top-[3px] right-[3px] grid size-10 place-items-center rounded-lg text-mute aria-pressed:bg-sand2 max-desk:top-0.5 max-desk:right-0.5 max-desk:size-11 compact:top-px"
             aria-label="Afficher la confirmation du mot de passe"
             [attr.aria-pressed]="confirmationVisible()"
             (click)="confirmationVisible.set(!confirmationVisible())"
@@ -182,18 +271,38 @@
           </button>
         </div>
         @if (showError('confirmation')) {
-          <p id="confirmation-error" class="field-error" role="alert">
-            Les deux mots de passe doivent être identiques.
+          <p
+            id="confirmation-error"
+            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
+            role="alert"
+          >
+            <span
+              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
+              aria-hidden="true"
+              >!</span
+            >Les deux mots de passe doivent être identiques.
           </p>
         } @else if (passwordsMatch()) {
-          <p class="field-success" role="status">Les mots de passe correspondent.</p>
+          <p
+            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-success"
+            role="status"
+          >
+            <span
+              class="grid size-[18px] flex-none place-items-center rounded-full bg-success text-xs font-bold text-surface"
+              aria-hidden="true"
+              >✓</span
+            >Les mots de passe correspondent.
+          </p>
         }
       </div>
     </div>
 
-    <div class="field">
-      <div class="choice consent">
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <div
+        class="flex min-h-11 items-center gap-2.5 text-[15px] max-desk:min-h-12 compact:min-h-10 items-start pt-2.5 compact:pt-2"
+      >
         <input
+          class="size-5 flex-none accent-accent max-desk:size-6 mt-px"
           id="termsAccepted"
           type="checkbox"
           formControlName="termsAccepted"
@@ -203,25 +312,39 @@
         />
         <label for="termsAccepted"
           >J’accepte les conditions d’utilisation et la politique de confidentialité<span
-            class="required"
+            class="ml-[3px] text-danger"
             aria-hidden="true"
             >*</span
           ></label
         >
       </div>
       @if (showError('termsAccepted')) {
-        <p id="terms-error" class="field-error" role="alert">
-          Vous devez accepter les conditions et la politique de confidentialité.
+        <p
+          id="terms-error"
+          class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
+          role="alert"
+        >
+          <span
+            class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
+            aria-hidden="true"
+            >!</span
+          >Vous devez accepter les conditions et la politique de confidentialité.
         </p>
       }
     </div>
 
-    <p class="notice" role="status">{{ notice() }}</p>
-
-    <button type="submit" class="btn gold full">Créer mon compte</button>
-    <hr />
-    <p class="muted center">
-      Déjà un compte ? <a class="link" routerLink="/connexion">Se connecter</a>
+    <button
+      type="submit"
+      class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover max-desk:min-h-[52px] compact:min-h-10"
+    >
+      Créer mon compte
+    </button>
+    <hr class="border-line compact:hidden" />
+    <p class="text-center text-[15px] text-mute">
+      Déjà un compte ?
+      <a class="font-semibold text-accent underline underline-offset-[3px]" routerLink="/connexion"
+        >Se connecter</a
+      >
     </p>
   </form>
 </app-auth-layout>

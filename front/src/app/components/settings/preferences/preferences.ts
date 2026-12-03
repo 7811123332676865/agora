@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UserService } from '../../../services/user.service';
 
 @Component({
   imports: [RouterLink],
@@ -7,15 +8,13 @@ import { RouterLink } from '@angular/router';
   templateUrl: './preferences.html',
 })
 export class Preferences {
-  protected readonly bioLength = signal(0);
+  protected readonly user = inject(UserService).user;
+  protected readonly settings = computed(() => this.user().settings);
+  protected readonly bioLength = signal(this.user().bio.length);
 
-  protected readonly accessibility = [
-    { title: 'Réduire les animations', hint: 'Limite les transitions et les effets de mouvement.' },
-    { title: 'Contraste renforcé', hint: 'Accentue les bordures et les couleurs du texte.' },
-    { title: 'Souligner tous les liens', hint: 'Les liens restent soulignés partout.' },
-    {
-      title: 'Police adaptée à la dyslexie',
-      hint: 'Remplace la police du texte courant par une police plus lisible.',
-    },
+  protected readonly languages = [
+    { id: 'fr', label: 'Français' },
+    { id: 'en', label: 'English' },
+    { id: 'es', label: 'Español' },
   ];
 }

@@ -7,7 +7,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../auth-layout/auth-layout';
 
 const PASSWORD_RULES = [
@@ -44,6 +44,7 @@ type FieldName = 'pseudo' | 'email' | 'password' | 'confirmation' | 'termsAccept
 })
 export class Register {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly router = inject(Router);
 
   protected readonly specialCharacters = '! @ # $ % ^ & * ( ) - _ + = . , ? ; :';
 
@@ -73,7 +74,6 @@ export class Register {
   protected readonly submitted = signal(false);
   protected readonly passwordVisible = signal(false);
   protected readonly confirmationVisible = signal(false);
-  protected readonly notice = signal('');
 
   constructor() {
     this.form.controls.password.valueChanges
@@ -88,13 +88,12 @@ export class Register {
 
   protected submit(): void {
     this.submitted.set(true);
-    this.notice.set('');
     if (this.form.invalid) {
       const names = Object.keys(this.form.controls) as FieldName[];
       const name = names.find((field) => this.form.controls[field].invalid);
       this.host.nativeElement.querySelector<HTMLInputElement>(`#${name}`)?.focus();
       return;
     }
-    this.notice.set('La création de compte n’est pas encore disponible.');
+    this.router.navigate(['/profil']);
   }
 }

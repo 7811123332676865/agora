@@ -1,6 +1,6 @@
 import { Component, ElementRef, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../auth-layout/auth-layout';
 
 @Component({
@@ -10,6 +10,7 @@ import { AuthLayout } from '../auth-layout/auth-layout';
 })
 export class Login {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  protected readonly router = inject(Router);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
     identifier: ['', [Validators.required, Validators.pattern(/\S/)]],
@@ -18,7 +19,6 @@ export class Login {
   });
   protected readonly submitted = signal(false);
   protected readonly passwordVisible = signal(false);
-  protected readonly notice = signal('');
 
   protected showError(name: 'identifier' | 'password'): boolean {
     return this.submitted() && this.form.controls[name].invalid;
@@ -26,12 +26,11 @@ export class Login {
 
   protected submit(): void {
     this.submitted.set(true);
-    this.notice.set('');
     if (this.form.invalid) {
       const name = this.form.controls.identifier.invalid ? 'identifier' : 'password';
       this.host.nativeElement.querySelector<HTMLInputElement>(`#${name}`)?.focus();
       return;
     }
-    this.notice.set('La connexion n’est pas encore disponible.');
+    this.router.navigate(['/profil']);
   }
 }

@@ -10,7 +10,6 @@ import { Avatar } from '../avatar/avatar';
 export class Settings {
   protected readonly sections = [
     { path: '/parametres', label: 'Informations personnelles' },
-    { path: '/parametres/securite', label: 'Sécurité' },
     { path: '/parametres/preferences', label: 'Préférences de profil' },
     { path: '/parametres/confidentialite', label: 'Confidentialité' },
     { path: '/parametres/notifications', label: 'Notifications' },

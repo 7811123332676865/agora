@@ -1,7 +1,14 @@
-<main class="page settings">
-  <div class="settings-top">
-    <h1>Modifier le profil</h1>
-    <a class="btn" routerLink="/profil">
+<main
+  class="mx-auto flex w-full max-w-[880px] flex-col gap-5 px-4 pt-6 pb-12 lg:px-10 lg:pt-8 lg:pb-16"
+>
+  <div class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+    <h1 class="font-display text-[28px] leading-tight font-semibold tracking-[0.03em]">
+      Modifier le profil
+    </h1>
+    <a
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      routerLink="/profil"
+    >
       <svg
         width="18"
         height="18"
@@ -19,22 +26,39 @@
     </a>
   </div>
 
-  <section class="card settings-photo" aria-labelledby="photo-title">
+  <section
+    class="flex flex-wrap items-center gap-x-7 gap-y-5 rounded-[14px] border border-line bg-surface p-5 lg:px-7 lg:py-6"
+    aria-labelledby="photo-title"
+  >
     <app-avatar />
-    <div class="settings-photo-info">
-      <h2 id="photo-title">Photo de profil</h2>
-      <p class="muted">JPG, PNG ou WebP, 5 Mo maximum. Une image carrée donne le meilleur rendu.</p>
-      <div class="actions">
-        <button class="btn gold" type="button">Importer une photo</button>
-        <button class="btn" type="button">Supprimer la photo</button>
+    <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-2">
+      <h2 id="photo-title" class="font-display text-xl font-semibold tracking-[0.03em]">
+        Photo de profil
+      </h2>
+      <p class="text-[15px] text-mute">
+        JPG, PNG ou WebP, 5 Mo maximum. Une image carrée donne le meilleur rendu.
+      </p>
+      <div class="mt-1 flex flex-wrap gap-x-3 gap-y-2.5">
+        <button
+          class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+          type="button"
+        >
+          Importer une photo
+        </button>
+        <button
+          class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+          type="button"
+        >
+          Supprimer la photo
+        </button>
       </div>
     </div>
   </section>
 
-  <nav class="tabs" aria-label="Sections du profil">
+  <nav class="flex flex-wrap gap-2" aria-label="Sections du profil">
     @for (section of sections; track section.path) {
       <a
-        class="btn"
+        class="inline-flex min-h-10 items-center rounded-md border border-line bg-surface px-[18px] text-sm font-semibold text-accent hover:bg-sand2 aria-[current=page]:border-2 aria-[current=page]:border-accent"
         [routerLink]="section.path"
         routerLinkActive
         ariaCurrentWhenActive="page"

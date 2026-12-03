@@ -1,65 +1,103 @@
-<form class="card settings-form" aria-labelledby="account-title" (submit)="$event.preventDefault()">
-  <h2 id="account-title">Informations personnelles</h2>
-  <div class="settings-grid">
-    <div class="field">
-      <label for="pseudo">Pseudo</label>
-      <input class="input" id="pseudo" type="text" autocomplete="username" />
-      <small class="help">Visible par tous les membres. 3 à 20 caractères.</small>
+<form
+  class="flex flex-col gap-[22px] rounded-[14px] border border-line bg-surface p-5 lg:px-7 lg:py-[26px]"
+  aria-labelledby="account-title"
+  (submit)="$event.preventDefault()"
+>
+  <h2 id="account-title" class="font-display text-[22px] font-semibold tracking-[0.03em]">
+    Informations personnelles
+  </h2>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="pseudo" class="text-sm font-semibold">Pseudo</label>
+      <input
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="pseudo"
+        type="text"
+        autocomplete="username"
+        [value]="user().pseudo"
+      />
+      <small class="text-[13px] text-mute">Visible par tous les membres. 3 à 20 caractères.</small>
     </div>
-    <div class="field">
-      <label for="email">Adresse e-mail</label>
-      <input class="input" id="email" type="email" autocomplete="email" />
-      <small class="help">Utilisée pour la connexion et les notifications.</small>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="email" class="text-sm font-semibold">Adresse e-mail</label>
+      <input
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="email"
+        type="email"
+        autocomplete="email"
+        [value]="user().email"
+      />
+      <small class="text-[13px] text-mute">Utilisée pour la connexion et les notifications.</small>
     </div>
-    <div class="field">
-      <label for="phone">Téléphone (facultatif)</label>
-      <input class="input" id="phone" type="tel" autocomplete="tel" />
-      <small class="help">Utilisé pour la double authentification par SMS.</small>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="phone" class="text-sm font-semibold">Téléphone (facultatif)</label>
+      <input
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="phone"
+        type="tel"
+        autocomplete="tel"
+        [value]="user().phone"
+      />
+      <small class="text-[13px] text-mute">Utilisé pour la double authentification par SMS.</small>
     </div>
-    <div class="field">
-      <label for="birthdate">Date de naissance</label>
-      <input class="input" id="birthdate" type="date" autocomplete="bday" />
-      <small class="help">Facultatif. Elle n'est jamais affichée sur votre profil.</small>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="birthdate" class="text-sm font-semibold">Date de naissance</label>
+      <input
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="birthdate"
+        type="date"
+        autocomplete="bday"
+        [value]="user().birthdate"
+      />
+      <small class="text-[13px] text-mute"
+        >Facultatif. Elle n'est jamais affichée sur votre profil.</small
+      >
     </div>
-    <div class="field">
-      <label for="first-name">Prénom (facultatif)</label>
-      <input class="input" id="first-name" type="text" autocomplete="given-name" />
-    </div>
-    <div class="field">
-      <label for="last-name">Nom (facultatif)</label>
-      <input class="input" id="last-name" type="text" autocomplete="family-name" />
-      <small class="help">Le prénom et le nom ne sont jamais affichés publiquement.</small>
-    </div>
-    <div class="field">
-      <span class="label">Mot de passe</span>
-      <a class="btn self-start" routerLink="/parametres/securite">Modifier le mot de passe</a>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <span class="text-sm font-semibold">Mot de passe</span>
+      <button
+        class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+        type="button"
+      >
+        Modifier le mot de passe
+      </button>
+      <small class="text-[13px] text-mute"
+        >Dernière modification le {{ user().passwordChangedAt | date: 'd MMMM y' }}.</small
+      >
     </div>
   </div>
 
-  <div class="actions">
-    <button class="btn gold" type="submit">Enregistrer les modifications</button>
-    <a class="btn" routerLink="/profil">Annuler</a>
+  <div class="flex flex-wrap gap-x-3 gap-y-2.5">
+    <button
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+      type="submit"
+    >
+      Enregistrer les modifications
+    </button>
+    <a
+      class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      routerLink="/profil"
+      >Annuler</a
+    >
   </div>
 
-  <div class="danger-zone soft" role="group" aria-labelledby="deactivate-title">
-    <div>
-      <h3 id="deactivate-title">Désactiver mon compte</h3>
-      <p>
-        Votre profil est masqué jusqu’à votre prochaine connexion. Vos débats et commentaires
-        restent visibles de façon anonyme.
-      </p>
-    </div>
-    <button class="btn" type="button">Désactiver mon compte</button>
-  </div>
-
-  <div class="danger-zone" role="group" aria-labelledby="delete-title">
-    <div>
-      <h3 id="delete-title">Supprimer mon compte</h3>
-      <p>
+  <div
+    class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3.5 rounded-xl border border-danger px-5 py-[18px]"
+    role="group"
+    aria-labelledby="delete-title"
+  >
+    <div class="min-w-0 flex-[1_1_280px]">
+      <h3 id="delete-title" class="mb-1 text-[17px] font-bold text-danger">Supprimer mon compte</h3>
+      <p class="text-sm">
         Cette action est irréversible : votre profil et vos données personnelles seront
         définitivement supprimés.
       </p>
     </div>
-    <button class="btn danger" type="button">Supprimer mon compte</button>
+    <button
+      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border-2 border-danger bg-transparent px-[22px] text-[15px] font-semibold text-danger hover:bg-danger-soft"
+      type="button"
+    >
+      Supprimer mon compte
+    </button>
   </div>
 </form>
