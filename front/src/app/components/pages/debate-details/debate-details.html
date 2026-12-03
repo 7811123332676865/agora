@@ -11,7 +11,10 @@
                         <button>Partager</button>
                     </div>
                 </div>
-                @if(debate_author(); as a) {<p id="debate-metadata">Posté par {{ a.username }} · {{ d.created_at.getDate() }}/{{ d.created_at.getMonth() }} · {{ d.comments.length }} commentaires</p>}
+                @if(debate_author(); as a) 
+                {
+                    <p id="debate-metadata">Posté par {{ a.username }} · {{ d.created_at.getDate() }}/{{ d.created_at.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.share_count }} partages </p>
+                }
                 <p id="debate-description"> {{ d.description }} </p>
                 @if(d.pictures.length > 0)
                 {
@@ -50,5 +53,5 @@
             } -->
         </section>
     </article>
-    <app-comment-thread/>
+    @if(debate(); as d){<app-comment-thread [comment_thread]="d.comments" />}
 </section>
