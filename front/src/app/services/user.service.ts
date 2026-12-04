@@ -14,7 +14,6 @@ const MOCK_USER: User = {
   settings: {
     language: 'fr',
     theme: 'light',
-    debateLanguages: ['fr', 'en'],
     visibility: 'public',
     privacy: [
       {

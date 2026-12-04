@@ -12,9 +12,10 @@ export class Preferences {
   protected readonly settings = computed(() => this.user().settings);
   protected readonly bioLength = signal(this.user().bio.length);
 
+  protected readonly countries = ['France', 'United States of America'];
+
   protected readonly languages = [
     { id: 'fr', label: 'Français' },
-    { id: 'en', label: 'English' },
-    { id: 'es', label: 'Español' },
+    { id: 'en', label: 'English (USA)' },
   ];
 }

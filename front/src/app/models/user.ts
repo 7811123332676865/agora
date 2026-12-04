@@ -22,9 +22,8 @@ export type User = {
   country: string;
   memberSince: string;
   settings: {
-    language: 'fr' | 'en' | 'es';
+    language: 'fr' | 'en';
     theme: 'light' | 'dark' | 'system';
-    debateLanguages: string[];
     visibility: 'public' | 'members' | 'private';
     privacy: PrivacySetting[];
     notifications: NotificationSetting[];
