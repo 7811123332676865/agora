@@ -1,10 +1,10 @@
-import { Injectable, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { User } from '../models/user.model';
 import { Serialized, reviveDates } from '../utils/revive-dates';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class UserApiService {
     private readonly http = inject(HttpClient);
 

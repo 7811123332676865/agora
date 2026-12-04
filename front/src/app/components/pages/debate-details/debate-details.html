@@ -29,7 +29,7 @@
                         </div>
                     }
                 }
-                <!-- <app-debate-summary/> -->
+                <!-- <app-debate-summary [debateId]="debate().publicationId"/> -->
             }
         </div>
         <section id="forum-info-container">
@@ -53,5 +53,5 @@
             } -->
         </section>
     </article>
-    @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" />}
+    @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" [debateId]="d.publicationId"/>}
 </section>
