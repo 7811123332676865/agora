@@ -10,7 +10,7 @@ import { FieldError } from '../field-error/field-error';
   templateUrl: './login.html',
 })
 export class Login {
-  protected readonly router = inject(Router);
+  private readonly router = inject(Router);
 
   private readonly credentials = signal({ identifier: '', password: '' });
 
@@ -24,11 +24,15 @@ export class Login {
     {
       submission: {
         action: async () => {
-          await this.router.navigate(['/profile']);
+          await this.router.navigateByUrl('/profile');
         },
       },
     },
   );
 
   protected readonly passwordVisible = signal(false);
+
+  protected continueWithGoogle(): void {
+    this.router.navigateByUrl('/profile');
+  }
 }

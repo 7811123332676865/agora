@@ -12,7 +12,7 @@
     </h1>
     <button
       type="button"
-      (click)="router.navigate(['/profile'])"
+      (click)="continueWithGoogle()"
       class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2 max-desk:min-h-12 compact:min-h-10"
     >
       <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
@@ -25,7 +25,7 @@
 
     <div class="flex min-w-0 flex-col gap-1.5">
       <label for="identifier" class="text-sm font-semibold"
-        >Pseudo ou e-mail<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+        >Pseudo ou e-mail<span class="text-danger" aria-hidden="true">*</span></label
       >
       <input
         class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
@@ -41,7 +41,7 @@
 
     <div class="flex min-w-0 flex-col gap-1.5">
       <label for="password" class="text-sm font-semibold"
-        >Mot de passe<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+        >Mot de passe<span class="text-danger" aria-hidden="true">*</span></label
       >
       <div class="relative">
         <input
@@ -96,9 +96,7 @@
     <hr class="border-line compact:hidden" />
     <p class="text-center text-[15px] text-mute">
       Pas encore de compte ?
-      <a
-        class="font-semibold text-accent underline underline-offset-[3px]"
-        routerLink="/register"
+      <a class="font-semibold text-accent underline underline-offset-[3px]" routerLink="/register"
         >Créer un compte</a
       >
     </p>

@@ -21,7 +21,6 @@ export type User = {
   bio: string;
   country: string;
   memberSince: string;
-  passwordChangedAt: string;
   settings: {
     language: 'fr' | 'en' | 'es';
     theme: 'light' | 'dark' | 'system';

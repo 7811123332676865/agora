@@ -1,7 +1,6 @@
 import { Service, computed, signal } from '@angular/core';
 import { User } from '../models/user';
 
-/** Données fictives de l'utilisateur connecté, en attendant l'API. */
 const MOCK_USER: User = {
   pseudo: 'John_Doe',
   firstName: 'John',
@@ -12,7 +11,6 @@ const MOCK_USER: User = {
   bio: 'Passionné de démocratie locale et d’histoire. J’aime les débats où l’on change d’avis.',
   country: 'France',
   memberSince: '2025-03-14',
-  passwordChangedAt: '2026-08-02',
   settings: {
     language: 'fr',
     theme: 'light',

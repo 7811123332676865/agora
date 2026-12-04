@@ -50,6 +50,5 @@ export const routes: Routes = [
       },
     ],
   },
-  // Sans page d'accueil dans cette branche, toute autre adresse mène à la connexion.
   { path: '**', redirectTo: 'login' },
 ];

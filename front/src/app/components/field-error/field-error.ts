@@ -1,7 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { FieldTree } from '@angular/forms/signals';
 
-/** Affiche la première erreur d'un champ, une fois que l'utilisateur l'a touché. */
 @Component({
   selector: 'app-field-error',
   template: `

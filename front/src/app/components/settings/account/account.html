@@ -16,7 +16,6 @@
         autocomplete="username"
         [value]="user().pseudo"
       />
-      <small class="text-[13px] text-mute">Visible par tous les membres. 3 à 20 caractères.</small>
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">
       <label for="email" class="text-sm font-semibold">Adresse e-mail</label>
@@ -27,7 +26,6 @@
         autocomplete="email"
         [value]="user().email"
       />
-      <small class="text-[13px] text-mute">Utilisée pour la connexion et les notifications.</small>
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">
       <label for="phone" class="text-sm font-semibold">Téléphone (facultatif)</label>
@@ -38,7 +36,6 @@
         autocomplete="tel"
         [value]="user().phone"
       />
-      <small class="text-[13px] text-mute">Utilisé pour la double authentification par SMS.</small>
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">
       <label for="birthdate" class="text-sm font-semibold">Date de naissance</label>
@@ -49,21 +46,16 @@
         autocomplete="bday"
         [value]="user().birthdate"
       />
-      <small class="text-[13px] text-mute"
-        >Facultatif. Elle n'est jamais affichée sur votre profil.</small
-      >
     </div>
     <div class="flex min-w-0 flex-col gap-1.5">
       <span class="text-sm font-semibold">Mot de passe</span>
       <button
         class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
         type="button"
+        (click)="modal.set('password')"
       >
         Modifier le mot de passe
       </button>
-      <small class="text-[13px] text-mute"
-        >Dernière modification le {{ user().passwordChangedAt | date: 'd MMMM y' }}.</small
-      >
     </div>
   </div>
 
@@ -96,8 +88,20 @@
     <button
       class="inline-flex min-h-11 items-center justify-center rounded-[10px] border-2 border-danger bg-transparent px-[22px] text-[15px] font-semibold text-danger hover:bg-danger-soft"
       type="button"
+      (click)="modal.set('delete')"
     >
       Supprimer mon compte
     </button>
   </div>
 </form>
+
+<app-modal
+  title="Modifier le mot de passe"
+  [open]="modal() === 'password'"
+  (closed)="modal.set(null)"
+>
+  @if (modal() === 'password') {
+    <app-change-password (closed)="modal.set(null)" />
+  }
+</app-modal>
+<app-modal title="Supprimer mon compte" [open]="modal() === 'delete'" (closed)="modal.set(null)" />

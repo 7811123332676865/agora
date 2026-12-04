@@ -25,7 +25,7 @@ export class ForgotPassword {
     {
       submission: {
         action: async () => {
-          await this.router.navigate(['/login']);
+          await this.router.navigateByUrl('/login');
         },
       },
     },

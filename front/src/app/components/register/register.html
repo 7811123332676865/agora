@@ -12,7 +12,7 @@
     </h1>
     <button
       type="button"
-      (click)="router.navigate(['/profile'])"
+      (click)="continueWithGoogle()"
       class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2 max-desk:min-h-12 compact:min-h-10"
     >
       <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
@@ -29,7 +29,7 @@
       <div class="flex min-w-0 flex-col gap-1.5">
         <div class="flex flex-wrap items-baseline justify-between gap-x-3">
           <label for="pseudo" class="text-sm font-semibold"
-            >Pseudo<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+            >Pseudo<span class="text-danger" aria-hidden="true">*</span></label
           >
           <span id="pseudo-help" class="text-[13px] text-mute"
             >3 à 20 caractères, visible par tous</span
@@ -49,7 +49,7 @@
 
       <div class="flex min-w-0 flex-col gap-1.5">
         <label for="email" class="text-sm font-semibold"
-          >Adresse e-mail<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+          >Adresse e-mail<span class="text-danger" aria-hidden="true">*</span></label
         >
         <input
           class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
@@ -65,7 +65,7 @@
 
       <div class="flex min-w-0 flex-col gap-1.5">
         <label for="password" class="text-sm font-semibold"
-          >Mot de passe<span class="ml-[3px] text-danger" aria-hidden="true">*</span></label
+          >Mot de passe<span class="text-danger" aria-hidden="true">*</span></label
         >
         <div class="relative">
           <input
@@ -103,95 +103,9 @@
         <app-field-error id="password-error" [field]="registerForm.password" />
       </div>
 
-      <div class="@container desk:order-1 desk:col-span-full">
-        <div
-          id="password-rules"
-          class="flex flex-col gap-2.5 rounded-[10px] border bg-sand px-3.5 py-3 text-sm leading-normal @min-[440px]:gap-2 @min-[440px]:py-2.5"
-          [class]="
-            complete() ? 'border-success' : showError('password') ? 'border-danger' : 'border-line'
-          "
-        >
-          <p class="flex justify-between gap-3">
-            <b>{{
-              complete() ? 'Toutes les conditions sont remplies' : 'Le mot de passe doit contenir :'
-            }}</b>
-            <span class="text-mute tabular-nums" aria-hidden="true"
-              >{{ metCount() }}/{{ rules().length }}</span
-            >
-          </p>
-          <div class="grid auto-cols-fr grid-flow-col gap-1" aria-hidden="true">
-            @for (rule of rules(); track rule.id; let index = $index) {
-              <i
-                class="h-1 rounded-xs"
-                [class]="index < metCount() ? (complete() ? 'bg-success' : 'bg-ocher') : 'bg-line'"
-              ></i>
-            }
-          </div>
-          <ul
-            class="flex flex-col gap-1.5 @min-[440px]:grid @min-[440px]:grid-cols-2 @min-[440px]:gap-x-5 @min-[440px]:gap-y-1"
-          >
-            @for (rule of rules(); track rule.id) {
-              <li
-                class="flex items-start gap-2.5 @min-[440px]:last:col-span-full"
-                [class]="
-                  rule.met ? 'text-ink' : showError('password') ? 'text-danger' : 'text-mute'
-                "
-              >
-                <span
-                  class="mt-px grid size-[18px] flex-none place-items-center rounded-full border-[1.5px]"
-                  [class]="
-                    rule.met
-                      ? 'border-success bg-success text-surface'
-                      : showError('password')
-                        ? 'border-danger'
-                        : 'border-ctl'
-                  "
-                  aria-hidden="true"
-                >
-                  @if (rule.met) {
-                    <svg
-                      class="size-3 fill-none stroke-current stroke-[3.5]"
-                      viewBox="0 0 24 24"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M5 12.5l4.5 4.5L19 7.5" />
-                    </svg>
-                  } @else if (showError('password')) {
-                    <svg
-                      class="size-3 fill-none stroke-current stroke-[3.5]"
-                      viewBox="0 0 24 24"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M7 7l10 10M17 7L7 17" />
-                    </svg>
-                  }
-                </span>
-                <span>
-                  {{ rule.label }}
-                  @if (rule.id === 'special') {
-                    <code
-                      class="block font-mono text-[13px] font-semibold tracking-[0.02em] text-accent @min-[440px]:ml-1.5 @min-[440px]:inline"
-                      >{{ specialCharacters }}</code
-                    >
-                  }
-                  <span class="sr-only">{{ rule.met ? '(remplie)' : '(non remplie)' }}</span>
-                </span>
-              </li>
-            }
-          </ul>
-        </div>
-        <p class="sr-only" aria-live="polite">
-          {{ password() ? metCount() + ' conditions sur ' + rules().length + ' remplies' : '' }}
-        </p>
-      </div>
-
       <div class="flex min-w-0 flex-col gap-1.5">
         <label for="confirmation" class="text-sm font-semibold"
-          >Confirmer le mot de passe<span class="ml-[3px] text-danger" aria-hidden="true"
-            >*</span
-          ></label
+          >Confirmer le mot de passe<span class="text-danger" aria-hidden="true">*</span></label
         >
         <div class="relative">
           <input
@@ -240,6 +154,13 @@
           </p>
         }
       </div>
+
+      <app-password-checklist
+        id="password-rules"
+        class="desk:col-span-full"
+        [password]="account().password"
+        [invalid]="showError('password')"
+      />
     </div>
 
     <div class="flex min-w-0 flex-col gap-1.5">
@@ -256,7 +177,7 @@
         />
         <label for="termsAccepted"
           >J’accepte les conditions d’utilisation et la politique de confidentialité<span
-            class="ml-[3px] text-danger"
+            class="text-danger"
             aria-hidden="true"
             >*</span
           ></label

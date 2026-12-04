@@ -12,16 +12,7 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../auth-layout/auth-layout';
 import { FieldError } from '../field-error/field-error';
-
-const PASSWORD_RULES = [
-  { id: 'uppercase', label: 'au moins 1 lettre majuscule (A–Z)', pattern: /[A-Z]/ },
-  { id: 'lowercase', label: 'au moins 1 lettre minuscule (a–z)', pattern: /[a-z]/ },
-  {
-    id: 'special',
-    label: 'au moins 1 caractère spécial parmi :',
-    pattern: /[!@#$%^&*()\-_+=.,?;:]/,
-  },
-];
+import { PasswordChecklist, isStrongPassword } from '../password-checklist/password-checklist';
 
 type Account = {
   pseudo: string;
@@ -32,16 +23,14 @@ type Account = {
 };
 
 @Component({
-  imports: [AuthLayout, FieldError, FormField, FormRoot, RouterLink],
+  imports: [AuthLayout, FieldError, FormField, FormRoot, PasswordChecklist, RouterLink],
   selector: 'app-register',
   templateUrl: './register.html',
 })
 export class Register {
-  protected readonly router = inject(Router);
+  private readonly router = inject(Router);
 
-  protected readonly specialCharacters = '! @ # $ % ^ & * ( ) - _ + = . , ? ; :';
-
-  private readonly account = signal<Account>({
+  protected readonly account = signal<Account>({
     pseudo: '',
     email: '',
     password: '',
@@ -64,7 +53,7 @@ export class Register {
 
       required(path.password, { message: 'Saisissez un mot de passe.' });
       validate(path.password, ({ value }) =>
-        PASSWORD_RULES.every((rule) => rule.pattern.test(value()))
+        isStrongPassword(value())
           ? undefined
           : { kind: 'weak', message: 'Le mot de passe ne respecte pas toutes les conditions.' },
       );
@@ -83,28 +72,26 @@ export class Register {
     {
       submission: {
         action: async () => {
-          await this.router.navigate(['/profile']);
+          await this.router.navigateByUrl('/profile');
         },
       },
     },
   );
 
-  protected readonly password = computed(() => this.account().password);
-  protected readonly rules = computed(() =>
-    PASSWORD_RULES.map((rule) => ({ ...rule, met: rule.pattern.test(this.password()) })),
-  );
-  protected readonly metCount = computed(() => this.rules().filter((rule) => rule.met).length);
-  protected readonly complete = computed(() => this.metCount() === PASSWORD_RULES.length);
   protected readonly passwordsMatch = computed(
-    () => this.account().confirmation !== '' && this.account().confirmation === this.password(),
+    () =>
+      this.account().confirmation !== '' && this.account().confirmation === this.account().password,
   );
 
   protected readonly passwordVisible = signal(false);
   protected readonly confirmationVisible = signal(false);
 
-  /** Un champ s'affiche en erreur une fois touché, comme son message. */
   protected showError(name: keyof Account): boolean {
     const state = this.registerForm[name]();
     return state.touched() && state.invalid();
+  }
+
+  protected continueWithGoogle(): void {
+    this.router.navigateByUrl('/profile');
   }
 }

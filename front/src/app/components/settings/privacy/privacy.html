@@ -66,6 +66,7 @@
     <button
       class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
       type="button"
+      (click)="exportOpen.set(true)"
     >
       Exporter mes données
     </button>
@@ -85,3 +86,5 @@
     >
   </div>
 </form>
+
+<app-modal title="Exporter mes données" [open]="exportOpen()" (closed)="exportOpen.set(false)" />
