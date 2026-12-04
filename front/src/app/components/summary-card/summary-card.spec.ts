@@ -1,0 +1,113 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideMarkdown } from 'ngx-markdown';
+import { SummaryCard } from './summary-card';
+
+const SUMMARY_URL = '/mock/ai-summary/answers/ai-response-debate-1.json';
+
+// Les fichiers de public/mock sont ignorés par Git : les Markdown de test sont donc écrits ici.
+const VALID_MARKDOWN = `## Synthèse du débat
+
+**Générée le :** 2026-12-03
+
+Le débat porte sur l'instauration d'un revenu universel en France.
+
+**Consensus :** Il n'y a pas de consensus.
+
+### Arguments pour
+
+- **Réduction de la pauvreté** (2 contributions) : Un revenu de base ferait reculer la grande pauvreté.
+
+### Arguments contre
+
+- **Coût et financement par l'impôt** (2 contributions) : Le coût exigerait de fortes hausses d'impôts.
+`;
+
+// Même synthèse avec trois écarts de format (comme answers-errors/ai-response-debate-0.json) :
+// nombre de contributions absent, « Arguments Contre » avec une majuscule, puce « * ».
+const INVALID_MARKDOWN = `## Synthèse du débat
+
+**Générée le :** 2026-12-03
+
+Le débat porte sur l'instauration d'un revenu universel en France.
+
+**Consensus :** Il n'y a pas de consensus.
+
+### Arguments pour
+
+- **Réduction de la pauvreté** : Un revenu de base ferait reculer la grande pauvreté.
+
+### Arguments Contre
+
+* **Coût et financement par l'impôt** (2 contributions) : Le coût exigerait de fortes hausses d'impôts.
+`;
+
+describe('SummaryCard', () => {
+  let fixture: ComponentFixture<SummaryCard>;
+  let httpMock: HttpTestingController;
+  let element: HTMLElement;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [SummaryCard],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideMarkdown()],
+    }).compileComponents();
+
+    httpMock = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(SummaryCard);
+    fixture.componentRef.setInput('debateId', 1);
+    fixture.detectChanges();
+    element = fixture.nativeElement;
+  });
+
+  afterEach(() => {
+    httpMock.verify();
+  });
+
+  async function respondWith(body: object): Promise<void> {
+    httpMock.expectOne(SUMMARY_URL).flush(body);
+    await fixture.whenStable();
+    fixture.detectChanges();
+  }
+
+  it('shows the structured card when the parser accepts the Markdown', async () => {
+    await respondWith({ summary: VALID_MARKDOWN });
+
+    expect(fixture.componentInstance.parsed()).not.toBeNull();
+    expect(element.querySelector('#summary-body .columns')).not.toBeNull();
+    expect(element.querySelector('markdown')).toBeNull();
+  });
+
+  it('shows the raw Markdown inside the card frame when the parser returns null', async () => {
+    await respondWith({ summary: INVALID_MARKDOWN });
+
+    expect(fixture.componentInstance.parsed()).toBeNull();
+    expect(element.querySelector('.summary-title')?.textContent).toBe('Synthèse');
+    expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
+    expect(element.querySelector('#summary-body markdown')).not.toBeNull();
+    expect(element.querySelector('#summary-body .columns')).toBeNull();
+    expect(element.querySelector('#summary-body .btn-outline')?.textContent).toBe('Signaler la synthèse');
+  });
+
+  it('keeps the raw Markdown collapsed until the header is clicked', async () => {
+    await respondWith({ summary: INVALID_MARKDOWN });
+    const body = element.querySelector<HTMLElement>('#summary-body');
+    const toggle = element.querySelector<HTMLButtonElement>('.summary-toggle');
+
+    expect(body?.hidden).toBe(true);
+    toggle?.click();
+    fixture.detectChanges();
+    expect(body?.hidden).toBe(false);
+    expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('shows the error message when the summary cannot be loaded', async () => {
+    httpMock.expectOne(SUMMARY_URL).flush('Not found', { status: 404, statusText: 'Not Found' });
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#summary-error')?.textContent).toBe("La synthèse n'a pas pu être chargée.");
+    expect(element.querySelector('section.summary')).toBeNull();
+  });
+});

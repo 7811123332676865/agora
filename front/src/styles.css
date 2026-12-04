@@ -33,3 +33,40 @@ body {
   outline: 2px solid var(--navy);
   outline-offset: 2px;
 }
+
+/* Markdown brut de la carte Synthèse (parser null). ngx-markdown injecte ce HTML hors de
+   l'encapsulation du composant : les règles sont donc globales, limitées à cette classe. */
+.summary-markdown h2 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.summary-markdown h3 {
+  margin: 20px 0 8px;
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.summary-markdown p {
+  margin: 0 0 12px;
+}
+
+.summary-markdown ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.summary-markdown li + li {
+  margin-top: 6px;
+}
+
+.summary-markdown strong {
+  color: var(--ink);
+  font-weight: 600;
+}

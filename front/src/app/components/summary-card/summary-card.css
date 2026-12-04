@@ -217,10 +217,9 @@
   outline-offset: 2px;
 }
 
-/* États et fallback */
+/* États */
 p[role='status'],
-p[role='alert'],
-markdown {
+p[role='alert'] {
   margin: 0;
   padding: 16px 24px;
   border: 1px solid var(--line);
@@ -239,7 +238,11 @@ p[role='alert'] {
 markdown {
   display: block;
   color: var(--text-long);
+  line-height: 1.6;
 }
+
+/* Le contenu du Markdown (titres, listes…) est stylé dans styles.css, classe summary-markdown :
+   ngx-markdown l'injecte hors de l'encapsulation du composant. */
 
 @media (max-width: 640px) {
   .columns {

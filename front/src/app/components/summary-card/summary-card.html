@@ -1,55 +1,55 @@
-@if (summary.isLoading()) {
+@if (loading()) {
   <p role="status" id="summary-status">Chargement de la synthèse…</p>
-} @else if (summary.error()) {
-  <p role="alert" id="summary-error">La synthèse n'a pas pu être chargée.</p>
-} @else if (summary.hasValue()) {
-  @if (parsed(); as debate) {
-    <section class="summary" aria-labelledby="summary-heading">
-      <h2 class="summary-header" id="summary-heading">
-        <button
-          type="button"
-          class="summary-toggle"
-          (click)="toggle()"
-          [attr.aria-expanded]="expanded()"
-          aria-controls="summary-body"
+} @else if (error(); as message) {
+  <p role="alert" id="summary-error">{{ message }}</p>
+} @else if (summary()) {
+  <section class="summary" aria-labelledby="summary-heading">
+    <h2 class="summary-header" id="summary-heading">
+      <button
+        type="button"
+        class="summary-toggle"
+        (click)="toggle()"
+        [attr.aria-expanded]="expanded()"
+        aria-controls="summary-body"
+      >
+        <svg
+          class="summary-star"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
         >
-          <svg
-            class="summary-star"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-          >
-            <path
-              d="M12 2 C12.6 8 16 11.4 22 12 C16 12.6 12.6 16 12 22 C11.4 16 8 12.6 2 12 C8 11.4 11.4 8 12 2 Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-            />
-          </svg>
-          <span class="summary-title">Synthèse</span>
-          <span class="chip">Générée par IA</span>
-          <svg
-            class="summary-chevron"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 24 24"
-            width="20"
-            height="20"
+          <path
+            d="M12 2 C12.6 8 16 11.4 22 12 C16 12.6 12.6 16 12 22 C11.4 16 8 12.6 2 12 C8 11.4 11.4 8 12 2 Z"
             fill="none"
             stroke="currentColor"
             stroke-width="1.8"
-            stroke-linecap="round"
             stroke-linejoin="round"
-          >
-            <path d="M6 15l6-6 6 6" />
-          </svg>
-        </button>
-      </h2>
+          />
+        </svg>
+        <span class="summary-title">Synthèse</span>
+        <span class="chip">Générée par IA</span>
+        <svg
+          class="summary-chevron"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 15l6-6 6 6" />
+        </svg>
+      </button>
+    </h2>
 
-      <div id="summary-body" class="summary-body" [hidden]="!expanded()">
+    <div id="summary-body" class="summary-body" [hidden]="!expanded()">
+      @if (parsed(); as debate) {
         <p class="summary-text">{{ debate.summary }}</p>
 
         <div class="columns">
@@ -103,9 +103,14 @@
           </p>
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
-      </div>
-    </section>
-  } @else {
-    <markdown [data]="rawMarkdown()"></markdown>
-  }
+      } @else {
+        <!-- Le parser a refusé le format : Markdown brut rendu tel quel, dans le cadre de la carte. -->
+        <markdown class="summary-markdown" [data]="rawMarkdown()"></markdown>
+
+        <footer class="summary-footer">
+          <button type="button" class="btn-outline">Signaler la synthèse</button>
+        </footer>
+      }
+    </div>
+  </section>
 }
