@@ -8,12 +8,12 @@ import { Serialized, reviveDates } from '../utils/revive-dates';
 export class UserApiService {
     private readonly http = inject(HttpClient);
 
-    async getById(id: User['debater_id']): Promise<User>
+    async getById(id: User['debaterId']): Promise<User>
     {
         const raw = await firstValueFrom(
             this.http.get<Serialized<User>[]>('mock/users.json')
         );
-        const user = raw.find(u => u.debater_id === id);
+        const user = raw.find(u => u.debaterId === id);
         if (!user) {
             throw new Error(`Utilisateur ${id} introuvable`);
         }

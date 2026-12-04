@@ -2,7 +2,7 @@ import { Debate } from "./debate.model";
 
 export type Picture = 
 {
-    picture_id: string,
+    pictureId: string,
     source: string,
     alt: string,
 };

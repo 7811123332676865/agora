@@ -11,18 +11,18 @@
                         <button>Partager</button>
                     </div>
                 </div>
-                @if(debate_author(); as a) 
+                @if(debateAuthor(); as a) 
                 {
-                    <p id="debate-metadata">Posté par {{ a.username }} · {{ d.created_at.getDate() }}/{{ d.created_at.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.share_count }} partages </p>
+                    <p id="debate-metadata">Posté par {{ a.username }} · {{ d.createdAt.getDate() }}/{{ d.createdAt.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.shareCount }} partages </p>
                 }
                 <p id="debate-description"> {{ d.description }} </p>
                 @if(d.pictures.length > 0)
                 {
-                    @if(focused_picture(); as pic) {<img id="focused-picture" [src]="pic.source" [alt]="pic.alt">}
+                    @if(focusedPicture(); as pic) {<img id="focused-picture" [src]="pic.source" [alt]="pic.alt">}
                     @if(d.pictures.length > 1)
                     {
                         <div id="debate-pictures-container">
-                            @for(picture of d.pictures; track picture.picture_id)
+                            @for(picture of d.pictures; track picture.pictureId)
                             {
                                 <img class="debate-picture" [src]="picture.source" [alt]="picture.alt">
                             }
@@ -38,13 +38,13 @@
                 <div>
                     <h4>Forum</h4>
                     <h2> {{ d.forum.title }} </h2>
-                    <a href="forum/{{d.forum.forum_id}}">{{d.forum.title}}</a>
+                    <a href="forum/{{d.forum.forumId}}">{{d.forum.title}}</a>
                 </div>
                 <hr>
                 <div>
                     <h3>Règles de modération</h3>
                     <ul>
-                        @for(rule of d.forum.moderation_rules; track ???)
+                        @for(rule of d.forum.moderationRules; track ???)
                         {
                             <li>rule</li>
                         }
@@ -53,5 +53,5 @@
             } -->
         </section>
     </article>
-    @if(debate(); as d){<app-comment-thread [comment_thread]="d.comments" />}
+    @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" />}
 </section>

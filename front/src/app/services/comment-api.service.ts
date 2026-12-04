@@ -8,12 +8,12 @@ import { Serialized, reviveDates } from '../utils/revive-dates';
 export class CommentApiService {
     private readonly http = inject(HttpClient);
 
-    async getById(id: Comment['publication_id']): Promise<Comment>
+    async getById(id: Comment['publicationId']): Promise<Comment>
     {
         const raw = await firstValueFrom(
             this.http.get<Serialized<Comment>[]>('mock/comments.json')
         );
-        const comment = raw.find(c => c.publication_id === id);
+        const comment = raw.find(c => c.publicationId === id);
         if (!comment) {
             throw new Error(`Commentaire ${id} introuvable`);
         }

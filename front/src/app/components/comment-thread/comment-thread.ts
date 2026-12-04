@@ -12,18 +12,18 @@ import { CommentApiService } from '../../services/comment-api.service';
 })
 export class CommentThread {
   private readonly commentApi = inject(CommentApiService);
-  comment_thread = input.required<Comment['publication_id'][]>();
+  commentThread = input.required<Comment['publicationId'][]>();
   comments = signal<Comment[]>([]);
 
-  //current_comment_page = signal<Number>(0);
-  //currently_shown_comments = signal<Number>(0);
+  //currentCommentPage = signal<Number>(0);
+  //currentlyShownComments = signal<Number>(0);
 
   async ngOnInit(): Promise<void>
   {
     try {
-      for(let comment_id of this.comment_thread())
+      for(let commentId of this.commentThread())
       {
-        const newComment = await this.commentApi.getById(comment_id);
+        const newComment = await this.commentApi.getById(commentId);
         this.comments.update( (value) => ([...value, newComment]));
       }
       

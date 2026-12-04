@@ -4,18 +4,18 @@ import { User } from "./user.model";
 
 export type Debate = 
 {
-    publication_id: string,
+    publicationId: string,
     topic: string,
     description: string,
     summary: string | undefined,
-    summary_timer: Date | undefined,
-    share_count: number,
-    closed_at: Date | undefined,
-    forum_id: string,   //Forum['forum_id'] TODO
-    comments: Comment['publication_id'][],
-    pictures: Picture[], //Picture['picture_id'][], TODO
-    created_at: Date,
-    updated_at: Date,
-    deleted_at: Date | undefined,
-    created_by: User['debater_id'],
+    summaryTimer: Date | undefined,
+    shareCount: number,
+    closedAt: Date | undefined,
+    forumId: string,   //Forum['forumId'] TODO
+    comments: Comment['publicationId'][],
+    pictures: Picture[], //Picture['pictureId'][], TODO
+    createdAt: Date,
+    updatedAt: Date,
+    deletedAt: Date | undefined,
+    createdBy: User['debaterId'],
 };
