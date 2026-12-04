@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
-import { SummaryService } from '../../services/summary.service';
+import { SUMMARY_SCOPE, SummaryService } from '../../services/summary.service';
+import { ErrorService } from '../../services/error.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 
@@ -15,9 +16,10 @@ const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long'
 export class SummaryCard {
   readonly debateId = input.required<number>();
   private readonly summaryService = inject(SummaryService);
+  private readonly errorService = inject(ErrorService);
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
-  readonly error = this.summaryService.error;
+  readonly error = computed(() => this.errorService.messageFor(SUMMARY_SCOPE));
 
   constructor() {
     effect(() => void this.summaryService.getSummary(this.debateId()));

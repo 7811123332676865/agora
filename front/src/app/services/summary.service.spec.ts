@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { SummaryService } from './summary.service';
+import { SUMMARY_SCOPE, SummaryService } from './summary.service';
+import { ErrorService } from './error.service';
 
 const ERROR_MESSAGE = "La synthèse n'a pas pu être chargée.";
+const INVALID_MESSAGE = 'La synthèse reçue est illisible.';
 
 describe('SummaryService', () => {
   let service: SummaryService;
+  let errorService: ErrorService;
   let httpMock: HttpTestingController;
 
   beforeEach(() => {
@@ -14,11 +17,15 @@ describe('SummaryService', () => {
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(SummaryService);
+    errorService = TestBed.inject(ErrorService);
     httpMock = TestBed.inject(HttpTestingController);
+    // report() écrit l'erreur technique dans la console : silencieux pendant les tests.
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
   });
 
   afterEach(() => {
     httpMock.verify();
+    vi.restoreAllMocks();
   });
 
   it('requests the AI answer of the given debate', async () => {
@@ -32,14 +39,14 @@ describe('SummaryService', () => {
   it('is loading while the request is pending, then stores the summary', async () => {
     const pending = service.getSummary(1);
     expect(service.loading()).toBe(true);
-    expect(service.error()).toBeNull();
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBeNull();
 
     httpMock.expectOne('/mock/ai-summary/answers/ai-response-debate-1.json').flush({ summary: 'Markdown' });
     await pending;
 
     expect(service.loading()).toBe(false);
     expect(service.summary()).toEqual({ summary: 'Markdown' });
-    expect(service.error()).toBeNull();
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBeNull();
   });
 
   it('rejects an answer without a textual "summary" attribute', async () => {
@@ -48,8 +55,12 @@ describe('SummaryService', () => {
     await pending;
 
     expect(service.summary()).toBeNull();
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    // Le finally remet loading à false, même après le return.
     expect(service.loading()).toBe(false);
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBe(INVALID_MESSAGE);
+    expect(errorService.forScope(SUMMARY_SCOPE).length).toBe(1);
+    // Une chaîne n'est pas une erreur technique : rien n'est écrit dans la console.
+    expect(console.error).not.toHaveBeenCalled();
   });
 
   it('sets the error message when the request fails', async () => {
@@ -60,7 +71,9 @@ describe('SummaryService', () => {
     await pending;
 
     expect(service.summary()).toBeNull();
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    // Le message passé au report() du catch l'emporte sur « Ressource introuvable. ».
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBe(ERROR_MESSAGE);
+    expect(errorService.forScope(SUMMARY_SCOPE).length).toBe(1);
     expect(service.loading()).toBe(false);
   });
 
@@ -76,7 +89,7 @@ describe('SummaryService', () => {
     await second;
 
     expect(service.summary()).toBeNull();
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBe(ERROR_MESSAGE);
   });
 
   it('clears the previous error when a new request starts', async () => {
@@ -87,7 +100,7 @@ describe('SummaryService', () => {
     await first;
 
     const second = service.getSummary(1);
-    expect(service.error()).toBeNull();
+    expect(errorService.messageFor(SUMMARY_SCOPE)).toBeNull();
     httpMock.expectOne('/mock/ai-summary/answers/ai-response-debate-1.json').flush({ summary: 'Markdown' });
     await second;
   });
