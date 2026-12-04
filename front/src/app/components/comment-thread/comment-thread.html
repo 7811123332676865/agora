@@ -4,7 +4,7 @@
         <input id="input-comment" placeholder="Écrire un commentaire...">
         <button>Répondre</button>
     </form>
-    @for(c of comments(); track c.publication_id)
+    @for(c of comments(); track c.publicationId)
     {
         <app-comment [comment]="c"/>
     }

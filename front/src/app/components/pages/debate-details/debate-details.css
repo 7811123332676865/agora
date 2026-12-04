@@ -79,6 +79,12 @@ h1
     margin-bottom: 20px;
     font-size: 17px;
     line-height: 1.7;
+    background-color: #0f1a2c;
+    border-radius: 10px;
+    padding-left: 1vw;
+    padding-right: 1vw;
+    padding-top: 1vh;
+    padding-bottom: 1vh;
 }
 
 #focused-picture

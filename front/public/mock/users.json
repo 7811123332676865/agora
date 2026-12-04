@@ -1,29 +1,29 @@
 [
     {
-        "debater_id": "12",
+        "debaterId": "12",
         "email": "bbq@cdfsdf.com",
         "username": "BBQ_Enjoiseur",
-        "registered_at": "2026-10-10T00:00:00.000Z",
-        "email_verified_at": "2026-10-10T00:00:00.000Z",
-        "last_login_at": "2026-11-02T00:00:00.000Z",
-        "updated_at": "2026-10-15T00:00:00.000Z"
+        "registeredAt": "2026-10-10T00:00:00.000Z",
+        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+        "lastLoginAt": "2026-11-02T00:00:00.000Z",
+        "updatedAt": "2026-10-15T00:00:00.000Z"
     },
     {
-        "debater_id": "42",
+        "debaterId": "42",
         "email": "fgfdkjngdfk@cdfsdf.com",
         "username": "Penpen",
-        "registered_at": "2026-10-10T00:00:00.000Z",
-        "email_verified_at": "2026-10-10T00:00:00.000Z",
-        "last_login_at": "2026-11-02T00:00:00.000Z",
-        "updated_at": "2026-10-15T00:00:00.000Z"
+        "registeredAt": "2026-10-10T00:00:00.000Z",
+        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+        "lastLoginAt": "2026-11-02T00:00:00.000Z",
+        "updatedAt": "2026-10-15T00:00:00.000Z"
     },
     {
-        "debater_id": "66",
+        "debaterId": "66",
         "email": "pango@doto.com",
         "username": "Pangolier",
-        "registered_at": "2026-10-10T00:00:00.000Z",
-        "email_verified_at": "2026-10-10T00:00:00.000Z",
-        "last_login_at": "2026-11-02T00:00:00.000Z",
-        "updated_at": "2026-10-15T00:00:00.000Z"
+        "registeredAt": "2026-10-10T00:00:00.000Z",
+        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+        "lastLoginAt": "2026-11-02T00:00:00.000Z",
+        "updatedAt": "2026-10-15T00:00:00.000Z"
     }
 ]

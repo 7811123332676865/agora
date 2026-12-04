@@ -2,7 +2,6 @@ import { Component, inject, input, signal } from '@angular/core';
 import { Comment as CommentModel } from "../../models/comment.model";
 import { User } from '../../models/user.model';
 import { UserApiService } from '../../services/user-api.service';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [],
@@ -20,7 +19,7 @@ export class Comment {
   {
     try 
     {
-      this.user.set(await this.userApi.getById( this.comment().created_by) );
+      this.user.set(await this.userApi.getById( this.comment().createdBy) );
     } catch (error) 
     {
       

@@ -8,10 +8,10 @@ import { Serialized, reviveDates } from '../utils/revive-dates';
 export class DebateApiService {
     private readonly http = inject(HttpClient);
 
-    async getById(id: Debate['publication_id']): Promise<Debate>
+    async getById(id: Debate['publicationId']): Promise<Debate>
     {
         const debates = await this.getAll();
-        const debate = debates.find(d => d.publication_id === id);
+        const debate = debates.find(d => d.publicationId === id);
         if (!debate) {
             throw new Error(`Debate ${id} introuvable`);
         }

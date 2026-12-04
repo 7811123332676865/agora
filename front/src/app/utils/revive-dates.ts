@@ -2,14 +2,14 @@
 // Ce helper les retransforme en objets Date pour coller à nos models.
 
 const DATE_FIELDS = [
-    'created_at',
-    'updated_at',
-    'deleted_at',
-    'closed_at',
-    'summary_timer',
-    'registered_at',
-    'email_verified_at',
-    'last_login_at',
+    'createdAt',
+    'updatedAt',
+    'deletedAt',
+    'closedAt',
+    'summaryTimer',
+    'registeredAt',
+    'emailVerifiedAt',
+    'lastLoginAt',
 ] as const;
 
 // Même forme qu'un model, mais avec des chaînes à la place des Date

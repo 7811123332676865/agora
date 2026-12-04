@@ -1,38 +1,38 @@
 [
     {
-        "publication_id": "1234",
+        "publicationId": "1234",
         "text": "Le barbecue c'est bien, mais la choucroute c'est mieux.",
-        "relevance_score": 16,
-        "parent_id": "1",
-        "created_at": "2026-12-03T10:00:00.000Z",
-        "updated_at": "2026-12-03T10:00:00.000Z",
-        "created_by": "66"
+        "relevanceScore": 16,
+        "parentId": "1",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "66"
     },
     {
-        "publication_id": "1235",
+        "publicationId": "1235",
         "text": "N'importe quoi ! Y a rien de meilleur qu'un bon barbecue entre potes.",
-        "relevance_score": 450,
-        "parent_id": "1234",
-        "created_at": "2026-12-03T10:00:00.000Z",
-        "updated_at": "2026-12-03T10:00:00.000Z",
-        "created_by": "12"
+        "relevanceScore": 450,
+        "parentId": "1234",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "12"
     },
     {
-        "publication_id": "1246",
+        "publicationId": "1246",
         "text": "Vous préférez le poulet ou le boeuf sur le grill ?",
-        "relevance_score": 5,
-        "parent_id": "1",
-        "created_at": "2026-12-03T10:00:00.000Z",
-        "updated_at": "2026-12-03T10:00:00.000Z",
-        "created_by": "42"
+        "relevanceScore": 5,
+        "parentId": "1",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "42"
     },
     {
-        "publication_id": "745",
+        "publicationId": "745",
         "text": "J'en suis B)",
-        "relevance_score": 534,
-        "parent_id": "2",
-        "created_at": "2026-12-03T10:00:00.000Z",
-        "updated_at": "2026-12-03T10:00:00.000Z",
-        "created_by": "66"
+        "relevanceScore": 534,
+        "parentId": "2",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "66"
     }
 ]

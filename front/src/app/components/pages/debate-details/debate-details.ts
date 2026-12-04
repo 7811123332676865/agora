@@ -1,7 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { CommentThread } from '../../comment-thread/comment-thread';
 import { Debate } from '../../../models/debate.model';
-import { Comment } from '../../../models/comment.model';
 import { DebateApiService } from '../../../services/debate-api.service';
 import { UserApiService } from '../../../services/user-api.service';
 import { User } from '../../../models/user.model';
@@ -20,9 +19,8 @@ export class DebateDetails {
   forumId= input.required<string>();
 
   debate = signal<Debate | undefined>(undefined);
-  debate_author = signal<User | undefined>(undefined);
-  focused_picture = signal<Picture | undefined>(undefined);
-  // comment_thread = signal<Comment['publication_id'][]>([]);
+  debateAuthor = signal<User | undefined>(undefined);
+  focusedPicture = signal<Picture | undefined>(undefined);
 
   loading = signal(true);
 
@@ -31,10 +29,10 @@ export class DebateDetails {
     try {
       const debate = await this.debateApi.getById(this.debateId());
       this.debate.set(debate);
-      this.debate_author.set(await this.userApi.getById(debate.created_by));
+      this.debateAuthor.set(await this.userApi.getById(debate.createdBy));
       if(this.debate()?.pictures?.length)
       {
-        this.focused_picture.set(this.debate()?.pictures[0]);
+        this.focusedPicture.set(this.debate()?.pictures[0]);
       }
     } 
     catch (error) 
