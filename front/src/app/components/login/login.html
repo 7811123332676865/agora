@@ -2,9 +2,7 @@
   <form
     class="flex w-full flex-col gap-[18px] self-start rounded-[14px] border border-line bg-surface px-[18px] py-6 leading-normal desk:px-9 desk:py-7 compact:gap-3 compact:px-7 compact:py-[18px] max-w-[460px]"
     aria-labelledby="login-title"
-    novalidate
-    [formGroup]="form"
-    (ngSubmit)="submit()"
+    [formRoot]="loginForm"
   >
     <h1
       id="login-title"
@@ -14,7 +12,7 @@
     </h1>
     <button
       type="button"
-      (click)="router.navigate(['/profil'])"
+      (click)="router.navigate(['/profile'])"
       class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2 max-desk:min-h-12 compact:min-h-10"
     >
       <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
@@ -33,25 +31,12 @@
         class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
         id="identifier"
         type="text"
-        formControlName="identifier"
+        [formField]="loginForm.identifier"
         autocomplete="username"
-        required
-        [attr.aria-invalid]="showError('identifier')"
-        [attr.aria-describedby]="showError('identifier') ? 'identifier-error' : null"
+        [attr.aria-invalid]="loginForm.identifier().touched() && loginForm.identifier().invalid()"
+        aria-describedby="identifier-error"
       />
-      @if (showError('identifier')) {
-        <p
-          id="identifier-error"
-          class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-          role="alert"
-        >
-          <span
-            class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-            aria-hidden="true"
-            >!</span
-          >Saisissez votre pseudo ou votre e-mail.
-        </p>
-      }
+      <app-field-error id="identifier-error" [field]="loginForm.identifier" />
     </div>
 
     <div class="flex min-w-0 flex-col gap-1.5">
@@ -63,11 +48,10 @@
           class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px] pr-13"
           id="password"
           [type]="passwordVisible() ? 'text' : 'password'"
-          formControlName="password"
+          [formField]="loginForm.password"
           autocomplete="current-password"
-          required
-          [attr.aria-invalid]="showError('password')"
-          [attr.aria-describedby]="showError('password') ? 'password-error' : null"
+          [attr.aria-invalid]="loginForm.password().touched() && loginForm.password().invalid()"
+          aria-describedby="password-error"
         />
         <button
           type="button"
@@ -92,33 +76,13 @@
           </svg>
         </button>
       </div>
-      @if (showError('password')) {
-        <p
-          id="password-error"
-          class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-          role="alert"
-        >
-          <span
-            class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-            aria-hidden="true"
-            >!</span
-          >Saisissez votre mot de passe.
-        </p>
-      }
+      <app-field-error id="password-error" [field]="loginForm.password" />
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 text-[15px]">
-      <label
-        class="flex min-h-11 items-center gap-2.5 text-[15px] max-desk:min-h-12 compact:min-h-10"
-        ><input
-          class="size-5 flex-none accent-accent max-desk:size-6"
-          type="checkbox"
-          formControlName="rememberMe"
-        />Rester connecté</label
-      >
+    <div class="flex justify-end text-[15px]">
       <a
         class="font-semibold text-accent underline underline-offset-[3px] inline-flex min-h-11 items-center compact:min-h-10"
-        routerLink="/mot-de-passe-oublie"
+        routerLink="/forgot-password"
         >Mot de passe oublié ?</a
       >
     </div>
@@ -134,7 +98,7 @@
       Pas encore de compte ?
       <a
         class="font-semibold text-accent underline underline-offset-[3px]"
-        routerLink="/inscription"
+        routerLink="/register"
         >Créer un compte</a
       >
     </p>

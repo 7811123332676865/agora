@@ -2,28 +2,28 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'connexion',
+    path: 'login',
     title: 'Connexion – Agora',
     loadComponent: () => import('./components/login/login').then((m) => m.Login),
   },
   {
-    path: 'inscription',
+    path: 'register',
     title: 'Inscription – Agora',
     loadComponent: () => import('./components/register/register').then((m) => m.Register),
   },
   {
-    path: 'mot-de-passe-oublie',
+    path: 'forgot-password',
     title: 'Mot de passe oublié – Agora',
     loadComponent: () =>
       import('./components/forgot-password/forgot-password').then((m) => m.ForgotPassword),
   },
   {
-    path: 'profil',
+    path: 'profile',
     title: 'Mon profil – Agora',
     loadComponent: () => import('./components/profile/profile').then((m) => m.Profile),
   },
   {
-    path: 'parametres',
+    path: 'settings',
     loadComponent: () => import('./components/settings/settings').then((m) => m.Settings),
     children: [
       {
@@ -38,7 +38,7 @@ export const routes: Routes = [
           import('./components/settings/preferences/preferences').then((m) => m.Preferences),
       },
       {
-        path: 'confidentialite',
+        path: 'privacy',
         title: 'Confidentialité – Agora',
         loadComponent: () => import('./components/settings/privacy/privacy').then((m) => m.Privacy),
       },
@@ -51,5 +51,5 @@ export const routes: Routes = [
     ],
   },
   // Sans page d'accueil dans cette branche, toute autre adresse mène à la connexion.
-  { path: '**', redirectTo: 'connexion' },
+  { path: '**', redirectTo: 'login' },
 ];

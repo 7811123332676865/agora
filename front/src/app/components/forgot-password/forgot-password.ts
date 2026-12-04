@@ -1,28 +1,33 @@
-import { Component, ElementRef, inject, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormField, FormRoot, form, pattern, required } from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../auth-layout/auth-layout';
+import { FieldError } from '../field-error/field-error';
 
 @Component({
-  imports: [AuthLayout, ReactiveFormsModule, RouterLink],
+  imports: [AuthLayout, FieldError, FormField, FormRoot, RouterLink],
   selector: 'app-forgot-password',
   templateUrl: './forgot-password.html',
 })
 export class ForgotPassword {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly router = inject(Router);
 
-  protected readonly form = inject(NonNullableFormBuilder).group({
-    email: ['', [Validators.required, Validators.pattern(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/)]],
-  });
-  protected readonly submitted = signal(false);
+  private readonly request = signal({ email: '' });
 
-  protected submit(): void {
-    this.submitted.set(true);
-    if (this.form.invalid) {
-      this.host.nativeElement.querySelector<HTMLInputElement>('#email')?.focus();
-      return;
-    }
-    this.router.navigate(['/connexion']);
-  }
+  protected readonly forgotForm = form(
+    this.request,
+    (path) => {
+      required(path.email, { message: 'Saisissez votre adresse e-mail.' });
+      pattern(path.email, /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, {
+        message: 'Saisissez une adresse e-mail valide.',
+      });
+    },
+    {
+      submission: {
+        action: async () => {
+          await this.router.navigate(['/login']);
+        },
+      },
+    },
+  );
 }

@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Service, computed, signal } from '@angular/core';
 import { User } from '../models/user';
 
 /** Données fictives de l'utilisateur connecté, en attendant l'API. */
@@ -91,7 +91,7 @@ const MOCK_USER: User = {
   },
 };
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class UserService {
   readonly user = signal<User>(MOCK_USER);
 

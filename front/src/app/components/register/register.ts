@@ -1,14 +1,17 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, signal } from '@angular/core';
 import {
-  AbstractControl,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-  ValidationErrors,
-  Validators,
-} from '@angular/forms';
+  FormField,
+  FormRoot,
+  form,
+  maxLength,
+  minLength,
+  pattern,
+  required,
+  validate,
+} from '@angular/forms/signals';
 import { Router, RouterLink } from '@angular/router';
 import { AuthLayout } from '../auth-layout/auth-layout';
+import { FieldError } from '../field-error/field-error';
 
 const PASSWORD_RULES = [
   { id: 'uppercase', label: 'au moins 1 lettre majuscule (A–Z)', pattern: /[A-Z]/ },
@@ -20,80 +23,88 @@ const PASSWORD_RULES = [
   },
 ];
 
-function pseudoFormat(control: AbstractControl<string>): ValidationErrors | null {
-  const pseudo = control.value.trim();
-  return pseudo.length >= 3 && pseudo.length <= 20 && !pseudo.includes('@')
-    ? null
-    : { pseudo: true };
-}
-
-function passwordStrength(control: AbstractControl<string>): ValidationErrors | null {
-  return PASSWORD_RULES.every((rule) => rule.pattern.test(control.value)) ? null : { weak: true };
-}
-
-function matchesPassword(control: AbstractControl<string>): ValidationErrors | null {
-  return control.value === control.parent?.get('password')?.value ? null : { mismatch: true };
-}
-
-type FieldName = 'pseudo' | 'email' | 'password' | 'confirmation' | 'termsAccepted';
+type Account = {
+  pseudo: string;
+  email: string;
+  password: string;
+  confirmation: string;
+  termsAccepted: boolean;
+};
 
 @Component({
-  imports: [AuthLayout, ReactiveFormsModule, RouterLink],
+  imports: [AuthLayout, FieldError, FormField, FormRoot, RouterLink],
   selector: 'app-register',
   templateUrl: './register.html',
 })
 export class Register {
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly router = inject(Router);
 
   protected readonly specialCharacters = '! @ # $ % ^ & * ( ) - _ + = . , ? ; :';
 
-  protected readonly form = inject(NonNullableFormBuilder).group({
-    pseudo: ['', pseudoFormat],
-    email: ['', [Validators.required, Validators.pattern(/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/)]],
-    password: ['', [Validators.required, passwordStrength]],
-    confirmation: ['', [Validators.required, matchesPassword]],
-    termsAccepted: [false, Validators.requiredTrue],
+  private readonly account = signal<Account>({
+    pseudo: '',
+    email: '',
+    password: '',
+    confirmation: '',
+    termsAccepted: false,
   });
 
-  protected readonly password = toSignal(this.form.controls.password.valueChanges, {
-    initialValue: '',
-  });
-  private readonly confirmation = toSignal(this.form.controls.confirmation.valueChanges, {
-    initialValue: '',
-  });
+  protected readonly registerForm = form(
+    this.account,
+    (path) => {
+      required(path.pseudo, { message: 'Saisissez un pseudo.' });
+      minLength(path.pseudo, 3, { message: 'Le pseudo doit faire au moins 3 caractères.' });
+      maxLength(path.pseudo, 20, { message: 'Le pseudo doit faire 20 caractères au plus.' });
+      pattern(path.pseudo, /^[^@]*$/, { message: 'Le pseudo ne peut pas contenir « @ ».' });
+
+      required(path.email, { message: 'Saisissez votre adresse e-mail.' });
+      pattern(path.email, /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, {
+        message: 'Saisissez une adresse e-mail valide.',
+      });
+
+      required(path.password, { message: 'Saisissez un mot de passe.' });
+      validate(path.password, ({ value }) =>
+        PASSWORD_RULES.every((rule) => rule.pattern.test(value()))
+          ? undefined
+          : { kind: 'weak', message: 'Le mot de passe ne respecte pas toutes les conditions.' },
+      );
+
+      required(path.confirmation, { message: 'Confirmez votre mot de passe.' });
+      validate(path.confirmation, ({ value }) =>
+        value() === this.account().password
+          ? undefined
+          : { kind: 'mismatch', message: 'Les deux mots de passe doivent être identiques.' },
+      );
+
+      required(path.termsAccepted, {
+        message: 'Vous devez accepter les conditions et la politique de confidentialité.',
+      });
+    },
+    {
+      submission: {
+        action: async () => {
+          await this.router.navigate(['/profile']);
+        },
+      },
+    },
+  );
+
+  protected readonly password = computed(() => this.account().password);
   protected readonly rules = computed(() =>
     PASSWORD_RULES.map((rule) => ({ ...rule, met: rule.pattern.test(this.password()) })),
   );
   protected readonly metCount = computed(() => this.rules().filter((rule) => rule.met).length);
   protected readonly complete = computed(() => this.metCount() === PASSWORD_RULES.length);
   protected readonly passwordsMatch = computed(
-    () => this.confirmation() !== '' && this.confirmation() === this.password(),
+    () => this.account().confirmation !== '' && this.account().confirmation === this.password(),
   );
 
-  protected readonly submitted = signal(false);
   protected readonly passwordVisible = signal(false);
   protected readonly confirmationVisible = signal(false);
 
-  constructor() {
-    this.form.controls.password.valueChanges
-      .pipe(takeUntilDestroyed())
-      .subscribe(() => this.form.controls.confirmation.updateValueAndValidity());
-  }
-
-  protected showError(name: FieldName): boolean {
-    const control = this.form.controls[name];
-    return control.invalid && (control.touched || this.submitted());
-  }
-
-  protected submit(): void {
-    this.submitted.set(true);
-    if (this.form.invalid) {
-      const names = Object.keys(this.form.controls) as FieldName[];
-      const name = names.find((field) => this.form.controls[field].invalid);
-      this.host.nativeElement.querySelector<HTMLInputElement>(`#${name}`)?.focus();
-      return;
-    }
-    this.router.navigate(['/profil']);
+  /** Un champ s'affiche en erreur une fois touché, comme son message. */
+  protected showError(name: keyof Account): boolean {
+    const state = this.registerForm[name]();
+    return state.touched() && state.invalid();
   }
 }

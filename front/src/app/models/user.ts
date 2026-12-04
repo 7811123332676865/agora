@@ -1,17 +1,17 @@
-export interface NotificationSetting {
+export type NotificationSetting = {
   title: string;
   hint: string;
   app: boolean;
   email: boolean;
-}
+};
 
-export interface PrivacySetting {
+export type PrivacySetting = {
   title: string;
   hint: string;
   enabled: boolean;
-}
+};
 
-export interface User {
+export type User = {
   pseudo: string;
   firstName: string;
   lastName: string;
@@ -30,4 +30,4 @@ export interface User {
     privacy: PrivacySetting[];
     notifications: NotificationSetting[];
   };
-}
+};

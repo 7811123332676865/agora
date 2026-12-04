@@ -2,9 +2,7 @@
   <form
     class="flex w-full flex-col gap-[18px] self-start rounded-[14px] border border-line bg-surface px-[18px] py-6 leading-normal desk:px-9 desk:py-7 compact:gap-3 compact:px-7 compact:py-[18px] max-w-[640px] desk:max-w-[760px]"
     aria-labelledby="register-title"
-    novalidate
-    [formGroup]="form"
-    (ngSubmit)="submit()"
+    [formRoot]="registerForm"
   >
     <h1
       id="register-title"
@@ -14,7 +12,7 @@
     </h1>
     <button
       type="button"
-      (click)="router.navigate(['/profil'])"
+      (click)="router.navigate(['/profile'])"
       class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2 max-desk:min-h-12 compact:min-h-10"
     >
       <img src="google.svg" width="20" height="20" alt="" />Continuer avec Google
@@ -41,25 +39,12 @@
           class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
           id="pseudo"
           type="text"
-          formControlName="pseudo"
+          [formField]="registerForm.pseudo"
           autocomplete="username"
-          required
           [attr.aria-invalid]="showError('pseudo')"
-          [attr.aria-describedby]="showError('pseudo') ? 'pseudo-help pseudo-error' : 'pseudo-help'"
+          aria-describedby="pseudo-help pseudo-error"
         />
-        @if (showError('pseudo')) {
-          <p
-            id="pseudo-error"
-            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-            role="alert"
-          >
-            <span
-              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-              aria-hidden="true"
-              >!</span
-            >Saisissez un pseudo de 3 à 20 caractères, sans « @ ».
-          </p>
-        }
+        <app-field-error id="pseudo-error" [field]="registerForm.pseudo" />
       </div>
 
       <div class="flex min-w-0 flex-col gap-1.5">
@@ -70,25 +55,12 @@
           class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px]"
           id="email"
           type="email"
-          formControlName="email"
+          [formField]="registerForm.email"
           autocomplete="email"
-          required
           [attr.aria-invalid]="showError('email')"
-          [attr.aria-describedby]="showError('email') ? 'email-error' : null"
+          aria-describedby="email-error"
         />
-        @if (showError('email')) {
-          <p
-            id="email-error"
-            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-            role="alert"
-          >
-            <span
-              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-              aria-hidden="true"
-              >!</span
-            >Saisissez une adresse e-mail valide.
-          </p>
-        }
+        <app-field-error id="email-error" [field]="registerForm.email" />
       </div>
 
       <div class="flex min-w-0 flex-col gap-1.5">
@@ -100,13 +72,10 @@
             class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px] pr-13"
             id="password"
             [type]="passwordVisible() ? 'text' : 'password'"
-            formControlName="password"
+            [formField]="registerForm.password"
             autocomplete="new-password"
-            required
             [attr.aria-invalid]="showError('password')"
-            [attr.aria-describedby]="
-              showError('password') ? 'password-rules password-error' : 'password-rules'
-            "
+            aria-describedby="password-rules password-error"
           />
           <button
             type="button"
@@ -131,19 +100,7 @@
             </svg>
           </button>
         </div>
-        @if (showError('password')) {
-          <p
-            id="password-error"
-            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-            role="alert"
-          >
-            <span
-              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-              aria-hidden="true"
-              >!</span
-            >Le mot de passe ne respecte pas toutes les conditions.
-          </p>
-        }
+        <app-field-error id="password-error" [field]="registerForm.password" />
       </div>
 
       <div class="@container desk:order-1 desk:col-span-full">
@@ -241,11 +198,10 @@
             class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft max-desk:h-12 compact:h-[42px] pr-13"
             id="confirmation"
             [type]="confirmationVisible() ? 'text' : 'password'"
-            formControlName="confirmation"
+            [formField]="registerForm.confirmation"
             autocomplete="new-password"
-            required
             [attr.aria-invalid]="showError('confirmation')"
-            [attr.aria-describedby]="showError('confirmation') ? 'confirmation-error' : null"
+            aria-describedby="confirmation-error"
           />
           <button
             type="button"
@@ -270,19 +226,8 @@
             </svg>
           </button>
         </div>
-        @if (showError('confirmation')) {
-          <p
-            id="confirmation-error"
-            class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-            role="alert"
-          >
-            <span
-              class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-              aria-hidden="true"
-              >!</span
-            >Les deux mots de passe doivent être identiques.
-          </p>
-        } @else if (passwordsMatch()) {
+        <app-field-error id="confirmation-error" [field]="registerForm.confirmation" />
+        @if (!showError('confirmation') && passwordsMatch()) {
           <p
             class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-success"
             role="status"
@@ -305,10 +250,9 @@
           class="size-5 flex-none accent-accent max-desk:size-6 mt-px"
           id="termsAccepted"
           type="checkbox"
-          formControlName="termsAccepted"
-          required
+          [formField]="registerForm.termsAccepted"
           [attr.aria-invalid]="showError('termsAccepted')"
-          [attr.aria-describedby]="showError('termsAccepted') ? 'terms-error' : null"
+          aria-describedby="terms-error"
         />
         <label for="termsAccepted"
           >J’accepte les conditions d’utilisation et la politique de confidentialité<span
@@ -318,19 +262,7 @@
           ></label
         >
       </div>
-      @if (showError('termsAccepted')) {
-        <p
-          id="terms-error"
-          class="flex items-start gap-2 text-sm leading-[1.4] font-semibold text-danger"
-          role="alert"
-        >
-          <span
-            class="grid size-[18px] flex-none place-items-center rounded-full bg-danger text-xs font-bold text-surface"
-            aria-hidden="true"
-            >!</span
-          >Vous devez accepter les conditions et la politique de confidentialité.
-        </p>
-      }
+      <app-field-error id="terms-error" [field]="registerForm.termsAccepted" />
     </div>
 
     <button
@@ -342,7 +274,7 @@
     <hr class="border-line compact:hidden" />
     <p class="text-center text-[15px] text-mute">
       Déjà un compte ?
-      <a class="font-semibold text-accent underline underline-offset-[3px]" routerLink="/connexion"
+      <a class="font-semibold text-accent underline underline-offset-[3px]" routerLink="/login"
         >Se connecter</a
       >
     </p>
