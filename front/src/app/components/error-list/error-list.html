@@ -5,9 +5,6 @@
       @for (error of errors(); track error.id) {
         <li class="error-item">
           <span class="error-message">{{ error.message }}</span>
-          @if (error.fieldTree) {
-            <button type="button" class="error-action" (click)="focusField(error)">Aller au champ</button>
-          }
           <button
             type="button"
             class="error-action"

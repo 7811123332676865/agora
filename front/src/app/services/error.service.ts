@@ -1,14 +1,8 @@
 import { Service, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
-import { FieldTree } from '@angular/forms/signals';
 import { AppError, GLOBAL_SCOPE } from '../models/app-error';
 
 const UNEXPECTED_MESSAGE = 'Une erreur inattendue est survenue.';
-
-const FIELD_MESSAGES: Record<string, string> = {
-  required: 'Ce champ est obligatoire.',
-  email: 'Adresse e-mail invalide.',
-};
 
 function httpMessage(status: number): string {
   if (status === 0) {
@@ -33,7 +27,7 @@ function httpMessage(status: number): string {
  * Point central des erreurs affichées à l'utilisateur.
  * - raise() : enregistre puis lève une erreur (remplace `throw new Error(...)`) ;
  * - report() : pour un catch perso ; appelé aussi par GlobalErrorHandler ;
- * - reportForm() : une erreur par problème d'un formulaire Signal Forms.
+ * Les erreurs de saisie ne passent pas par ce service : chaque champ les gère avec ses gardes.
  * Une même erreur n'est jamais enregistrée deux fois (raise puis catch, ou catch puis relance).
  */
 @Service()
@@ -68,17 +62,6 @@ export class ErrorService {
     this.add(scope, message ?? this.messageOf(error));
   }
 
-  /** Une erreur par problème de validation du formulaire, avec le message du validateur. */
-  reportForm<TModel>(form: FieldTree<TModel>, scope: string): void {
-    for (const validationError of form().errorSummary()) {
-      this.add(
-        scope,
-        validationError.message ?? FIELD_MESSAGES[validationError.kind] ?? 'Valeur invalide.',
-        validationError.fieldTree,
-      );
-    }
-  }
-
   forScope(scope: string): readonly AppError[] {
     return this.errorList().filter((error) => error.scope === scope);
   }
@@ -96,8 +79,8 @@ export class ErrorService {
     this.errorList.update((list) => list.filter((error) => error.id !== id));
   }
 
-  private add(scope: string, message: string, fieldTree?: AppError['fieldTree']): void {
-    const error: AppError = { id: this.nextId++, scope, message, fieldTree };
+  private add(scope: string, message: string): void {
+    const error: AppError = { id: this.nextId++, scope, message };
     this.errorList.update((list) => [...list, error]);
   }
 

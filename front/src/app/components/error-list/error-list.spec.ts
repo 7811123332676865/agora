@@ -1,6 +1,4 @@
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, required } from '@angular/forms/signals';
 import { ErrorList } from './error-list';
 import { ErrorService } from '../../services/error.service';
 
@@ -42,20 +40,5 @@ describe('ErrorList', () => {
 
     expect(messages()).toEqual([]);
     expect(errorService.errors()).toEqual([]);
-  });
-
-  it('offers "Aller au champ" only for form errors', () => {
-    const signupForm = TestBed.runInInjectionContext(() =>
-      form(signal({ name: '' }), (path) => {
-        required(path.name, { message: 'Nom obligatoire.' });
-      }),
-    );
-    errorService.reportForm(signupForm, 'signup');
-    errorService.report('Serveur indisponible.', 'signup');
-    fixture.detectChanges();
-
-    const items = element.querySelectorAll('.error-item');
-    expect(items[0].textContent).toContain('Aller au champ');
-    expect(items[1].textContent).not.toContain('Aller au champ');
   });
 });
