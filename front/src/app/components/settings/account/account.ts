@@ -3,9 +3,10 @@ import { RouterLink } from '@angular/router';
 import { UserService } from '../../../services/user.service';
 import { Modal } from '../../modal/modal';
 import { ChangePassword } from '../change-password/change-password';
+import { DeleteAccount } from '../delete-account/delete-account';
 
 @Component({
-  imports: [ChangePassword, Modal, RouterLink],
+  imports: [ChangePassword, DeleteAccount, Modal, RouterLink],
   selector: 'app-settings-account',
   templateUrl: './account.html',
 })

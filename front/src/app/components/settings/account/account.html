@@ -104,4 +104,8 @@
     <app-change-password (closed)="modal.set(null)" />
   }
 </app-modal>
-<app-modal title="Supprimer mon compte" [open]="modal() === 'delete'" (closed)="modal.set(null)" />
+<app-modal title="Supprimer mon compte" [open]="modal() === 'delete'" (closed)="modal.set(null)">
+  @if (modal() === 'delete') {
+    <app-delete-account (closed)="modal.set(null)" />
+  }
+</app-modal>
