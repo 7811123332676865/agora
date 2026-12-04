@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.error-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.error-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ocher);
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-text), sans-serif;
+}
+
+.error-message {
+  flex: 1;
+  min-width: 0;
+}
+
+.error-action {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+  font: 600 14px var(--font-text), sans-serif;
+  cursor: pointer;
+}
+
+.error-action:hover {
+  background: var(--sand2);
+}
+
+.error-action:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}

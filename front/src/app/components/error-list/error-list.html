@@ -1,0 +1,23 @@
+<!-- Zone toujours présente : un lecteur d'écran annonce les erreurs dès qu'elles y apparaissent. -->
+<div class="error-region" role="alert" aria-live="assertive">
+  @if (errors().length > 0) {
+    <ul class="error-list">
+      @for (error of errors(); track error.id) {
+        <li class="error-item">
+          <span class="error-message">{{ error.message }}</span>
+          @if (error.fieldTree) {
+            <button type="button" class="error-action" (click)="focusField(error)">Aller au champ</button>
+          }
+          <button
+            type="button"
+            class="error-action"
+            (click)="dismiss(error.id)"
+            [attr.aria-label]="'Fermer : ' + error.message"
+          >
+            Fermer
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>
