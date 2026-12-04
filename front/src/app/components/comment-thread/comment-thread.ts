@@ -1,7 +1,6 @@
 import { Component, inject, input, signal } from '@angular/core';
 import { Comment } from "../../models/comment.model";
 import { Comment as CommentModule } from "../comment/comment"
-import { firstValueFrom } from 'rxjs';
 import { CommentApiService } from '../../services/comment-api.service';
 
 @Component({

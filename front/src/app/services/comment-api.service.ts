@@ -1,10 +1,10 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Comment } from '../models/comment.model';
 import { Serialized, reviveDates } from '../utils/revive-dates';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class CommentApiService {
     private readonly http = inject(HttpClient);
 

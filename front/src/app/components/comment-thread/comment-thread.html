@@ -1,5 +1,6 @@
 <section>
-    @if(comments()){<p>{{ comments().length }} commentaires. Faites défiler vers la droite pour parcourir les fils.</p>}
+    @if(comments().length > 0){<p>{{ comments().length }} commentaires. Faites défiler vers la droite pour parcourir les fils.</p>}
+    @else {<p>Ouvrez le débat !</p>}
     <form>
         <input id="input-comment" placeholder="Écrire un commentaire...">
         <button>Répondre</button>
