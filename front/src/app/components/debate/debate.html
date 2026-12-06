@@ -1,21 +1,28 @@
+@if(debate(); as d){
 <article class="carte">
-  <h3 class="titre">{{ debate().topic }}</h3>
-  <p class="resume">{{ debate().description }}</p>
+  <h3 class="titre">{{ d.topic }}</h3>
+  <p class="resume">{{ d.description }}</p>
+  
+  @for (c of d.commentsId.slice(0, 2); track c){
+    <app-comments  [commentId]="c"/>
+  }
 
   <footer class="pied">
     <p class="meta">
-      <span class="avatar" aria-hidden="true">{{ debate().created_by }}</span>
-      <span>{{ debate().created_by }}</span>
+      <span class="avatar" aria-hidden="true">{{ d.created_by }}</span>
+      <span>{{ d.created_by }}</span>
       <span aria-hidden="true">·</span>
-      <span>{{ debate().created_at }}</span>
+      <span>{{ d.created_at }}</span>
       <span aria-hidden="true">·</span>
-      <span>{{ debate().comments.length }} commentaires</span>
+      <span>{{ d.commentsId.length }} commentaires</span>
     </p>
+
     <button type="button" class="bouton-or"
-            [attr.aria-label]="'Participer au débat : ' + debate().topic">
+            [attr.aria-label]="'Participer au débat : ' + d.topic">
       Participer au débat
     </button>
   </footer>
-
-  <p class="liaison">Liaison avec les commentaires</p>
 </article>
+}
+
+

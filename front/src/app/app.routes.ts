@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 import { DebateList } from './components/debate-list/debate-list';
-import { DebateCard } from './components/debate/debate';
+import { CreateForum } from './create-forum/create-forum';
+
 
 export const routes: Routes = [
-//   { path: '', component: DebateList },
-//   { path: 'forum/:id', component: DebateList},  
+   { path: '', component: DebateList },
+   { path: 'forum/create', component: CreateForum}
+   //   { path: 'forum/:id', component: DebateList},  
 //   { path: 'forum/:id/debates/:id', component: DebateCard },
 //   { path: 'favoris', component: Personsfavorites },
 //   { path: 'create', component: CreatePersons },

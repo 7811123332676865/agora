@@ -1,0 +1,36 @@
+<h1>Création de forum</h1>
+<form [formRoot]="searchForm">
+
+    <label for="nom-forum">Nom du forum</label>
+    <input id="nom-forum" type="text" placeholder="Nom du forum" [formField]="searchForm.title"/>
+    @if (searchForm.title().touched() && searchForm.title().invalid()) {
+        @for (erreur of searchForm.title().errors(); track erreur.kind) {
+        <p class="erreur" role="alert">{{ erreur.message }}</p>
+        }
+    }
+
+    <label>Image <input type="file" accept="image/*" (change)="chooseImage($event)"></label>
+    <p>@if (searchPicture()) { <img [src]="searchPicture()" alt="Aperçu de l'image du forum"/> }</p>
+
+    <label>Bannière <input type="file" accept="image/*" (change)="chooseBanner($event)"></label>
+    <p>@if (searchBanner()) { <img [src]="searchBanner()" alt="Aperçu de la bannière du forum"/> }</p>
+
+    <label for="description-forum">Description</label>
+    <textarea id="description-forum" placeholder="Description" [formField]="searchForm.description"></textarea>
+    @if (searchForm.description().touched() && searchForm.description().invalid()) {
+        @for (erreur of searchForm.description().errors(); track erreur.kind) {
+        <p class="erreur" role="alert">{{ erreur.message }}</p>
+        }
+    }
+
+    <div class="actions">
+        <a routerLink="/" class="bouton-contour">Annuler</a>
+        <button type="submit" class="bouton-or">Créer le forum</button>
+    </div>
+</form>
+
+@if (searchForm.title().touched() && searchForm.title().invalid()) {
+  @for (erreur of searchForm.title().errors(); track erreur.kind) {
+    <p class="erreur" role="alert">{{ erreur.message }}</p>
+  }
+}

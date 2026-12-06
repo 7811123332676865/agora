@@ -1,14 +1,36 @@
-export type Author = {
-  id: number;
-  username: string;
+export type Picture = 
+{
+    picture_id: string,
+    source: string,
+    alt: string,
 };
 
-export type Comment = {
-  id: number;
-  content: string;
-  author: Author;
-  createdAt: string;
-  replies: Comment[];
+
+export type User = 
+{
+    debater_id: string,
+    email: string,
+    username: string,
+    registered_at: Date,
+    email_verified_at: Date,
+    password_hash: string,
+    last_login_at: Date,
+    updated_at: Date,
+    deleted_at: Date | undefined,
+};
+
+
+export type Comment = 
+{
+    publication_id: string,
+    text: string,
+    relevance_score: number,
+    parent_id: string,
+    author_id: string,
+    created_at: Date,
+    updated_at: Date,
+    deleted_at: Date |undefined,
+    created_by: User,
 };
 
 export type Debate = 
@@ -22,19 +44,21 @@ export type Debate =
     closed_at: Date | undefined,
     forum_id: string,
     comments: Comment[],
-    pictures: string[],
+    pictures: Picture[],
     created_at: Date,
     updated_at: Date,
     deleted_at: Date | undefined,
-    created_by: string,
+    created_by: User,
 };
 
 export type Forum = {
   id: number;
   title: string;
   description: string;
-  author: Author;
+  author: User;
   createdAt: string;
+  forum_Picture : Picture;
+  forum_Banner : Picture;
   debates: Debate[];
 };
 
@@ -50,6 +74,8 @@ export type forum = [
       "username": "mairie_officiel"
     },
     "createdAt": "2026-11-02T09:00:00Z",
+    "image": "/pastille-societe-debats.svg",
+    "banniere": "/banniere-societe-debats.svg",
     "debates": [
       {
         "publication_id": "1",

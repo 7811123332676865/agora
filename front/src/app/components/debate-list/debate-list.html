@@ -1,6 +1,7 @@
 <h1>{{topicForum()}}</h1>
 <h2>{{describeForum()}}</h2>
 
+
 <div class="lancer">
   <label for="text">Lancer un débat</label>
   <input id="text" [formField]="formSearch" placeholder="Lancer un débat dans ce forum"/>
@@ -13,7 +14,9 @@
 </div>
 
 @if(forum(); as f){
-    @for(d of f.debates; track debateIds){
-        <app-debate [debate]="d"/>
+    @for(d of f.debatesIds; track debateIds){
+        <app-debate [debateId]="d" [forumId]="f.id"/>
     }
 }
+
+<a routerLink="/forum/create" class="bouton-or">Créer un forum</a>
