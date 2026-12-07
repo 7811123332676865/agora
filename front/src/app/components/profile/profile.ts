@@ -3,11 +3,12 @@ import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { Avatar } from '../avatar/avatar';
+import { Badges } from '../badges/badges';
 
 type Tab = 'debates' | 'comments';
 
 @Component({
-  imports: [Avatar, DatePipe, RouterLink],
+  imports: [Avatar, Badges, DatePipe, RouterLink],
   selector: 'app-profile',
   templateUrl: './profile.html',
 })

@@ -11,6 +11,17 @@ export type PrivacySetting = {
   enabled: boolean;
 };
 
+export type BadgeRarity = 'common' | 'rare' | 'epic' | 'legendary' | 'mythic';
+
+export type Badge = {
+  id: string;
+  name: string;
+  description: string;
+  rarity: BadgeRarity;
+  image: string;
+  earnedAt: string;
+};
+
 export type User = {
   pseudo: string;
   firstName: string;
@@ -21,6 +32,7 @@ export type User = {
   bio: string;
   country: string;
   memberSince: string;
+  badges: Badge[];
   settings: {
     language: 'fr' | 'en';
     theme: 'light' | 'dark' | 'system';
