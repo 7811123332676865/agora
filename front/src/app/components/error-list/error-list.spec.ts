@@ -13,10 +13,16 @@ describe('ErrorList', () => {
     fixture = TestBed.createComponent(ErrorList);
     fixture.componentRef.setInput('scope', 'signup');
     element = fixture.nativeElement;
+    // ErrorService écrit chaque erreur dans la console : silencieux pendant les tests.
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   const messages = (): string[] =>
-    Array.from(element.querySelectorAll('.error-message')).map((node) => node.textContent ?? '');
+    Array.from(element.querySelectorAll('.error-text')).map((node) => node.textContent ?? '');
 
   it('keeps an empty alert region when there is no error', () => {
     fixture.detectChanges();
@@ -30,7 +36,7 @@ describe('ErrorList', () => {
     errorService.report('Troisième.', 'signup');
     fixture.detectChanges();
 
-    expect(messages()).toEqual(['Premier.']);
+    expect(messages()).toEqual(['Erreur : Premier.']);
     expect(element.querySelector('.error-count')?.textContent).toBe('1 sur 3');
 
     const close = element.querySelector<HTMLButtonElement>('.error-action');
@@ -38,7 +44,7 @@ describe('ErrorList', () => {
     close?.click();
     fixture.detectChanges();
 
-    expect(messages()).toEqual(['Deuxième.']);
+    expect(messages()).toEqual(['Erreur : Deuxième.']);
     expect(element.querySelector('.error-count')?.textContent).toBe('1 sur 2');
     // Le bouton est réutilisé : le focus reste sur « Fermer ».
     expect(document.activeElement?.getAttribute('aria-label')).toBe('Fermer : Deuxième.');
@@ -46,7 +52,7 @@ describe('ErrorList', () => {
     element.querySelector<HTMLButtonElement>('.error-action')?.click();
     fixture.detectChanges();
 
-    expect(messages()).toEqual(['Troisième.']);
+    expect(messages()).toEqual(['Erreur : Troisième.']);
     expect(element.querySelector('.error-count')).toBeNull();
   });
 
@@ -67,7 +73,7 @@ describe('ErrorList', () => {
     errorService.report('Pseudo déjà pris.', 'signup');
     errorService.report('Ailleurs.', 'other');
     fixture.detectChanges();
-    expect(messages()).toEqual(['Pseudo déjà pris.']);
+    expect(messages()).toEqual(['Erreur : Pseudo déjà pris.']);
   });
 
   it('removes an error when its close button is clicked', () => {
@@ -79,5 +85,24 @@ describe('ErrorList', () => {
 
     expect(messages()).toEqual([]);
     expect(errorService.errors()).toEqual([]);
+  });
+
+  it('shows one detail inline, several as a list (development mode in tests)', () => {
+    errorService.report(new Error('bug de test'), 'signup');
+    fixture.detectChanges();
+    expect(element.querySelector('.error-detail')?.textContent).toBe('Détail : bug de test');
+
+    errorService.report(new Error('statistiques de lecture'), 'signup');
+    fixture.detectChanges();
+    const items = Array.from(element.querySelectorAll('.error-detail li')).map((item) => item.textContent);
+    expect(items).toEqual(['bug de test', 'statistiques de lecture']);
+    // Regroupées : une seule erreur, donc pas de compteur.
+    expect(element.querySelector('.error-count')).toBeNull();
+  });
+
+  it('shows no detail block when the error has none', () => {
+    errorService.report('Pseudo déjà pris.', 'signup');
+    fixture.detectChanges();
+    expect(element.querySelector('.error-detail')).toBeNull();
   });
 });

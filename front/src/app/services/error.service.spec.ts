@@ -65,6 +65,46 @@ describe('ErrorService', () => {
     expect(service.messageFor('summary')).toBe("La synthèse n'a pas pu être chargée.");
   });
 
+  it('groups errors with the same scope and message, with the list of their details', () => {
+    service.report(new Error('bug de test : widget de recommandations'));
+    service.report(new Error('bug de test : statistiques de lecture'));
+    service.report(new Error('bug de test : statistiques de lecture'));
+    service.report(new Error('ailleurs'), 'debate');
+
+    expect(service.forScope(GLOBAL_SCOPE)).toEqual([
+      {
+        id: expect.any(Number),
+        scope: GLOBAL_SCOPE,
+        message: 'Une erreur inattendue est survenue.',
+        details: ['bug de test : widget de recommandations', 'bug de test : statistiques de lecture'],
+      },
+    ]);
+    expect(service.forScope('debate').length).toBe(1);
+  });
+
+  it('keeps no detail when it only repeats the message shown', () => {
+    service.report('Débat fermé.', 'debate');
+    expect(() => service.raise('Montant invalide.', 'payment')).toThrow();
+    expect(service.forScope('debate')[0].details).toEqual([]);
+    expect(service.forScope('payment')[0].details).toEqual([]);
+  });
+
+  it('writes one console line per error, even when the display groups them', () => {
+    service.report(new Error('bug de test : statistiques de lecture'));
+    service.report(new Error('bug de test : statistiques de lecture'));
+    service.report(new HttpErrorResponse({ status: 404, url: '/api/debates/9' }), 'debate');
+    service.report('Débat fermé.', 'debate');
+
+    expect(vi.mocked(console.error).mock.calls).toEqual([
+      ['[global] Erreur : Une erreur inattendue est survenue. · Détail : bug de test : statistiques de lecture'],
+      ['[global] Erreur : Une erreur inattendue est survenue. · Détail : bug de test : statistiques de lecture'],
+      [
+        '[debate] Erreur : Ressource introuvable. · Détail : Http failure response for /api/debates/9: 404 undefined',
+      ],
+      ['[debate] Erreur : Débat fermé.'],
+    ]);
+  });
+
   it('clears one scope and dismisses one error', () => {
     service.report('A', 'one');
     service.report('B', 'one');

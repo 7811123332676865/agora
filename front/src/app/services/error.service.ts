@@ -24,11 +24,27 @@ function httpMessage(status: number): string {
 }
 
 /**
+ * Message technique d'une erreur, ou null s'il n'apprend rien de plus que le message affiché
+ * (texte passé à report(), erreur vide).
+ */
+function detailOf(error: unknown, shown: string): string | null {
+  let detail: string | null = null;
+  if (error instanceof Error || error instanceof HttpErrorResponse) {
+    detail = error.message;
+  } else if (error !== null && error !== undefined) {
+    detail = String(error);
+  }
+  return detail && detail !== shown ? detail : null;
+}
+
+/**
  * Point central des erreurs affichées à l'utilisateur.
  * - raise() : enregistre puis lève une erreur (remplace `throw new Error(...)`) ;
  * - report() : pour un catch perso ; appelé aussi par GlobalErrorHandler ;
  * Les erreurs de saisie ne passent pas par ce service : chaque champ les gère avec ses gardes.
  * Une même erreur n'est jamais enregistrée deux fois (raise puis catch, ou catch puis relance).
+ * Deux erreurs du même scope avec le même message n'en font qu'une à l'écran, avec la liste de leurs détails.
+ * Console : une ligne par erreur reçue, « [scope] Erreur : message · Détail : détail ».
  */
 @Service()
 export class ErrorService {
@@ -41,7 +57,7 @@ export class ErrorService {
   raise(message: string, scope: string = GLOBAL_SCOPE): never {
     const error = new Error(message);
     this.recorded.add(error);
-    this.add(scope, message);
+    this.add(scope, message, null);
     throw error;
   }
 
@@ -56,10 +72,8 @@ export class ErrorService {
       }
       this.recorded.add(error);
     }
-    if (typeof error !== 'string') {
-      console.error(error);
-    }
-    this.add(scope, message ?? this.messageOf(error));
+    const shown = message ?? this.messageOf(error);
+    this.add(scope, shown, detailOf(error, shown));
   }
 
   forScope(scope: string): readonly AppError[] {
@@ -79,9 +93,19 @@ export class ErrorService {
     this.errorList.update((list) => list.filter((error) => error.id !== id));
   }
 
-  private add(scope: string, message: string): void {
-    const error: AppError = { id: this.nextId++, scope, message };
-    this.errorList.update((list) => [...list, error]);
+  private add(scope: string, message: string, detail: string | null): void {
+    console.error(`[${scope}] Erreur : ${message}${detail ? ` · Détail : ${detail}` : ''}`);
+    const details = detail ? [detail] : [];
+    this.errorList.update((list) => {
+      const same = list.find((error) => error.scope === scope && error.message === message);
+      if (!same) {
+        return [...list, { id: this.nextId++, scope, message, details }];
+      }
+      if (!detail || same.details.includes(detail)) {
+        return list;
+      }
+      return list.map((error) => (error === same ? { ...error, details: [...error.details, detail] } : error));
+    });
   }
 
   private messageOf(error: unknown): string {

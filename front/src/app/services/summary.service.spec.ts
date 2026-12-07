@@ -59,8 +59,9 @@ describe('SummaryService', () => {
     expect(service.loading()).toBe(false);
     expect(errorService.messageFor(SUMMARY_SCOPE)).toBe(INVALID_MESSAGE);
     expect(errorService.forScope(SUMMARY_SCOPE).length).toBe(1);
-    // Une chaîne n'est pas une erreur technique : rien n'est écrit dans la console.
-    expect(console.error).not.toHaveBeenCalled();
+    // Une ligne de console par erreur ; une chaîne n'a pas de détail technique.
+    expect(console.error).toHaveBeenCalledTimes(1);
+    expect(console.error).toHaveBeenCalledWith(`[summary] Erreur : ${INVALID_MESSAGE}`);
   });
 
   it('sets the error message when the request fails', async () => {

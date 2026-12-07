@@ -3,7 +3,21 @@
   @if (current(); as error) {
     <!-- Même bloc d'une erreur à la suivante : le focus reste sur « Fermer ». -->
     <div class="error-item">
-      <span class="error-message">{{ error.message }}</span>
+      <div class="error-message">
+        <p class="error-text"><strong class="error-label">Erreur :</strong> {{ error.message }}</p>
+        @if (showDetails && error.details.length === 1) {
+          <p class="error-detail">Détail : {{ error.details[0] }}</p>
+        } @else if (showDetails && error.details.length > 1) {
+          <div class="error-detail">
+            <p>Détails :</p>
+            <ul>
+              @for (detail of error.details; track detail) {
+                <li>{{ detail }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
       <span class="error-actions">
         @if (errors().length > 1) {
           <span class="error-count">1 sur {{ errors().length }}</span>

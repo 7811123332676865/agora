@@ -1,4 +1,4 @@
-import { Component, computed, ElementRef, inject, input, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, inject, input, isDevMode, viewChild } from '@angular/core';
 import { ErrorService } from '../../services/error.service';
 import { GLOBAL_SCOPE } from '../../models/app-error';
 
@@ -17,6 +17,9 @@ export class ErrorList {
 
   readonly errors = computed(() => this.errorService.forScope(this.scope()));
   readonly current = computed(() => this.errors()[0] ?? null);
+
+  /** Détails techniques à l'écran en développement seulement ; la console les reçoit toujours. */
+  protected readonly showDetails = isDevMode();
 
   private readonly region = viewChild.required<ElementRef<HTMLElement>>('region');
 

@@ -8,4 +8,9 @@ export type AppError = {
   scope: string;
   /** Texte destiné à l'utilisateur, jamais le message technique. */
   message: string;
+  /**
+   * Messages techniques des erreurs regroupées sous ce message (même scope, même message),
+   * sans doublon. Affichés à l'écran en développement seulement.
+   */
+  details: readonly string[];
 };

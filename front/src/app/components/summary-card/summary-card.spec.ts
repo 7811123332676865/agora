@@ -101,7 +101,7 @@ describe('SummaryCard', () => {
     expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
     // Le message passe par ErrorService (scope de la carte) et s'affiche au-dessus du Markdown brut.
     expect(TestBed.inject(ErrorService).forScope(SUMMARY_SCOPE).map((error) => error.message)).toEqual([FORMAT_NOTICE]);
-    expect(element.querySelector('#summary-body app-error-list .error-message')?.textContent).toBe(FORMAT_NOTICE);
+    expect(element.querySelector('#summary-body app-error-list .error-text')?.textContent).toBe(`Erreur : ${FORMAT_NOTICE}`);
     expect(element.querySelectorAll('app-error-list').length).toBe(1);
     expect(element.querySelector('#summary-body markdown')).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).toBeNull();
@@ -145,8 +145,8 @@ describe('SummaryCard', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(element.querySelector('app-error-list .error-message')?.textContent).toBe(
-      "La synthèse n'a pas pu être chargée.",
+    expect(element.querySelector('app-error-list .error-text')?.textContent).toBe(
+      "Erreur : La synthèse n'a pas pu être chargée.",
     );
     expect(element.querySelector('section.summary')).toBeNull();
   });
