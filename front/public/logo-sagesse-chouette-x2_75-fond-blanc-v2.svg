@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="809" height="500" viewBox="0 0 809 500" role="img" aria-label="Théâtre antique à quatre gradins circulaires aux proportions du nombre d'or, chouette d'Athéna sur la scène"><rect width="809" height="500" fill="#FFFFFF"></rect>
+<!-- Gradins : Dark Blue -->
+<path d="M154.5 332.8 A250 250 0 0 1 654.5 332.8" fill="none" stroke="#0F1B2D" stroke-width="24"></path>
+<path d="M191.6 332.8 A212.9 212.9 0 0 1 617.4 332.8" fill="none" stroke="#0F1B2D" stroke-width="17.4"></path>
+<path d="M223.1 332.8 A181.4 181.4 0 0 1 585.9 332.8" fill="none" stroke="#0F1B2D" stroke-width="12.7"></path>
+<path d="M250 332.8 A154.5 154.5 0 0 1 559 332.8" fill="none" stroke="#0F1B2D" stroke-width="9.2"></path>
+<!-- Coupures des gradins : couleur du fond -->
+<line x1="523.4" y1="246.4" x2="617.3" y2="178.2" stroke="#FFFFFF" stroke-width="6"></line>
+<line x1="449.9" y1="193" x2="485.8" y2="82.7" stroke="#FFFFFF" stroke-width="6"></line>
+<line x1="359.1" y1="193" x2="323.2" y2="82.7" stroke="#FFFFFF" stroke-width="6"></line>
+<line x1="285.6" y1="246.4" x2="191.7" y2="178.2" stroke="#FFFFFF" stroke-width="6"></line>
+<!-- Contour de la chouette : couleur du fond -->
+<g transform="translate(404.5 347.6) scale(2.75) translate(-404.5 -347.6)"><path d="M373 347.6 L373 291.8 Q373 260.4 404.5 260.4 Q436 260.4 436 291.8 L436 347.6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"></path><path d="M374.5 275.8 L370 245.5 L392 259.8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"></path><path d="M434.5 275.8 L439 245.5 L417 259.8 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"></path></g>
+<!-- Scène et colonnes : Brown -->
+<rect x="250" y="347.6" width="309" height="8.9" fill="#9A7426"></rect>
+<rect x="260" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="310" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="360" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="442" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="492" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="542" y="356.5" width="7" height="23.5" fill="#9A7426"></rect>
+<rect x="244.8" y="380" width="319.4" height="5.5" fill="#9A7426"></rect>
+<g transform="translate(404.5 347.6) scale(2.75) translate(-404.5 -347.6)">
+<!-- Chouette : corps et aigrettes Ocher -->
+<path d="M373 347.6 L373 291.8 Q373 260.4 404.5 260.4 Q436 260.4 436 291.8 L436 347.6 Z" fill="#C9A24A"></path>
+<path d="M374.5 275.8 L370 245.5 L392 259.8 Z" fill="#C9A24A"></path>
+<path d="M434.5 275.8 L439 245.5 L417 259.8 Z" fill="#C9A24A"></path>
+<!-- Yeux, bec, ailes, plumes : blanc ; pupilles Dark Blue -->
+<circle cx="391.5" cy="284.5" r="11" fill="#FFFFFF"></circle>
+<circle cx="417.5" cy="284.5" r="11" fill="#FFFFFF"></circle>
+<circle cx="391.5" cy="284.5" r="4.2" fill="#0F1B2D"></circle>
+<circle cx="417.5" cy="284.5" r="4.2" fill="#0F1B2D"></circle>
+<path d="M400 297.8 L409 297.8 L404.5 306.8 Z" fill="#FFFFFF"></path>
+<path d="M380 313.8 Q382 335.8 395 345.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M429 313.8 Q427 335.8 414 345.8" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path>
+<path d="M398 319.8 L404.5 324.8 L411 319.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M398 330.8 L404.5 335.8 L411 330.8" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+</g>
+</svg>

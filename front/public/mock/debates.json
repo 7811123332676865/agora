@@ -1,0 +1,31 @@
+[
+    {
+        "publicationId": "1",
+        "topic": "Le barbecue chez les pingouins",
+        "description": "C'est pas parce qu'il fait froid qu'on peut pas se griller une chipo. \nBon. P'tite bière ?",
+        "shareCount": 2,
+        "forumId": "126425",
+        "comments": ["1234", "1235", "1246", "1264", "1265"],
+        "pictures": [
+            { "pictureId": "1", "alt": "pingouins-autour-barbecue", "source": "barbecue chez les pingouins.png" }
+        ],
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "42"
+    },
+    {
+        "publicationId": "2",
+        "topic": "La choucroute chez les pangolins",
+        "description": "Le covid ça nous a pas suffit",
+        "shareCount": 5,
+        "forumId": "126425",
+        "comments": ["745"],
+        "pictures": [
+            { "pictureId": "2", "alt": "choucroute chez les pangolin", "source": "choucroute chez les pangolin.png" },
+            { "pictureId": "3", "alt": "pango", "source": "pango.png" }
+        ],
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "66"
+    }
+]

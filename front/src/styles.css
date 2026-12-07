@@ -71,4 +71,32 @@ body {
 .summary-markdown strong {
   color: var(--ink);
   font-weight: 600;
+/* Palette du thème sombre, utilisable dans tous les composants */
+:root
+{
+    --bg: #0f1a2c;
+    --bg-hero: #1a2944;
+    --card: #17253f;
+    --field: #1d2d4b;
+    --line: #2b3c5c;
+    --line-strong: #7f8aa0;
+    --text: #e8ebf1;
+    --muted: #a2adc0;
+    --gold: #caa24a;
+    --gold-2: #e7bf63;
+    --serif: Cinzel, Georgia, "Times New Roman", serif;
+    color-scheme: dark;
+}
+
+body
+{
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+}
+
+button
+{
+    cursor: pointer;
 }
