@@ -57,7 +57,7 @@ button
     background-color: var(--gold);
 }
 
-app-comment
+app-comment-node
 {
     display: inline-block;
     vertical-align: top;
