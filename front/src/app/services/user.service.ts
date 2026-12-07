@@ -11,6 +11,8 @@ const MOCK_USER: User = {
   bio: 'Passionné de démocratie locale et d’histoire. J’aime les débats où l’on change d’avis.',
   country: 'France',
   memberSince: '2025-03-14',
+  lastActive: '2026-12-06',
+  verifiedAt: '2025-04-02',
   badges: [
     {
       id: 'oracle',

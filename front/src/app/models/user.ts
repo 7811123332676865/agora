@@ -32,6 +32,8 @@ export type User = {
   bio: string;
   country: string;
   memberSince: string;
+  lastActive: string;
+  verifiedAt: string | null;
   badges: Badge[];
   settings: {
     language: 'fr' | 'en';
