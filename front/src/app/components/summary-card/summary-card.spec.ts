@@ -90,6 +90,16 @@ describe('SummaryCard', () => {
     expect(element.querySelector('#summary-body .btn-outline')?.textContent).toBe('Signaler la synthèse');
   });
 
+  it('keeps the raw Markdown headings below the card h2 header', async () => {
+    await respondWith({ summary: INVALID_MARKDOWN });
+    await fixture.whenStable();
+
+    const headings = Array.from(element.querySelectorAll('#summary-body markdown :is(h1, h2, h3)')).map(
+      (heading) => `${heading.tagName} ${heading.textContent}`,
+    );
+    expect(headings).toEqual(['H3 Arguments pour', 'H3 Arguments Contre']);
+  });
+
   it('keeps the raw Markdown collapsed until the header is clicked', async () => {
     await respondWith({ summary: INVALID_MARKDOWN });
     const body = element.querySelector<HTMLElement>('#summary-body');

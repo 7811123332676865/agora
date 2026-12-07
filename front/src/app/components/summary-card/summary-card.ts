@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input, signal } from '@angular/cor
 import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
+import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 
 const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -33,7 +34,8 @@ export class SummaryCard {
     return parsed ? GENERATED_AT_FORMAT.format(new Date(`${parsed.generatedAt}T00:00:00Z`)) : '';
   });
 
-  readonly rawMarkdown = computed(() => this.summary()?.summary ?? '');
+  /** Markdown brut, titres remis sous l'en-tête h2 de la carte. */
+  readonly rawMarkdown = computed(() => fitRawMarkdown(this.summary()?.summary ?? ''));
 
   readonly argumentsFor = computed(
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'FOR') ?? [],
