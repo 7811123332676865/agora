@@ -47,16 +47,6 @@
         [value]="user().birthdate"
       />
     </div>
-    <div class="flex min-w-0 flex-col gap-1.5">
-      <span class="text-sm font-semibold">Mot de passe</span>
-      <button
-        class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
-        type="button"
-        (click)="modal.set('password')"
-      >
-        Modifier le mot de passe
-      </button>
-    </div>
   </div>
 
   <div class="flex flex-wrap gap-x-3 gap-y-2.5">
@@ -72,40 +62,4 @@
       >Annuler</a
     >
   </div>
-
-  <div
-    class="flex flex-wrap items-center justify-between gap-x-5 gap-y-3.5 rounded-xl border border-danger px-5 py-[18px]"
-    role="group"
-    aria-labelledby="delete-title"
-  >
-    <div class="min-w-0 flex-[1_1_280px]">
-      <h3 id="delete-title" class="mb-1 text-[17px] font-bold text-danger">Supprimer mon compte</h3>
-      <p class="text-sm">
-        Cette action est irréversible : votre profil et vos données personnelles seront
-        définitivement supprimés.
-      </p>
-    </div>
-    <button
-      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border-2 border-danger bg-transparent px-[22px] text-[15px] font-semibold text-danger hover:bg-danger-soft"
-      type="button"
-      (click)="modal.set('delete')"
-    >
-      Supprimer mon compte
-    </button>
-  </div>
 </form>
-
-<app-modal
-  title="Modifier le mot de passe"
-  [open]="modal() === 'password'"
-  (closed)="modal.set(null)"
->
-  @if (modal() === 'password') {
-    <app-change-password (closed)="modal.set(null)" />
-  }
-</app-modal>
-<app-modal title="Supprimer mon compte" [open]="modal() === 'delete'" (closed)="modal.set(null)">
-  @if (modal() === 'delete') {
-    <app-delete-account (closed)="modal.set(null)" />
-  }
-</app-modal>

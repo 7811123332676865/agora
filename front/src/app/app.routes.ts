@@ -48,6 +48,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/settings/notifications/notifications').then((m) => m.Notifications),
       },
+      {
+        path: 'security',
+        title: 'Sécurité – Agora',
+        loadComponent: () =>
+          import('./components/settings/security/security').then((m) => m.Security),
+      },
     ],
   },
   { path: '**', redirectTo: 'login' },

@@ -13,5 +13,6 @@ export class Settings {
     { path: '/settings/preferences', label: 'Préférences de profil' },
     { path: '/settings/privacy', label: 'Confidentialité' },
     { path: '/settings/notifications', label: 'Notifications' },
+    { path: '/settings/security', label: 'Sécurité' },
   ];
 }
