@@ -1,0 +1,18 @@
+section
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 22px 40px;
+    border-top: 1px solid var(--line);
+    background-color: var(--bg);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+a
+{
+    color: var(--text);
+    text-decoration: underline;
+    cursor: pointer;
+}

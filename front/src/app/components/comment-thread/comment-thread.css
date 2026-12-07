@@ -1,0 +1,67 @@
+/* Les fils s'alignent sur une ligne qui défile horizontalement */
+section
+{
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+}
+
+/* Le compteur et le formulaire restent fixes pendant le défilement */
+section > p,
+form
+{
+    position: sticky;
+    left: 0;
+    white-space: normal;
+}
+
+section > p
+{
+    font-size: 13px;
+    color: var(--muted);
+}
+
+form
+{
+    display: flex;
+    gap: 14px;
+    margin: 20px 0 22px;
+}
+
+input
+{
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background-color: var(--field);
+}
+
+input:focus
+{
+    border-color: var(--gold);
+    outline: none;
+}
+
+button
+{
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--bg);
+    background-color: var(--gold);
+}
+
+app-comment-node
+{
+    display: inline-block;
+    vertical-align: top;
+    width: min(340px, 100%);
+    margin-right: 56px;
+    white-space: normal;
+}

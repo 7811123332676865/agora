@@ -1,0 +1,57 @@
+<section>
+    <article>
+        <!-- TODO Insérer ici les flairs du débat (penser aussi à ajouter les flairs à la BDD) -->
+        <div>
+            @if(debate(); as d)
+            {
+                <div id="topic-container">
+                    <h1>{{ d.topic }}</h1>
+                    <div id="debate-buttons">
+                        <button>...</button>
+                        <button>Partager</button>
+                    </div>
+                </div>
+                @if(debateAuthor(); as a) 
+                {
+                    <p id="debate-metadata">Posté par {{ a.username }} · {{ d.createdAt.getDate() }}/{{ d.createdAt.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.shareCount }} partages </p>
+                }
+                <p id="debate-description"> {{ d.description }} </p>
+                @if(d.pictures.length > 0)
+                {
+                    @if(focusedPicture(); as pic) {<img id="focused-picture" [src]="pic.source" [alt]="pic.alt">}
+                    @if(d.pictures.length > 1)
+                    {
+                        <div id="debate-pictures-container">
+                            @for(picture of d.pictures; track picture.pictureId)
+                            {
+                                <img class="debate-picture" [src]="picture.source" [alt]="picture.alt">
+                            }
+                        </div>
+                    }
+                }
+                <!-- <app-debate-summary [debateId]="debate().publicationId"/> -->
+            }
+        </div>
+        <section id="forum-info-container">
+            <!-- @if(debate(); as d)
+            {
+                <div>
+                    <h4>Forum</h4>
+                    <h2> {{ d.forum.title }} </h2>
+                    <a href="forum/{{d.forum.forumId}}">{{d.forum.title}}</a>
+                </div>
+                <hr>
+                <div>
+                    <h3>Règles de modération</h3>
+                    <ul>
+                        @for(rule of d.forum.moderationRules; track ???)
+                        {
+                            <li>rule</li>
+                        }
+                    </ul>
+                </div>
+            } -->
+        </section>
+    </article>
+    @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" [debateId]="d.publicationId"/>}
+</section>

@@ -1,0 +1,15 @@
+app-comment-node
+{
+    display: inline-block;
+    vertical-align: top;
+    width: max(340px, 100%);
+    white-space: normal;
+    padding-left: 1vw;
+    margin-left: 4px;
+    margin-right: 2px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    border-left-style: solid;
+    border-left-width: 2px;
+    border-left-color: var(--gold);
+}

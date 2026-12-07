@@ -1,0 +1,56 @@
+[
+    {
+        "publicationId": "1234",
+        "text": "Le barbecue c'est bien, mais la choucroute c'est mieux.",
+        "relevanceScore": 16,
+        "parentId": "1",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "66"
+    },
+    {
+        "publicationId": "1235",
+        "text": "N'importe quoi ! Y a rien de meilleur qu'un bon barbecue entre potes.",
+        "relevanceScore": 450,
+        "parentId": "1234",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "12"
+    },
+    {
+        "publicationId": "1246",
+        "text": "Vous préférez le poulet ou le boeuf sur le grill ?",
+        "relevanceScore": 5,
+        "parentId": "1",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "42"
+    },
+    {
+        "publicationId": "745",
+        "text": "J'en suis B)",
+        "relevanceScore": 534,
+        "parentId": "2",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "updatedAt": "2026-12-03T10:00:00.000Z",
+        "createdBy": "66"
+    },
+    {
+        "publicationId": "1264",
+        "text": "Avec des bons choux de saison et un bon vin ? Jamais de la vie.",
+        "relevanceScore": 2,
+        "parentId": "1235",
+        "createdAt": "2026-12-04T10:00:00.000Z",
+        "updatedAt": "2026-12-04T10:00:00.000Z",
+        "createdBy": "66"
+    },
+    {
+        "publicationId": "1265",
+        "text": "Tout à fait ! Surtout si t'as le petit pack de six qui va avec.",
+        "relevanceScore": 367,
+        "parentId": "1235",
+        "createdAt": "2026-12-04T10:00:00.000Z",
+        "updatedAt": "2026-12-04T10:00:00.000Z",
+        "createdBy": "354"
+    }
+]
