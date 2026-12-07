@@ -30,7 +30,7 @@
     class="flex flex-wrap items-center gap-x-7 gap-y-5 rounded-[14px] border border-line bg-surface p-5 lg:px-7 lg:py-6"
     aria-labelledby="photo-title"
   >
-    <app-avatar />
+    <app-avatar [pseudo]="user().pseudo" />
     <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-2">
       <h2 id="photo-title" class="font-display text-xl font-semibold tracking-[0.03em]">
         Photo de profil

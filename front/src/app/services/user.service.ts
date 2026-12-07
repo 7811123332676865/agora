@@ -1,4 +1,4 @@
-import { Service, computed, signal } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { User } from '../models/user';
 
 const MOCK_USER: User = {
@@ -91,6 +91,4 @@ const MOCK_USER: User = {
 @Service()
 export class UserService {
   readonly user = signal<User>(MOCK_USER);
-
-  readonly fullName = computed(() => `${this.user().firstName} ${this.user().lastName}`);
 }

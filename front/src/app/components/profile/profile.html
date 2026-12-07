@@ -1,40 +1,88 @@
-<main
-  class="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-4 pt-6 pb-12 lg:px-10 lg:pt-8 lg:pb-16"
->
+<main class="flex flex-col gap-6 px-4 pt-6 pb-12 desk:px-10 desk:pt-8 desk:pb-16">
   <section
-    class="flex flex-wrap items-center gap-x-7 gap-y-5 rounded-[14px] border border-line bg-surface p-5 lg:px-8 lg:py-7"
+    class="overflow-hidden rounded-[14px] border border-line bg-surface"
     aria-labelledby="profile-title"
   >
-    <app-avatar />
-    <div class="flex min-w-0 flex-[1_1_280px] flex-col gap-1.5">
-      <h1
-        id="profile-title"
-        class="font-display text-[30px] leading-tight font-semibold tracking-[0.03em]"
-      >
-        {{ user().pseudo }}
-      </h1>
-      <p class="text-[15px] text-mute">
-        {{ fullName() }} · Membre depuis {{ user().memberSince | date: 'MMMM y' }}
-      </p>
+    <div
+      class="h-28 bg-linear-to-r from-navy via-[#2a3a55] to-ocher desk:h-44"
+      aria-hidden="true"
+    ></div>
+
+    <div class="flex flex-col gap-5 px-5 pb-5 desk:px-8 desk:pb-7">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="-mt-16 rounded-full bg-surface p-1">
+          <app-avatar [pseudo]="user().pseudo" />
+        </div>
+        <a
+          class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+          routerLink="/settings"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19ZM14.5 6 18 9.5" />
+          </svg>
+          Modifier le profil
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <h1
+          id="profile-title"
+          class="font-display text-[30px] leading-tight font-semibold tracking-[0.03em]"
+        >
+          {{ user().pseudo }}
+        </h1>
+        <p class="text-[15px] text-mute">
+          Membre depuis
+          <time [attr.datetime]="user().memberSince">{{ user().memberSince | date: 'MMMM y' }}</time>
+        </p>
+      </div>
     </div>
-    <a
-      class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
-      routerLink="/settings"
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19ZM14.5 6 18 9.5" />
-      </svg>
-      Modifier le profil
-    </a>
   </section>
+
+  <div class="grid items-start gap-6 desk:grid-cols-3">
+    <section
+      class="flex min-w-0 flex-col gap-4 desk:col-span-2"
+      aria-label="Activité de l'utilisateur"
+    >
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Contenus du profil">
+        @for (item of tabs; track item.id) {
+          <button
+            class="inline-flex h-10 items-center rounded-md border border-line bg-surface px-[18px] text-sm font-semibold text-navy hover:bg-sand2 aria-selected:border-2 aria-selected:border-navy"
+            type="button"
+            role="tab"
+            [id]="'tab-' + item.id"
+            [attr.aria-selected]="tab() === item.id"
+            [attr.aria-controls]="'panel-' + item.id"
+            (click)="tab.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+      @for (item of tabs; track item.id) {
+        <div
+          class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
+          role="tabpanel"
+          [id]="'panel-' + item.id"
+          [attr.aria-labelledby]="'tab-' + item.id"
+          [hidden]="tab() !== item.id"
+        ></div>
+      }
+    </section>
+
+    <aside
+      class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
+      aria-label="Informations complémentaires"
+    ></aside>
+  </div>
 </main>

@@ -87,4 +87,8 @@
   </div>
 </form>
 
-<app-modal title="Exporter mes données" [open]="exportOpen()" (closed)="exportOpen.set(false)" />
+<app-modal title="Exporter mes données" [open]="exportOpen()" (closed)="exportOpen.set(false)">
+  @if (exportOpen()) {
+    <app-export-data (closed)="exportOpen.set(false)" />
+  }
+</app-modal>

@@ -1,8 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { Avatar } from '../avatar/avatar';
+
+type Tab = 'debates' | 'comments';
 
 @Component({
   imports: [Avatar, DatePipe, RouterLink],
@@ -10,8 +12,11 @@ import { Avatar } from '../avatar/avatar';
   templateUrl: './profile.html',
 })
 export class Profile {
-  private readonly users = inject(UserService);
+  protected readonly user = inject(UserService).user;
 
-  protected readonly user = this.users.user;
-  protected readonly fullName = this.users.fullName;
+  protected readonly tabs: { id: Tab; label: string }[] = [
+    { id: 'debates', label: 'Débats' },
+    { id: 'comments', label: 'Commentaires' },
+  ];
+  protected readonly tab = signal<Tab>('debates');
 }
