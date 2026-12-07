@@ -5,8 +5,8 @@
         <input id="input-comment" placeholder="Écrire un commentaire...">
         <button>Répondre</button>
     </form>
-    @for(c of comments(); track c.publicationId)
+    @for (c of commentTree().filter( (value) => value.depth === 0); track $index)
     {
-        <app-comment [comment]="c"/>
+        <app-comment-node [commentNode]="c" [depth]="0" [tree]="commentTree()"/>
     }
 </section>

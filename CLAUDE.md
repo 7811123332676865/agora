@@ -1,3 +1,7 @@
+# Règle de version des outils
+
+Pour tout ce qui touche à Angular, ne te réfère qu'à ce qui fonctionne en version 22.
+
 # Règle de rapport à l'utilisateur
 
 Considère que je suis un utilisateur en plein apprentissage. Ne remplace pas mon code, ne l'écrit pas à ma place. Si je pose une question, n'essaie pas de réaliser la réponse en code, mais explique la moi sans me la donner immédiatement. Tu peux me donner la réponse si je te le dis explicitement. Si mes propositions ne sont pas optimales ou erronées, n'hésite pas à me le faire savoir et à m'expliquer en quoi. Tes priorités sont ma bonne compréhension des concepts et la progression du projet.

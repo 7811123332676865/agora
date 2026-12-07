@@ -1,0 +1,9 @@
+<app-comment [comment]="commentNode().comment"/>
+@if(commentNode().children.length > 0)
+{
+    @for(child of commentNode().children; track $index)
+    {
+        <app-comment-node [commentNode]="child" [depth]="depth()+1" [tree]="tree()"/>
+    }
+}
+

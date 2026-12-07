@@ -34,5 +34,14 @@
         "createdAt": "2026-12-03T10:00:00.000Z",
         "updatedAt": "2026-12-03T10:00:00.000Z",
         "createdBy": "66"
+    },
+    {
+        "publicationId": "1264",
+        "text": "Avec des bons choux de saison et un bon vin ? Jamais de la vie.",
+        "relevanceScore": 2,
+        "parentId": "1235",
+        "createdAt": "2026-12-04T10:00:00.000Z",
+        "updatedAt": "2026-12-04T10:00:00.000Z",
+        "createdBy": "66"
     }
 ]
