@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
-import { CommentNode as CommentNodeType } from '../comment-thread/comment-thread';
 import { Comment } from '../comment/comment';
+import { CommentNode as CommentNodeModel } from '../../models/commentNode.model';
 
 @Component({
   imports: [Comment],
@@ -9,9 +9,9 @@ import { Comment } from '../comment/comment';
   templateUrl: './comment-node.html',
 })
 export class CommentNode {
-  commentNode = input.required<CommentNodeType>();
+  commentNode = input.required<CommentNodeModel>();
   depth = input.required<number>();
-  tree = input.required<CommentNodeType[]>();
+  tree = input.required<CommentNodeModel[]>();
   
   async ngOnInit(): Promise<void>
   {

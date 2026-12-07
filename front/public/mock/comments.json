@@ -43,5 +43,14 @@
         "createdAt": "2026-12-04T10:00:00.000Z",
         "updatedAt": "2026-12-04T10:00:00.000Z",
         "createdBy": "66"
+    },
+    {
+        "publicationId": "1265",
+        "text": "Tout à fait ! Surtout si t'as le petit pack de six qui va avec.",
+        "relevanceScore": 367,
+        "parentId": "1235",
+        "createdAt": "2026-12-04T10:00:00.000Z",
+        "updatedAt": "2026-12-04T10:00:00.000Z",
+        "createdBy": "354"
     }
 ]

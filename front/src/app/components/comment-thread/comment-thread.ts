@@ -2,13 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { Comment } from "../../models/comment.model";
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { CommentApiService } from '../../services/comment-api.service';
-
-  export type CommentNode = 
-  {
-    comment: Comment,
-    children: CommentNode[],
-    depth: number | undefined,
-  };
+import { CommentNode } from '../../models/commentNode.model';
   
 @Component({
   imports: [ CommentNodeComponent],

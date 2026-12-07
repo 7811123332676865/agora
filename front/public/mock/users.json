@@ -25,5 +25,14 @@
         "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
         "lastLoginAt": "2026-11-02T00:00:00.000Z",
         "updatedAt": "2026-10-15T00:00:00.000Z"
+    },
+    {
+        "debaterId": "354",
+        "email": "grill.bro@charcut.com",
+        "username": "GrillBro",
+        "registeredAt": "2026-12-01T00:00:00.000Z",
+        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+        "lastLoginAt": "2026-12-02T00:00:00.000Z",
+        "updatedAt": "2026-12-01T00:00:00.000Z"
     }
 ]
