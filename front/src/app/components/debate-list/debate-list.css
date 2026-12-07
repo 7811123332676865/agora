@@ -8,14 +8,14 @@
   padding: 32px 32px 64px;
 }
 /* Bannière : aplat + deux arcs ocre à 50 % (section 7.12) */
-.banniere {
+.banner {
   position: relative;
   height: 200px;
   overflow: hidden;
   background: var(--surface);
 }
-.banniere::before,
-.banniere::after {
+.banner::before,
+.banner::after {
   content: "";
   position: absolute;
   left: 72%;
@@ -25,18 +25,18 @@
   border-radius: 50%;
   opacity: 0.5;
 }
-.banniere::before { width: 360px; height: 360px; }
-.banniere::after  { width: 240px; height: 240px; }
+.banner::before { width: 360px; height: 360px; }
+.banner::after  { width: 240px; height: 240px; }
 
 /* En-tête : pastille, titre, identifiant, Rejoindre */
-.entete {
+.forum-header {
   display: flex;
   align-items: flex-end;
   gap: 20px;
   padding: 0 32px 20px;
   border-bottom: 1px solid var(--line);
 }
-.pastille {
+.forum-badge {
   position: relative;
   flex: none;
   width: 104px;
@@ -48,17 +48,17 @@
   border-radius: 50%;
   background: var(--beige);
   color: var(--onnavy);
-  font: 600 32px var(--font-titre);
+  font: 600 32px var(--font-heading);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);   /* seule ombre autorisée */
 }
-.identite { flex: 1; }
+.forum-identity { flex: 1; }
 h1 {
   margin: 0;
-  font: 600 30px var(--font-titre);
+  font: 600 30px var(--font-heading);
   letter-spacing: 0.03em;
   color: var(--ink);
 }
-.identifiant { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.forum-handle { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
 
 /* Deux colonnes : fil 760 px max + panneau 340 px, écart 28 px */
 .page {
@@ -69,10 +69,10 @@ h1 {
   gap: 28px;
   padding: 24px 32px 0;
 }
-.fil { display: flex; flex-direction: column; gap: 20px; }
+.feed { display: flex; flex-direction: column; gap: 20px; }
 
 /* Zone « Lancer un débat » */
-.lancer {
+.start-debate {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -81,7 +81,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.avatar-saisie {
+.input-avatar {
   flex: none;
   width: 44px;
   height: 44px;
@@ -92,7 +92,7 @@ h1 {
   color: var(--onnavy);
   font-weight: 700;
 }
-.lancer input {
+.start-debate input {
   flex: 1;
   min-width: 0;
   height: 46px;
@@ -101,29 +101,29 @@ h1 {
   border-radius: 10px;
   background: var(--sand);
   color: var(--ink);
-  font: 16px var(--font-texte);
+  font: 16px var(--font-body);
 }
-.lancer input::placeholder { color: var(--placeholder); }
+.start-debate input::placeholder { color: var(--placeholder); }
 
 /* Onglets de tri : actif = bouton plein (section 7.3) */
-.onglets { display: flex; gap: 8px; }
-.onglets button {
+.tabs { display: flex; gap: 8px; }
+.tabs button {
   height: 40px;
   padding: 0 18px;
   border: 1px solid var(--navy);
   border-radius: 6px;
   background: var(--surface);
   color: var(--navy);
-  font: 600 14px var(--font-texte);
+  font: 600 14px var(--font-body);
   cursor: pointer;
 }
-.onglets button:hover { background: var(--sand2); }
-.onglets button[aria-pressed="true"] { background: var(--navy); color: var(--onnavy); }
+.tabs button:hover { background: var(--sand2); }
+.tabs button[aria-pressed="true"] { background: var(--navy); color: var(--onnavy); }
 
-.vide { margin: 0; color: var(--mute); }
+.empty { margin: 0; color: var(--mute); }
 
 /* Panneau de droite, collant */
-.panneau {
+.sidebar {
   position: sticky;
   top: 16px;
   padding: 20px;
@@ -131,17 +131,17 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 14px;
 }
-.panneau section + section {
+.sidebar section + section {
   margin-top: 16px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-.panneau h2 {
+.sidebar h2 {
   margin: 0 0 8px;
-  font: 600 17px var(--font-titre);
+  font: 600 17px var(--font-heading);
   color: var(--ink);
 }
-.panneau p { margin: 0; font-size: 14px; color: var(--ink-long); }
+.sidebar p { margin: 0; font-size: 14px; color: var(--ink-long); }
 
 .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
 .stats div { display: flex; flex-direction: column-reverse; }   /* chiffre au-dessus du libellé */
@@ -151,7 +151,7 @@ h1 {
 /* Écran étroit : le panneau passe sous le fil */
 @media (max-width: 1100px) {
   .page { grid-template-columns: 1fr; }
-  .panneau { position: static; }
+  .sidebar { position: static; }
 }
 
 /* Description du forum : texte secondaire */
@@ -163,11 +163,11 @@ h2 {
 }
 
 /* Libellé au-dessus du champ : 14 px / 600, écart 6 px (section 7.4) */
-.lancer {
+.start-debate {
   flex-wrap: wrap;
   row-gap: 6px;
 }
-.lancer label {
+.start-debate label {
   flex-basis: 100%;
   font-size: 14px;
   font-weight: 600;

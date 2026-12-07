@@ -2,7 +2,7 @@
 h1 {
   max-width: 640px;
   margin: 0 auto 20px;
-  font: 600 28px/1.2 var(--font-titre);
+  font: 600 28px/1.2 var(--font-heading);
   letter-spacing: 0.03em;
   color: var(--ink);
 }
@@ -47,7 +47,7 @@ textarea {
   border-radius: 10px;
   background: var(--sand);
   color: var(--ink);
-  font: 400 16px/1.55 var(--font-texte);
+  font: 400 16px/1.55 var(--font-body);
 }
 
 /* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
@@ -74,7 +74,7 @@ textarea::placeholder {
 }
 
 input[type="file"] {
-  font: 400 14px var(--font-texte);
+  font: 400 14px var(--font-body);
   color: var(--mute);
 }
 
@@ -86,7 +86,7 @@ input[type="file"]::file-selector-button {
   border-radius: 10px;
   background: var(--surface);
   color: var(--navy);
-  font: 600 15px var(--font-texte);
+  font: 600 15px var(--font-body);
   cursor: pointer;
 }
 
@@ -129,7 +129,7 @@ button[type="submit"] {
 }
 
 /* Message d'erreur sous un champ (sections 3.6 et 9.2) */
-.erreur {
+.error {
   margin-top: -14px;
   font-size: 14px;
   font-weight: 600;
@@ -137,7 +137,7 @@ button[type="submit"] {
   color: var(--ink);
 }
 
-.erreur::before {
+.error::before {
   content: "Erreur : ";
   color: var(--navy);
 }

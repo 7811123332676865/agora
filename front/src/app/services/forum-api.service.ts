@@ -1,41 +1,30 @@
-import { Service, signal } from '@angular/core';
-import { Forum } from '../models/model';
+import { inject, Service, signal } from '@angular/core';
+import { Forum } from '../models/forum.model';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
+import { Serialized, reviveDates } from '../utils/revive-dates';
 
 @Service()
 export class ForumApiService {
 
-    private readonly url = "/donnees.json"
+    private readonly http = inject(HttpClient);
 
-    forums = signal<Forum[]>([]);
-    status = signal<"loading"|"error"|"ready">("loading");
-
-    constructor(){
-        this.load();
+    async getById(id: Forum['id']): Promise<Forum>
+    {
+        const forums = await this.getAll();
+        const forum = forums.find(f => f.id === id);
+        if (!forum) {
+            throw new Error(`Forum ${id} introuvable`);
+        }
+        return forum;
     }
 
-
-  /** Équivalent de firstValueFrom(http.get()) : résout avec un Forum valide, ou rejette. */
-  private async fetchForum(): Promise<Forum[]> {
-    const response = await fetch(this.url); // rejette si erreur réseau
-
-    if (!response.ok) {
-      throw new Error(`Chargement impossible : statut HTTP ${response.status}`);
+    async getAll(): Promise<Forum[]>
+    {
+        const raw = await firstValueFrom(
+            this.http.get<Serialized<Forum>[]>('/forums.json')
+        );
+        return raw.map(f => reviveDates<Forum>(f));
     }
-    const data = await response.json(); // rejette si le JSON est invalide
-    return data; // ici, TypeScript sait que data est un Forum
-  }
 
-  async load(): Promise<Forum[]> {
-    this.status.set('loading');
-    try {
-      const forum = await this.fetchForum();
-      this.forums.set(forum);
-      this.status.set('ready');
-      return this.forums();
-    } catch (error) {
-      console.error(error);
-      this.status.set('error');
-      return [];
-    }
-  }
 }

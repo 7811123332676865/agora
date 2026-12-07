@@ -1,7 +1,9 @@
-import { Component, input, inject, computed } from '@angular/core';
+import { Component, input, inject, signal, OnInit } from '@angular/core';
 import { Debate } from '../../models/debate.model';
 import { Comments } from '../comments/comments';
 import { DebateApiService } from '../../services/debate-api.service';
+import { min } from 'rxjs/internal/operators/min';
+import { UserApiService } from '../../services/user-api.service';
 
 @Component({
   imports: [Comments],
@@ -10,10 +12,28 @@ import { DebateApiService } from '../../services/debate-api.service';
   templateUrl: './debate.html',
 })
 
-export class DebateCard {
+export class DebateCard implements OnInit {
   debateId = input.required<string>();
   forumId = input.required<string>();
   debateApi = inject(DebateApiService);
+  userApi = inject(UserApiService);
+  users = signal<string[]>([]);
+  debate = signal<Debate | undefined>(undefined);
 
-  debate = computed(() => this.debateApi.getById(this.debateId()));
+
+
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const debate = await this.debateApi.getById(this.debateId());
+      // this.debate.set(debate);
+      // const user = await this.userApi.getById(this.debate().createdBy);
+      // this.users.update((prev) => [...prev, user.username]);
+    } catch (error: unknown) {
+      console.error(error);
+    }
+  }
+  
+
+
 }

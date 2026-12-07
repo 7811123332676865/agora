@@ -2,12 +2,12 @@
 <h2>{{describeForum()}}</h2>
 
 
-<div class="lancer">
-  <label for="text">Lancer un débat</label>
-  <input id="text" [formField]="formSearch" placeholder="Lancer un débat dans ce forum"/>
+<div class="start-debate">
+  <label for="new-debate">Lancer un débat</label>
+  <input id="new-debate" [formField]="formSearch" placeholder="Lancer un débat dans ce forum"/>
 </div>
 
-<div class="onglets" role="group" aria-label="Trier les débats">
+<div class="tabs" role="group" aria-label="Trier les débats">
   <button type="button" onclick="">Pertinents</button>
   <button type="button" onclick="">Récents</button>
   <button type="button" onclick="">Populaires</button>
@@ -19,4 +19,4 @@
     }
 }
 
-<a routerLink="/forum/create" class="bouton-or">Créer un forum</a>
+<a routerLink="/forum/create" class="btn-primary">Créer un forum</a>

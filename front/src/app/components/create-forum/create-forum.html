@@ -1,11 +1,11 @@
 <h1>Création de forum</h1>
 <form [formRoot]="searchForm">
 
-    <label for="nom-forum">Nom du forum</label>
-    <input id="nom-forum" type="text" placeholder="Nom du forum" [formField]="searchForm.title"/>
+    <label for="forum-title">Nom du forum</label>
+    <input id="forum-title" type="text" placeholder="Nom du forum" [formField]="searchForm.title"/>
     @if (searchForm.title().touched() && searchForm.title().invalid()) {
-        @for (erreur of searchForm.title().errors(); track erreur.kind) {
-        <p class="erreur" role="alert">{{ erreur.message }}</p>
+        @for (error of searchForm.title().errors(); track error.kind) {
+        <p class="error" role="alert">{{ error.message }}</p>
         }
     }
 
@@ -15,22 +15,22 @@
     <label>Bannière <input type="file" accept="image/*" (change)="chooseBanner($event)"></label>
     <p>@if (searchBanner()) { <img [src]="searchBanner()" alt="Aperçu de la bannière du forum"/> }</p>
 
-    <label for="description-forum">Description</label>
-    <textarea id="description-forum" placeholder="Description" [formField]="searchForm.description"></textarea>
+    <label for="forum-description">Description</label>
+    <textarea id="forum-description" placeholder="Description" [formField]="searchForm.description"></textarea>
     @if (searchForm.description().touched() && searchForm.description().invalid()) {
-        @for (erreur of searchForm.description().errors(); track erreur.kind) {
-        <p class="erreur" role="alert">{{ erreur.message }}</p>
+        @for (error of searchForm.description().errors(); track error.kind) {
+        <p class="error" role="alert">{{ error.message }}</p>
         }
     }
 
     <div class="actions">
-        <a routerLink="/" class="bouton-contour">Annuler</a>
-        <button type="submit" class="bouton-or">Créer le forum</button>
+        <a routerLink="/" class="btn-outline">Annuler</a>
+        <button type="submit" class="btn-primary">Créer le forum</button>
     </div>
 </form>
 
 @if (searchForm.title().touched() && searchForm.title().invalid()) {
-  @for (erreur of searchForm.title().errors(); track erreur.kind) {
-    <p class="erreur" role="alert">{{ erreur.message }}</p>
+  @for (error of searchForm.title().errors(); track error.kind) {
+    <p class="error" role="alert">{{ error.message }}</p>
   }
 }

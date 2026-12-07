@@ -1,7 +1,7 @@
-import { Component, inject, input, computed, signal } from '@angular/core';
+import { Component, inject, input, computed, signal, OnInit } from '@angular/core';
 import { ForumApiService } from '../../services/forum-api.service';
 import { DebateCard } from '../debate/debate';
-import { Debate } from '../../models/debate.model';
+import { Forum } from '../../models/forum.model';
 import { RouterLink } from '@angular/router';
 import { FormField, form } from '@angular/forms/signals';
 import { Router } from '@angular/router';
@@ -13,14 +13,12 @@ import { Router } from '@angular/router';
   styleUrl: './debate-list.css',
   templateUrl: './debate-list.html',
 })
-export class DebateList {
+export class DebateList implements OnInit {
 
   apiForum = inject(ForumApiService);
   readonly forumId = input.required<string>();
 
-  readonly forum = computed(() =>
-    this.apiForum.forums().find((forum) => forum.id === this.forumId())
-  );
+  readonly forum = signal<Forum | undefined>(undefined);
 
   readonly topicForum = computed(() => this.forum()?.title);
   readonly describeForum = computed(() => this.forum()?.description);
@@ -29,5 +27,15 @@ export class DebateList {
 
   search = signal<string>("");
   formSearch = form(this.search);
+
+  async ngOnInit(): Promise<void> {
+    try {
+      const forum = await this.apiForum.getById(this.forumId());
+      this.forum.set(forum);
+    } catch (error: unknown) {
+      console.error(error);
+    }
+  }
+
 
 }
