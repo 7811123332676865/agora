@@ -1,3 +1,5 @@
+import { Debate } from "./debate.model";
+
 export type Picture = 
 {
     pictureId: string,

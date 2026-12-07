@@ -1,0 +1,81 @@
+:host > div
+{
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--card);
+}
+
+.comment-header
+{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+img
+{
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--line);
+}
+
+.comment-header > p:last-child
+{
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+#comment-text
+{
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+#comment-footer,
+#comment-relevance-buttons
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#comment-relevance-buttons
+{
+    margin-right: auto;
+}
+
+button
+{
+    min-width: 28px;
+    height: 30px;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    font-weight: 700;
+    color: var(--gold-2);
+}
+
+button:hover
+{
+    border-color: var(--gold);
+}
+
+#comment-footer > button:last-child
+{
+    padding: 0 10px;
+    border-color: var(--gold);
+    font-size: 13px;
+}
+
+#comment-relevance-score
+{
+    margin-left: 4px;
+    font-size: 14px;
+    font-weight: 700;
+}

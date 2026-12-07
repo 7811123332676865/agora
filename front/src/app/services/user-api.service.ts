@@ -11,7 +11,8 @@ export class UserApiService {
     async getById(id: User['debaterId']): Promise<User>
     {
         const raw = await firstValueFrom(
-            this.http.get<Serialized<User>[]>('/users.json')
+            //this.http.get<Serialized<User>[]>('/users.json')
+            this.http.get<Serialized<User>[]>('mock/users.json')
         );
         const user = raw.find(u => u.debaterId === id);
         if (!user) {

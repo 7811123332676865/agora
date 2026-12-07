@@ -1,0 +1,23 @@
+<div>
+    @if (comment(); as c) 
+    {
+        <div class="comment-header">
+            @if(user(); as u) {
+                <img [src]="u.profilePicture">
+                <p>{{ u.username }}</p>
+                @if(c.createdAt.toDateString()  === c.updatedAt.toDateString()){<p>Écrit le {{ c.createdAt.getDate() }}/{{ c.createdAt.getMonth() }}</p>}
+                @else {<p>Modifié le {{ c.updatedAt }}</p>}
+        }
+        </div>
+        <p id="comment-text">{{ c.text }}</p>
+        <div id="comment-footer">
+            <div id="comment-relevance-buttons">
+                <button id="comment-upvote-button">⇑</button>
+                <button id="comment-downvote-button">⇓</button>
+                <p id="comment-relevance-score">{{ c.relevanceScore }}</p>
+            </div>
+            <button>...</button>
+            <button>Répondre</button>
+        </div>
+    }
+</div>

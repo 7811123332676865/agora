@@ -1,3 +1,4 @@
+import { Picture } from "./picture.model";
 
 export type User = 
 {
@@ -9,4 +10,5 @@ export type User =
     lastLoginAt: Date,
     updatedAt: Date,
     deletedAt: Date | undefined,
+    profilePicture: Picture | undefined
 };
