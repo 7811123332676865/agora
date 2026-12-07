@@ -50,6 +50,19 @@ describe('ErrorList', () => {
     expect(element.querySelector('.error-count')).toBeNull();
   });
 
+  it('keeps the focus in place when the last error is closed', () => {
+    errorService.report('Seule.', 'signup');
+    fixture.detectChanges();
+
+    const close = element.querySelector<HTMLButtonElement>('.error-action');
+    close?.focus();
+    close?.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('.error-item')).toBeNull();
+    expect(document.activeElement).toBe(element.querySelector('[role="alert"]'));
+  });
+
   it('lists only the errors of its scope', () => {
     errorService.report('Pseudo déjà pris.', 'signup');
     errorService.report('Ailleurs.', 'other');

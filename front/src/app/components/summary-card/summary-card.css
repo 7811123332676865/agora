@@ -217,7 +217,13 @@
   outline-offset: 2px;
 }
 
-/* Chargement (les erreurs s'affichent avec app-error-list) */
+/* Chargement (les erreurs s'affichent avec app-error-list). La zone reste dans le DOM,
+   sans cadre tant qu'elle est vide. */
+p[role='status']:empty {
+  padding: 0;
+  border: 0;
+}
+
 p[role='status'] {
   margin: 0;
   padding: 16px 24px;

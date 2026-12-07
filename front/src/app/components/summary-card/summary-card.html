@@ -1,6 +1,6 @@
-@if (loading()) {
-  <p role="status" id="summary-status">Chargement de la synthèse…</p>
-} @else if (summary()) {
+<!-- Zone de statut toujours présente : un lecteur d'écran n'annonce un message que si la zone existait avant lui. -->
+<p role="status" id="summary-status">@if (loading()) {Chargement de la synthèse…}</p>
+@if (summary() && !loading()) {
   <section class="summary" aria-labelledby="summary-heading">
     <h2 class="summary-header" id="summary-heading">
       <button
@@ -112,7 +112,7 @@
       }
     </div>
   </section>
-} @else if (error()) {
+} @else if (error() && !loading()) {
   <!-- Pas de synthèse (échec du chargement ou réponse illisible) : seul le message d'erreur s'affiche. -->
   <app-error-list [scope]="summaryScope" />
 }

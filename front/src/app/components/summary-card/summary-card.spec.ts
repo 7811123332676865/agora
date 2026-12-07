@@ -73,6 +73,17 @@ describe('SummaryCard', () => {
     fixture.detectChanges();
   }
 
+  it('announces the loading in a status region that stays in the page', async () => {
+    const status = element.querySelector('[role="status"]');
+    expect(status?.textContent).toBe('Chargement de la synthèse…');
+
+    await respondWith({ summary: VALID_MARKDOWN });
+
+    // Même nœud, vidé : la zone existait avant le message, il est donc annoncé.
+    expect(element.querySelector('[role="status"]')).toBe(status);
+    expect(status?.textContent).toBe('');
+  });
+
   it('shows the structured card when the parser accepts the Markdown', async () => {
     await respondWith({ summary: VALID_MARKDOWN });
 
