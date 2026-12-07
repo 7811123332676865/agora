@@ -1,7 +1,5 @@
 @if (loading()) {
   <p role="status" id="summary-status">Chargement de la synthèse…</p>
-} @else if (error(); as message) {
-  <p role="alert" id="summary-error">{{ message }}</p>
 } @else if (summary()) {
   <section class="summary" aria-labelledby="summary-heading">
     <h2 class="summary-header" id="summary-heading">
@@ -104,7 +102,8 @@
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
       } @else {
-        <!-- Le parser a refusé le format : Markdown brut rendu tel quel, dans le cadre de la carte. -->
+        <!-- Le parser a refusé le format : message d'ErrorService (fermable), puis Markdown brut dans le cadre de la carte. -->
+        <app-error-list [scope]="summaryScope" />
         <markdown class="summary-markdown" [data]="rawMarkdown()"></markdown>
 
         <footer class="summary-footer">
@@ -113,4 +112,7 @@
       }
     </div>
   </section>
+} @else if (error()) {
+  <!-- Pas de synthèse (échec du chargement ou réponse illisible) : seul le message d'erreur s'affiche. -->
+  <app-error-list [scope]="summaryScope" />
 }

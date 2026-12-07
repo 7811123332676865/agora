@@ -1,20 +1,20 @@
-<!-- Zone toujours présente : un lecteur d'écran annonce les erreurs dès qu'elles y apparaissent. -->
+<!-- Zone toujours présente : un lecteur d'écran annonce chaque erreur dès qu'elle y apparaît. -->
 <div class="error-region" role="alert" aria-live="assertive">
-  @if (errors().length > 0) {
-    <ul class="error-list">
-      @for (error of errors(); track error.id) {
-        <li class="error-item">
-          <span class="error-message">{{ error.message }}</span>
-          <button
-            type="button"
-            class="error-action"
-            (click)="dismiss(error.id)"
-            [attr.aria-label]="'Fermer : ' + error.message"
-          >
-            Fermer
-          </button>
-        </li>
+  @if (current(); as error) {
+    <!-- Même bloc d'une erreur à la suivante : le focus reste sur « Fermer ». -->
+    <div class="error-item">
+      <span class="error-message">{{ error.message }}</span>
+      @if (errors().length > 1) {
+        <span class="error-count">1 sur {{ errors().length }}</span>
       }
-    </ul>
+      <button
+        type="button"
+        class="error-action"
+        (click)="dismiss(error.id)"
+        [attr.aria-label]="'Fermer : ' + error.message"
+      >
+        Fermer
+      </button>
+    </div>
   }
 </div>

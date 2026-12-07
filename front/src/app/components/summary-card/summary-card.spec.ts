@@ -2,7 +2,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideMarkdown } from 'ngx-markdown';
-import { SummaryCard } from './summary-card';
+import { FORMAT_NOTICE, SummaryCard } from './summary-card';
+import { ErrorService } from '../../services/error.service';
+import { SUMMARY_SCOPE } from '../../services/summary.service';
 
 const SUMMARY_URL = '/mock/ai-summary/answers/ai-response-debate-1.json';
 
@@ -77,6 +79,7 @@ describe('SummaryCard', () => {
     expect(fixture.componentInstance.parsed()).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).not.toBeNull();
     expect(element.querySelector('markdown')).toBeNull();
+    expect(element.querySelector('app-error-list')).toBeNull();
   });
 
   it('shows the raw Markdown inside the card frame when the parser returns null', async () => {
@@ -85,6 +88,10 @@ describe('SummaryCard', () => {
     expect(fixture.componentInstance.parsed()).toBeNull();
     expect(element.querySelector('.summary-title')?.textContent).toBe('Synthèse');
     expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
+    // Le message passe par ErrorService (scope de la carte) et s'affiche au-dessus du Markdown brut.
+    expect(TestBed.inject(ErrorService).forScope(SUMMARY_SCOPE).map((error) => error.message)).toEqual([FORMAT_NOTICE]);
+    expect(element.querySelector('#summary-body app-error-list .error-message')?.textContent).toBe(FORMAT_NOTICE);
+    expect(element.querySelectorAll('app-error-list').length).toBe(1);
     expect(element.querySelector('#summary-body markdown')).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).toBeNull();
     expect(element.querySelector('#summary-body .btn-outline')?.textContent).toBe('Signaler la synthèse');
@@ -98,6 +105,16 @@ describe('SummaryCard', () => {
       (heading) => `${heading.tagName} ${heading.textContent}`,
     );
     expect(headings).toEqual(['H3 Arguments pour', 'H3 Arguments Contre']);
+  });
+
+  it('keeps the raw Markdown when the parser message is closed', async () => {
+    await respondWith({ summary: INVALID_MARKDOWN });
+
+    element.querySelector<HTMLButtonElement>('app-error-list .error-action')?.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#summary-body .error-message')).toBeNull();
+    expect(element.querySelector('#summary-body markdown')).not.toBeNull();
   });
 
   it('keeps the raw Markdown collapsed until the header is clicked', async () => {
@@ -117,7 +134,9 @@ describe('SummaryCard', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(element.querySelector('#summary-error')?.textContent).toBe("La synthèse n'a pas pu être chargée.");
+    expect(element.querySelector('app-error-list .error-message')?.textContent).toBe(
+      "La synthèse n'a pas pu être chargée.",
+    );
     expect(element.querySelector('section.summary')).toBeNull();
   });
 });

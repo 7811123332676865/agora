@@ -2,13 +2,17 @@ import { Component, computed, effect, inject, input, signal } from '@angular/cor
 import { MarkdownComponent } from 'ngx-markdown';
 import { SUMMARY_SCOPE, SummaryService } from '../../services/summary.service';
 import { ErrorService } from '../../services/error.service';
+import { ErrorList } from '../error-list/error-list';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 
 const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 
+/** Message affiché au-dessus du Markdown brut quand le parser refuse le format. */
+export const FORMAT_NOTICE = "Mise en forme indisponible : la synthèse est affichée telle que l'IA l'a rédigée.";
+
 @Component({
-  imports: [MarkdownComponent],
+  imports: [MarkdownComponent, ErrorList],
   selector: 'app-summary-card',
   styleUrl: './summary-card.css',
   templateUrl: './summary-card.html',
@@ -20,9 +24,17 @@ export class SummaryCard {
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
   readonly error = computed(() => this.errorService.messageFor(SUMMARY_SCOPE));
+  protected readonly summaryScope = SUMMARY_SCOPE;
 
   constructor() {
     effect(() => void this.summaryService.getSummary(this.debateId()));
+    // Synthèse reçue mais format refusé par le parser : message enregistré dans le scope de la carte.
+    // getSummary() vide ce scope à chaque chargement : le message n'est pas enregistré deux fois.
+    effect(() => {
+      if (this.summary() && this.parsed() === null) {
+        this.errorService.report(FORMAT_NOTICE, SUMMARY_SCOPE);
+      }
+    });
   }
 
   readonly parsed = computed(() => {

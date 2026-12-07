@@ -2,13 +2,9 @@
   display: block;
 }
 
-.error-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 0;
-  list-style: none;
+/* Liste globale, au-dessus du contenu de la page */
+:host([scope='global']) .error-item {
+  margin-bottom: 16px;
 }
 
 .error-item {
@@ -27,6 +23,12 @@
 .error-message {
   flex: 1;
   min-width: 0;
+}
+
+.error-count {
+  color: var(--mute);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .error-action {

@@ -217,22 +217,14 @@
   outline-offset: 2px;
 }
 
-/* États */
-p[role='status'],
-p[role='alert'] {
+/* Chargement (les erreurs s'affichent avec app-error-list) */
+p[role='status'] {
   margin: 0;
   padding: 16px 24px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
-}
-
-p[role='status'] {
   color: var(--mute);
-}
-
-p[role='alert'] {
-  color: var(--ink);
 }
 
 markdown {

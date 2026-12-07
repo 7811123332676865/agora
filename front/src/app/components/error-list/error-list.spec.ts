@@ -21,7 +21,33 @@ describe('ErrorList', () => {
   it('keeps an empty alert region when there is no error', () => {
     fixture.detectChanges();
     expect(element.querySelector('[role="alert"]')).not.toBeNull();
-    expect(element.querySelector('.error-list')).toBeNull();
+    expect(element.querySelector('.error-item')).toBeNull();
+  });
+
+  it('shows only the first error with a counter, then the next one when it is closed', () => {
+    errorService.report('Premier.', 'signup');
+    errorService.report('Deuxième.', 'signup');
+    errorService.report('Troisième.', 'signup');
+    fixture.detectChanges();
+
+    expect(messages()).toEqual(['Premier.']);
+    expect(element.querySelector('.error-count')?.textContent).toBe('1 sur 3');
+
+    const close = element.querySelector<HTMLButtonElement>('.error-action');
+    close?.focus();
+    close?.click();
+    fixture.detectChanges();
+
+    expect(messages()).toEqual(['Deuxième.']);
+    expect(element.querySelector('.error-count')?.textContent).toBe('1 sur 2');
+    // Le bouton est réutilisé : le focus reste sur « Fermer ».
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Fermer : Deuxième.');
+
+    element.querySelector<HTMLButtonElement>('.error-action')?.click();
+    fixture.detectChanges();
+
+    expect(messages()).toEqual(['Troisième.']);
+    expect(element.querySelector('.error-count')).toBeNull();
   });
 
   it('lists only the errors of its scope', () => {
