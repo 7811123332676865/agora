@@ -18,7 +18,8 @@ export class DebateCard implements OnInit {
   debateApi = inject(DebateApiService);
   userApi = inject(UserApiService);
   users = signal<string[]>([]);
-  debate = signal<Debate | undefined>(undefined);
+  debate = signal<Debate|undefined>(undefined);
+  author = signal<string | undefined>(undefined);
 
 
 
@@ -26,9 +27,10 @@ export class DebateCard implements OnInit {
   async ngOnInit(): Promise<void> {
     try {
       const debate = await this.debateApi.getById(this.debateId());
-      // this.debate.set(debate);
-      // const user = await this.userApi.getById(this.debate().createdBy);
-      // this.users.update((prev) => [...prev, user.username]);
+      this.debate.set(debate);
+
+      const user = await this.userApi.getById(debate.createdBy);
+      this.author.set(user.username);
     } catch (error: unknown) {
       console.error(error);
     }
