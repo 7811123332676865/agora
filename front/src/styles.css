@@ -71,6 +71,8 @@ body {
 .summary-markdown strong {
   color: var(--ink);
   font-weight: 600;
+}
+
 /* Palette du thème sombre, utilisable dans tous les composants */
 :root
 {
