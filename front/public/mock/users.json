@@ -1,38 +1,92 @@
 [
-    {
-        "debaterId": "12",
-        "email": "bbq@cdfsdf.com",
-        "username": "BBQ_Enjoiseur",
-        "registeredAt": "2026-10-10T00:00:00.000Z",
-        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
-        "lastLoginAt": "2026-11-02T00:00:00.000Z",
-        "updatedAt": "2026-10-15T00:00:00.000Z"
-    },
-    {
-        "debaterId": "42",
-        "email": "fgfdkjngdfk@cdfsdf.com",
-        "username": "Penpen",
-        "registeredAt": "2026-10-10T00:00:00.000Z",
-        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
-        "lastLoginAt": "2026-11-02T00:00:00.000Z",
-        "updatedAt": "2026-10-15T00:00:00.000Z"
-    },
-    {
-        "debaterId": "66",
-        "email": "pango@doto.com",
-        "username": "Pangolier",
-        "registeredAt": "2026-10-10T00:00:00.000Z",
-        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
-        "lastLoginAt": "2026-11-02T00:00:00.000Z",
-        "updatedAt": "2026-10-15T00:00:00.000Z"
-    },
-    {
-        "debaterId": "354",
-        "email": "grill.bro@charcut.com",
-        "username": "GrillBro",
-        "registeredAt": "2026-12-01T00:00:00.000Z",
-        "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
-        "lastLoginAt": "2026-12-02T00:00:00.000Z",
-        "updatedAt": "2026-12-01T00:00:00.000Z"
-    }
+  {
+    "debaterId": "12",
+    "email": "bbq@cdfsdf.com",
+    "username": "BBQ_Enjoiseur",
+    "registeredAt": "2026-10-10T00:00:00.000Z",
+    "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+    "lastLoginAt": "2026-11-02T00:00:00.000Z",
+    "updatedAt": "2026-10-15T00:00:00.000Z"
+  },
+  {
+    "debaterId": "42",
+    "email": "fgfdkjngdfk@cdfsdf.com",
+    "username": "Penpen",
+    "registeredAt": "2026-10-10T00:00:00.000Z",
+    "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+    "lastLoginAt": "2026-11-02T00:00:00.000Z",
+    "updatedAt": "2026-10-15T00:00:00.000Z"
+  },
+  {
+    "debaterId": "66",
+    "email": "pango@doto.com",
+    "username": "Pangolier",
+    "registeredAt": "2026-10-10T00:00:00.000Z",
+    "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+    "lastLoginAt": "2026-11-02T00:00:00.000Z",
+    "updatedAt": "2026-10-15T00:00:00.000Z"
+  },
+  {
+    "debaterId": "354",
+    "email": "grill.bro@charcut.com",
+    "username": "GrillBro",
+    "registeredAt": "2026-12-01T00:00:00.000Z",
+    "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
+    "lastLoginAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-01T00:00:00.000Z"
+  },
+  {
+    "debaterId": "1",
+    "email": "mairie_officiel@exemple.test",
+    "username": "mairie_officiel",
+    "registeredAt": "2026-10-01T08:00:00Z",
+    "emailVerifiedAt": "2026-10-01T08:15:00Z",
+    "lastLoginAt": "2026-11-02T08:55:00Z",
+    "updatedAt": "2026-10-01T08:15:00Z"
+  },
+  {
+    "debaterId": "2",
+    "email": "claire_d@exemple.test",
+    "username": "claire_d",
+    "registeredAt": "2026-10-02T09:00:00Z",
+    "emailVerifiedAt": "2026-10-02T09:10:00Z",
+    "lastLoginAt": "2026-11-05T11:20:00Z",
+    "updatedAt": "2026-10-02T09:10:00Z"
+  },
+  {
+    "debaterId": "3",
+    "email": "marc_velo@exemple.test",
+    "username": "marc_velo",
+    "registeredAt": "2026-10-03T10:00:00Z",
+    "emailVerifiedAt": "2026-10-03T10:05:00Z",
+    "lastLoginAt": "2026-11-07T15:00:00Z",
+    "updatedAt": "2026-10-03T10:05:00Z"
+  },
+  {
+    "debaterId": "4",
+    "email": "boulangerie_martin@exemple.test",
+    "username": "boulangerie_martin",
+    "registeredAt": "2026-10-04T07:30:00Z",
+    "emailVerifiedAt": "2026-10-04T07:40:00Z",
+    "lastLoginAt": "2026-11-05T13:00:00Z",
+    "updatedAt": "2026-10-04T07:40:00Z"
+  },
+  {
+    "debaterId": "5",
+    "email": "julien_r@exemple.test",
+    "username": "julien_r",
+    "registeredAt": "2026-10-05T18:00:00Z",
+    "emailVerifiedAt": "2026-10-05T18:02:00Z",
+    "lastLoginAt": "2026-11-07T09:20:00Z",
+    "updatedAt": "2026-10-05T18:02:00Z"
+  },
+  {
+    "debaterId": "6",
+    "email": "sophie_jardins@exemple.test",
+    "username": "sophie_jardins",
+    "registeredAt": "2026-10-06T14:00:00Z",
+    "emailVerifiedAt": "2026-10-06T14:20:00Z",
+    "lastLoginAt": "2026-11-06T09:50:00Z",
+    "updatedAt": "2026-10-06T14:20:00Z"
+  }
 ]

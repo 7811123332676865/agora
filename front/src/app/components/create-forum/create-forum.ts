@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 
 
 
-type searchCreate = {
+type forumCreate = {
   title: string;
   description: string;
 }
@@ -19,10 +19,10 @@ type searchCreate = {
 })
 
 export class CreateForum {
-search = signal<searchCreate>({title:"",description:""});
+forum = signal<forumCreate>({title:"",description:""});
 
-searchForm = form(
-    this.search,
+forumForm = form(
+    this.forum,
     (path) => {
       required(path.title, { message: 'Le titre est obligatoire.' });
       minLength(path.title, 5, { message: '5 caractères au moins.' });
@@ -31,8 +31,8 @@ searchForm = form(
     },
   )
 
-searchPicture= signal<string|undefined>(undefined);
-searchBanner= signal<string|undefined>(undefined);
+forumPicture= signal<string|undefined>(undefined);
+forumBanner= signal<string|undefined>(undefined);
 
 chooseImage(event: Event): void {
   if (!(event.target instanceof HTMLInputElement)) {
@@ -41,20 +41,20 @@ chooseImage(event: Event): void {
   const input = event.target;
   const fichier = input.files?.[0];
 
-  const ancienneAdresse = this.searchPicture();
+  const ancienneAdresse = this.forumPicture();
   if (ancienneAdresse) {
     URL.revokeObjectURL(ancienneAdresse);
   }
 
   if (!fichier) {
-    this.searchPicture.set(undefined);
+    this.forumPicture.set(undefined);
     return;
   }
 
   // TODO : vérifier format et taille (règles à fixer par l'équipe)
-  //        en cas de refus : message d'erreur, searchPicture.set(undefined), return
+  //        en cas de refus : message d'erreur, forumPicture.set(undefined), return
 
-  this.searchPicture.set(URL.createObjectURL(fichier));
+  this.forumPicture.set(URL.createObjectURL(fichier));
 }
 
 chooseBanner(event: Event): void {
@@ -64,20 +64,20 @@ chooseBanner(event: Event): void {
   const input = event.target;
   const fichier = input.files?.[0];
 
-  const ancienneAdresse = this.searchBanner();
+  const ancienneAdresse = this.forumBanner();
   if (ancienneAdresse) {
     URL.revokeObjectURL(ancienneAdresse);
   }
 
   if (!fichier) {
-    this.searchBanner.set(undefined);
+    this.forumBanner.set(undefined);
     return;
   }
 
   // TODO : vérifier format et taille (règles à fixer par l'équipe)
-  //        en cas de refus : message d'erreur, searchPicture.set(undefined), return
+  //        en cas de refus : message d'erreur, forumPicture.set(undefined), return
 
-  this.searchBanner.set(URL.createObjectURL(fichier));
+  this.forumBanner.set(URL.createObjectURL(fichier));
 }
 
 

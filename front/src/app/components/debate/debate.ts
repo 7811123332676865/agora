@@ -18,7 +18,7 @@ export class DebateCard implements OnInit {
   debateApi = inject(DebateApiService);
   userApi = inject(UserApiService);
   users = signal<string[]>([]);
-  debate = signal<Debate|undefined>(undefined);
+  debate = signal<Debate | undefined>(undefined);
   author = signal<string | undefined>(undefined);
 
 
@@ -35,7 +35,7 @@ export class DebateCard implements OnInit {
       console.error(error);
     }
   }
-  
+
 
 
 }

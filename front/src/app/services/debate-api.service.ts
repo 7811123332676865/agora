@@ -21,8 +21,7 @@ export class DebateApiService {
     async getAll(): Promise<Debate[]>
     {
         const raw = await firstValueFrom(
-            //this.http.get<Serialized<Debate>[]>('/debates.json')
-            this.http.get<Serialized<Debate>[]>('mock/debates.json')
+            this.http.get<Serialized<Debate>[]>('/mock/debates.json')
         );
         return raw.map(d => reviveDates<Debate>(d));
     }

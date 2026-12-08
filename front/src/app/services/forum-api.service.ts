@@ -22,7 +22,7 @@ export class ForumApiService {
     async getAll(): Promise<Forum[]>
     {
         const raw = await firstValueFrom(
-            this.http.get<Serialized<Forum>[]>('/forums.json')
+            this.http.get<Serialized<Forum>[]>('/mock/forums.json')
         );
         return raw.map(f => reviveDates<Forum>(f));
     }

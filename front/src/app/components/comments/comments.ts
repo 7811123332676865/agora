@@ -9,7 +9,7 @@ import { CommentApiService } from '../../services/comment-api.service';
   styleUrl: './comments.css',
   templateUrl: './comments.html',
 })
-export class Comments implements OnInit {
+export class Comments {
 
 
   commentId = input.required<string>();

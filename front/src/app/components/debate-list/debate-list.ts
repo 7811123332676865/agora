@@ -25,8 +25,8 @@ export class DebateList implements OnInit {
 
   readonly debateIds = computed(() => this.forum()?.debatesIds ?? []);
 
-  search = signal<string>("");
-  formSearch = form(this.search);
+  newTopic = signal<string>("");
+  formNewTopic = form(this.newTopic);
 
   async ngOnInit(): Promise<void> {
     try {
