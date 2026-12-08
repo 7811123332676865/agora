@@ -14,7 +14,7 @@ export function isSummary(value: unknown): value is Summary {
 }
 
 /** Les types ci-dessous servent uniquement à l'affichage de la synthèse une fois passée par le parser */
-export type Stance = 'FOR' | 'AGAINST';
+export type Stance = 'FOR' | 'NEUTRAL' | 'AGAINST';
 
 export type SummaryArgument = {
   stance: Stance;
@@ -29,11 +29,4 @@ export type DebateSummary = {
   summary: string;
   consensus: string;
   arguments: SummaryArgument[];
-};
-
-export type OpinionShare = {
-  forCount: number;
-  againstCount: number;
-  forPercent: number;
-  againstPercent: number;
 };

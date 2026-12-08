@@ -1,5 +1,4 @@
-import { computeOpinionShare, parseDebateSummary } from './parse-debate-summary';
-import { SummaryArgument } from '../models/debate-summary';
+import { parseDebateSummary } from './parse-debate-summary';
 
 const DEBATE_1 = `## Synthèse du débat
 
@@ -100,9 +99,11 @@ Résumé.
 - **Titre** (1 contribution) : Texte.
 `;
 
-function argumentOf(stance: SummaryArgument['stance'], contributionCount: number): SummaryArgument {
-  return { stance, title: 't', text: 'x', contributionCount };
-}
+const WITH_NEUTRAL = MINIMAL + `
+### Arguments neutre
+
+- **Une condition** (2 contributions) : Cela dépend de l'organisation.
+`;
 
 describe('parseDebateSummary', () => {
   it('parse le débat 1 (valeurs attendues de docs/test/reponse-ia.json)', () => {
@@ -195,6 +196,17 @@ describe('parseDebateSummary', () => {
     expect(parseDebateSummary(MINIMAL)?.arguments[0].stance).toBe('FOR');
   });
 
+  it('parse la section neutre avec la position NEUTRAL', () => {
+    expect(parseDebateSummary(WITH_NEUTRAL)?.arguments).toEqual([
+      { stance: 'FOR', title: 'Titre', text: 'Texte.', contributionCount: 1 },
+      { stance: 'NEUTRAL', title: 'Une condition', text: "Cela dépend de l'organisation.", contributionCount: 2 },
+    ]);
+  });
+
+  it('reste valide sans section neutre', () => {
+    expect(parseDebateSummary(MINIMAL)?.arguments.some((a) => a.stance === 'NEUTRAL')).toBe(false);
+  });
+
   it('retourne null pour un Markdown invalide', () => {
     const invalids: string[] = [
       '',
@@ -213,7 +225,10 @@ describe('parseDebateSummary', () => {
       MINIMAL.replace('### Arguments pour', '### Arguments pour\n\n### Arguments contre'),
       MINIMAL + '\n### Arguments pour\n\n- **B** (1 contribution) : T.\n',
       MINIMAL.replace('### Arguments pour\n\n- **Titre** (1 contribution) : Texte.\n', ''),
+      // Le pluriel « neutres » reste refusé : seul le titre « ### Arguments neutre » existe.
       MINIMAL.replace('### Arguments pour', '### Arguments neutres'),
+      MINIMAL.replace('### Arguments pour', '### Arguments neutre\n\n### Arguments pour'),
+      WITH_NEUTRAL + '\n### Arguments neutre\n\n- **B** (1 contribution) : T.\n',
       MINIMAL.replace('**Générée le :** 2026-11-29\n\n', ''),
       MINIMAL.replace('2026-11-29', '29/11/2026'),
       MINIMAL.replace('2026-11-29', '2026-02-30'),
@@ -222,35 +237,5 @@ describe('parseDebateSummary', () => {
     for (const markdown of invalids) {
       expect(parseDebateSummary(markdown), markdown).toBeNull();
     }
-  });
-});
-
-describe('computeOpinionShare', () => {
-  it('retourne 0/0 sans contribution', () => {
-    expect(computeOpinionShare([])).toEqual({ forCount: 0, againstCount: 0, forPercent: 0, againstPercent: 0 });
-  });
-
-  it('pondère par le nombre de contributions (débat 1 : 5 pour, 3 contre)', () => {
-    const result = parseDebateSummary(DEBATE_1);
-    expect(computeOpinionShare(result?.arguments ?? [])).toEqual({
-      forCount: 5,
-      againstCount: 3,
-      forPercent: 63,
-      againstPercent: 37,
-    });
-  });
-
-  it('arrondit en gardant une somme égale à 100', () => {
-    const share = computeOpinionShare([argumentOf('FOR', 1), argumentOf('AGAINST', 2)]);
-    expect(share.forPercent).toBe(33);
-    expect(share.againstPercent).toBe(67);
-
-    const half = computeOpinionShare([argumentOf('FOR', 1), argumentOf('AGAINST', 1)]);
-    expect(half.forPercent + half.againstPercent).toBe(100);
-  });
-
-  it('gère un seul camp', () => {
-    expect(computeOpinionShare([argumentOf('FOR', 4)])).toEqual({ forCount: 4, againstCount: 0, forPercent: 100, againstPercent: 0 });
-    expect(computeOpinionShare([argumentOf('AGAINST', 2)])).toEqual({ forCount: 0, againstCount: 2, forPercent: 0, againstPercent: 100 });
   });
 });

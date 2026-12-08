@@ -1,4 +1,4 @@
-import { DebateSummary, OpinionShare, Stance, SummaryArgument } from '../models/debate-summary';
+import { DebateSummary, Stance, SummaryArgument } from '../models/debate-summary';
 
 const SUMMARY_HEADING = '## Synthèse du débat';
 const GENERATED_PREFIX = '**Générée le :** ';
@@ -6,11 +6,20 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CONSENSUS_PREFIX = '**Consensus :** ';
 const SECTION_HEADINGS: Record<string, Stance> = {
   '### Arguments pour': 'FOR',
+  '### Arguments neutre': 'NEUTRAL',
   '### Arguments contre': 'AGAINST',
 };
 
-// - **{title}** ({n} contribution(s)) : {text}
-// Le titre accepte les caractères échappés (\*, \_ ...) ; le premier "** (" non échappé le termine.
+// Exemple de ligne reconnue :
+//   - **Coût des transports** (3 contributions) : Les tarifs pèsent sur le budget des ménages.
+// Détail de l'expression :
+//   ^- ................ puce Markdown "- " en début de ligne
+//   \*\*(...)\*\* ...... titre en gras ; groupe 1 = titre. Le groupe est paresseux (+?) et accepte
+//                       soit un caractère échappé (\\. , par ex. \*), soit tout caractère autre
+//                       qu'un antislash ([^\\]) : le premier "**" non échappé ferme donc le titre
+//   \((\d+) contributions?\) groupe 2 = nombre de contributions, singulier ou pluriel
+//   " : " ............ séparateur entre le titre et le texte
+//   (.+)$ ............ groupe 3 = texte de l'argument, jusqu'à la fin de la ligne
 const ARGUMENT_LINE = /^- \*\*((?:\\.|[^\\])+?)\*\* \((\d+) contributions?\) : (.+)$/;
 
 /** Retire l'échappement Markdown posé par le back : \X devient X. */
@@ -48,7 +57,8 @@ function isValidIsoDate(value: string): boolean {
  *   **Générée le :** AAAA-MM-JJ
  *   {résumé}
  *   **Consensus :** {consensus}
- *   ### Arguments pour / ### Arguments contre (puces d'arguments)
+ *   ### Arguments pour / ### Arguments neutre / ### Arguments contre (puces d'arguments)
+ * Chaque section est facultative (au moins une est requise) ; la section neutre l'est donc aussi.
  * Retourne null si le format n'est pas respecté : l'appelant affiche alors le Markdown brut.
  */
 export function parseDebateSummary(markdown: string): DebateSummary | null {
@@ -125,25 +135,4 @@ export function parseDebateSummary(markdown: string): DebateSummary | null {
   }
 
   return { generatedAt, summary, consensus, arguments: parsedArguments };
-}
-
-/** Répartition POUR / CONTRE pondérée par le nombre de contributions (pourcentages entiers, somme = 100). */
-export function computeOpinionShare(summaryArguments: SummaryArgument[]): OpinionShare {
-  let forCount = 0;
-  let againstCount = 0;
-  for (const argument of summaryArguments) {
-    if (argument.stance === 'FOR') {
-      forCount += argument.contributionCount;
-    } else {
-      againstCount += argument.contributionCount;
-    }
-  }
-
-  const total = forCount + againstCount;
-  if (total === 0) {
-    return { forCount, againstCount, forPercent: 0, againstPercent: 0 };
-  }
-
-  const forPercent = Math.round((forCount / total) * 100);
-  return { forCount, againstCount, forPercent, againstPercent: 100 - forPercent };
 }

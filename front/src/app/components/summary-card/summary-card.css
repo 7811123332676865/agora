@@ -133,6 +133,15 @@
   color: var(--ocher);
 }
 
+.column--neutral {
+  /* Le corps est espacé de 20px ; on se rapproche des 16px entre les deux colonnes. */
+  margin-top: -4px;
+}
+
+.column--neutral h3 {
+  color: var(--mute);
+}
+
 .column ul {
   margin: 0;
   padding: 0;

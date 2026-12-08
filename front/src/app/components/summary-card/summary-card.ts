@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
@@ -7,7 +8,7 @@ import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 
 @Component({
-  imports: [MarkdownComponent],
+  imports: [MarkdownComponent, NgTemplateOutlet],
   selector: 'app-summary-card',
   styleUrl: './summary-card.css',
   templateUrl: './summary-card.html',
@@ -41,11 +42,14 @@ export class SummaryCard {
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'FOR') ?? [],
   );
 
+  readonly argumentsNeutral = computed(
+    () => this.parsed()?.arguments.filter((argument) => argument.stance === 'NEUTRAL') ?? [],
+  );
+
   readonly argumentsAgainst = computed(
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
 
-  /** Repliée par défaut (exigence de la charte). */
   readonly expanded = signal(false);
 
   toggle(): void {

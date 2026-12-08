@@ -55,44 +55,46 @@
         <div class="columns">
           <section class="column column--for" aria-labelledby="args-for">
             <h3 id="args-for">Arguments pour</h3>
-            <ul>
-              @for (argument of argumentsFor(); track $index) {
-                <li>
-                  <strong class="argument-title">{{ argument.title }}</strong>
-                  <p class="argument-text">{{ argument.text }}</p>
-                  <span class="argument-count"
-                    >{{ argument.contributionCount }}
-                    {{
-                      argument.contributionCount > 1
-                        ? 'contributions fusionnées'
-                        : 'contribution fusionnée'
-                    }}</span
-                  >
-                </li>
-              }
-            </ul>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsFor() }"
+            />
           </section>
 
           <section class="column column--against" aria-labelledby="args-against">
             <h3 id="args-against">Arguments contre</h3>
-            <ul>
-              @for (argument of argumentsAgainst(); track $index) {
-                <li>
-                  <strong class="argument-title">{{ argument.title }}</strong>
-                  <p class="argument-text">{{ argument.text }}</p>
-                  <span class="argument-count"
-                    >{{ argument.contributionCount }}
-                    {{
-                      argument.contributionCount > 1
-                        ? 'contributions fusionnées'
-                        : 'contribution fusionnée'
-                    }}</span
-                  >
-                </li>
-              }
-            </ul>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsAgainst() }"
+            />
           </section>
         </div>
+
+        @if (argumentsNeutral().length) {
+          <section class="column column--neutral" aria-labelledby="args-neutral">
+            <h3 id="args-neutral">{{ argumentsNeutral().length > 1 ? 'Arguments neutres' : 'Argument neutre' }}</h3>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsNeutral() }"
+            />
+          </section>
+        }
+
+        <ng-template #argumentList let-items>
+          <ul>
+            @for (argument of items; track $index) {
+              <li>
+                <strong class="argument-title">{{ argument.title }}</strong>
+                <p class="argument-text">{{ argument.text }}</p>
+                <span class="argument-count"
+                  >{{ argument.contributionCount }}
+                  {{
+                    argument.contributionCount > 1
+                      ? 'contributions fusionnées'
+                      : 'contribution fusionnée'
+                  }}</span
+                >
+              </li>
+            }
+          </ul>
+        </ng-template>
 
         <p class="consensus"><strong>Point de consensus</strong> · {{ debate.consensus }}</p>
 

@@ -24,6 +24,15 @@ Le débat porte sur l'instauration d'un revenu universel en France.
 - **Coût et financement par l'impôt** (2 contributions) : Le coût exigerait de fortes hausses d'impôts.
 `;
 
+const NEUTRAL_MARKDOWN = VALID_MARKDOWN + `
+### Arguments neutre
+
+- **Dépend de la mise en oeuvre** (1 contribution) : Le résultat dépend du niveau du montant versé.
+`;
+
+const TWO_NEUTRAL_MARKDOWN = NEUTRAL_MARKDOWN + `- **Effet sur le travail** (1 contribution) : Le revenu pourrait modifier l'incitation à travailler.
+`;
+
 // Même synthèse avec trois écarts de format (comme answers-errors/ai-response-debate-0.json) :
 // nombre de contributions absent, « Arguments Contre » avec une majuscule, puce « * ».
 const INVALID_MARKDOWN = `## Synthèse du débat
@@ -77,6 +86,31 @@ describe('SummaryCard', () => {
     expect(fixture.componentInstance.parsed()).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).not.toBeNull();
     expect(element.querySelector('markdown')).toBeNull();
+  });
+
+  it('renders the neutral section full width after the columns when neutral arguments exist', async () => {
+    await respondWith({ summary: NEUTRAL_MARKDOWN });
+
+    const section = element.querySelector('#summary-body .column--neutral');
+    expect(section?.querySelector('h3')?.textContent).toBe('Argument neutre');
+    expect(section?.querySelector('.argument-title')?.textContent).toBe('Dépend de la mise en oeuvre');
+    expect(section?.parentElement?.classList.contains('columns')).toBe(false);
+    expect(element.querySelector('.columns')?.nextElementSibling).toBe(section);
+    expect(element.querySelectorAll('.columns .column').length).toBe(2);
+  });
+
+  it('uses the plural neutral heading when there are several neutral arguments', async () => {
+    await respondWith({ summary: TWO_NEUTRAL_MARKDOWN });
+
+    const section = element.querySelector('#summary-body .column--neutral');
+    expect(section?.querySelector('h3')?.textContent).toBe('Arguments neutres');
+    expect(section?.querySelectorAll('.argument-title').length).toBe(2);
+  });
+
+  it('renders no neutral section when there is no neutral argument', async () => {
+    await respondWith({ summary: VALID_MARKDOWN });
+
+    expect(element.querySelector('.column--neutral')).toBeNull();
   });
 
   it('shows the raw Markdown inside the card frame when the parser returns null', async () => {
