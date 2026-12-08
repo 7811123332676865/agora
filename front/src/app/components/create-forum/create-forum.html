@@ -1,0 +1,36 @@
+<h1>Création de forum</h1>
+<form [formRoot]="forumForm">
+
+    <label for="forum-title">Nom du forum</label>
+    <input id="forum-title" type="text" placeholder="Nom du forum" [formField]="forumForm.title"/>
+    @if (forumForm.title().touched() && forumForm.title().invalid()) {
+        @for (error of forumForm.title().errors(); track error.kind) {
+        <p class="error" role="alert">{{ error.message }}</p>
+        }
+    }
+
+    <label>Image <input type="file" accept="image/*" (change)="chooseImage($event)"></label>
+    <p>@if (forumPicture()) { <img [src]="forumPicture()" alt="Aperçu de l'image du forum"/> }</p>
+
+    <label>Bannière <input type="file" accept="image/*" (change)="chooseBanner($event)"></label>
+    <p>@if (forumBanner()) { <img [src]="forumBanner()" alt="Aperçu de la bannière du forum"/> }</p>
+
+    <label for="forum-description">Description</label>
+    <textarea id="forum-description" placeholder="Description" [formField]="forumForm.description"></textarea>
+    @if (forumForm.description().touched() && forumForm.description().invalid()) {
+        @for (error of forumForm.description().errors(); track error.kind) {
+        <p class="error" role="alert">{{ error.message }}</p>
+        }
+    }
+
+    <div class="actions">
+        <a routerLink="/" class="btn-outline">Annuler</a>
+        <button type="submit" class="btn-primary">Créer le forum</button>
+    </div>
+</form>
+
+@if (forumForm.title().touched() && forumForm.title().invalid()) {
+  @for (error of forumForm.title().errors(); track error.kind) {
+    <p class="error" role="alert">{{ error.message }}</p>
+  }
+}

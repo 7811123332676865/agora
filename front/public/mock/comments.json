@@ -1,56 +1,133 @@
 [
-    {
-        "publicationId": "1234",
-        "text": "Le barbecue c'est bien, mais la choucroute c'est mieux.",
-        "relevanceScore": 16,
-        "parentId": "1",
-        "createdAt": "2026-12-03T10:00:00.000Z",
-        "updatedAt": "2026-12-03T10:00:00.000Z",
-        "createdBy": "66"
-    },
-    {
-        "publicationId": "1235",
-        "text": "N'importe quoi ! Y a rien de meilleur qu'un bon barbecue entre potes.",
-        "relevanceScore": 450,
-        "parentId": "1234",
-        "createdAt": "2026-12-03T10:00:00.000Z",
-        "updatedAt": "2026-12-03T10:00:00.000Z",
-        "createdBy": "12"
-    },
-    {
-        "publicationId": "1246",
-        "text": "Vous préférez le poulet ou le boeuf sur le grill ?",
-        "relevanceScore": 5,
-        "parentId": "1",
-        "createdAt": "2026-12-03T10:00:00.000Z",
-        "updatedAt": "2026-12-03T10:00:00.000Z",
-        "createdBy": "42"
-    },
-    {
-        "publicationId": "745",
-        "text": "J'en suis B)",
-        "relevanceScore": 534,
-        "parentId": "2",
-        "createdAt": "2026-12-03T10:00:00.000Z",
-        "updatedAt": "2026-12-03T10:00:00.000Z",
-        "createdBy": "66"
-    },
-    {
-        "publicationId": "1264",
-        "text": "Avec des bons choux de saison et un bon vin ? Jamais de la vie.",
-        "relevanceScore": 2,
-        "parentId": "1235",
-        "createdAt": "2026-12-04T10:00:00.000Z",
-        "updatedAt": "2026-12-04T10:00:00.000Z",
-        "createdBy": "66"
-    },
-    {
-        "publicationId": "1265",
-        "text": "Tout à fait ! Surtout si t'as le petit pack de six qui va avec.",
-        "relevanceScore": 367,
-        "parentId": "1235",
-        "createdAt": "2026-12-04T10:00:00.000Z",
-        "updatedAt": "2026-12-04T10:00:00.000Z",
-        "createdBy": "354"
-    }
+  {
+    "publicationId": "1234",
+    "text": "Le barbecue c'est bien, mais la choucroute c'est mieux.",
+    "relevanceScore": 16,
+    "parentId": "1",
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z",
+    "createdBy": "66"
+  },
+  {
+    "publicationId": "1235",
+    "text": "N'importe quoi ! Y a rien de meilleur qu'un bon barbecue entre potes.",
+    "relevanceScore": 450,
+    "parentId": "1234",
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z",
+    "createdBy": "12"
+  },
+  {
+    "publicationId": "1246",
+    "text": "Vous préférez le poulet ou le boeuf sur le grill ?",
+    "relevanceScore": 5,
+    "parentId": "1",
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z",
+    "createdBy": "42"
+  },
+  {
+    "publicationId": "745",
+    "text": "J'en suis B)",
+    "relevanceScore": 534,
+    "parentId": "2",
+    "createdAt": "2026-12-03T10:00:00.000Z",
+    "updatedAt": "2026-12-03T10:00:00.000Z",
+    "createdBy": "66"
+  },
+  {
+    "publicationId": "1264",
+    "text": "Avec des bons choux de saison et un bon vin ? Jamais de la vie.",
+    "relevanceScore": 2,
+    "parentId": "1235",
+    "createdAt": "2026-12-04T10:00:00.000Z",
+    "updatedAt": "2026-12-04T10:00:00.000Z",
+    "createdBy": "66"
+  },
+  {
+    "publicationId": "1265",
+    "text": "Tout à fait ! Surtout si t'as le petit pack de six qui va avec.",
+    "relevanceScore": 367,
+    "parentId": "1235",
+    "createdAt": "2026-12-04T10:00:00.000Z",
+    "updatedAt": "2026-12-04T10:00:00.000Z",
+    "createdBy": "354"
+  },
+  {
+    "publicationId": "3",
+    "debateId": "1",
+    "text": "Très favorable : on pourrait enfin se promener sans bruit ni pollution.",
+    "relevanceScore": 14,
+    "parentId": "1",
+    "authorId": "3",
+    "createdAt": "2026-11-03T15:05:00Z",
+    "updatedAt": "2026-11-03T15:05:00Z",
+    "createdBy": "3"
+  },
+  {
+    "publicationId": "4",
+    "debateId": "1",
+    "text": "D'accord sur le principe, mais comment feront les livraisons pour les commerces ?",
+    "relevanceScore": 9,
+    "parentId": "3",
+    "authorId": "4",
+    "createdAt": "2026-11-03T16:40:00Z",
+    "updatedAt": "2026-11-03T16:40:00Z",
+    "createdBy": "4"
+  },
+  {
+    "publicationId": "5",
+    "debateId": "1",
+    "text": "Il faudrait d'abord prévoir un parking relais à l'entrée de la ville.",
+    "relevanceScore": 6,
+    "parentId": "1",
+    "authorId": "5",
+    "createdAt": "2026-11-04T08:15:00Z",
+    "updatedAt": "2026-11-04T08:15:00Z",
+    "createdBy": "5"
+  },
+  {
+    "publicationId": "6",
+    "debateId": "2",
+    "text": "Des arbres en priorité, pour avoir de l'ombre l'été.",
+    "relevanceScore": 11,
+    "parentId": "2",
+    "authorId": "2",
+    "createdAt": "2026-11-05T11:30:00Z",
+    "updatedAt": "2026-11-05T11:30:00Z",
+    "createdBy": "2"
+  },
+  {
+    "publicationId": "7",
+    "debateId": "2",
+    "text": "Attention à garder assez de place pour les étals les jours de marché.",
+    "relevanceScore": 8,
+    "parentId": "2",
+    "authorId": "4",
+    "createdAt": "2026-11-05T13:10:00Z",
+    "updatedAt": "2026-11-05T13:10:00Z",
+    "createdBy": "4"
+  },
+  {
+    "publicationId": "9",
+    "debateId": "8",
+    "text": "Une réservation obligatoire en haute saison me paraît le plus juste.",
+    "relevanceScore": 10,
+    "parentId": "8",
+    "authorId": "3",
+    "createdAt": "2026-11-07T11:00:00Z",
+    "updatedAt": "2026-11-07T11:00:00Z",
+    "createdBy": "3"
+  },
+  {
+    "publicationId": "10",
+    "debateId": "8",
+    "text": "Et pour les habitants de la région ? Il faudrait leur garder un accès libre.",
+    "relevanceScore": 7,
+    "parentId": "9",
+    "authorId": "2",
+    "createdAt": "2026-11-07T14:45:00Z",
+    "updatedAt": "2026-11-07T14:45:00Z",
+    "createdBy": "2"
+  }
 ]

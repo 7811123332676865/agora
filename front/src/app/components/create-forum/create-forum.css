@@ -1,0 +1,143 @@
+/* Titre de page au-dessus de la carte : Cinzel 28 px / 1.2 / 600 / +0,03 em (section 4.2) */
+h1 {
+  max-width: 640px;
+  margin: 0 auto 20px;
+  font: 600 28px/1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+
+:host {
+  display: block;
+  padding: 56px 32px 72px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+label[for] + input,
+label[for] + textarea {
+  margin-top: -14px;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--ctl);
+  border-radius: 10px;
+  background: var(--sand);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-body);
+}
+
+/* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+input[type="text"] {
+  height: 46px;
+}
+
+textarea {
+  min-height: 140px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
+}
+
+input[type="file"] {
+  font: 400 14px var(--font-body);
+  color: var(--mute);
+}
+
+input[type="file"]::file-selector-button {
+  height: 44px;
+  margin-right: 14px;
+  padding: 0 22px;
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 600 15px var(--font-body);
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--sand2);
+}
+
+p {
+  margin: 0;
+}
+
+p:empty {
+  display: none;
+}
+
+/* 1er <p> : image du forum, cercle de 104 px (section 7.12) */
+p:nth-of-type(1) img {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--beige);
+  outline: 1px solid var(--line);
+}
+
+/* 2e <p> : bannière, pleine largeur, 200 px de haut (section 7.12) */
+p:nth-of-type(2) img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+button[type="submit"] {
+  align-self: flex-end;
+  margin-top: 4px;
+}
+
+/* Message d'erreur sous un champ (sections 3.6 et 9.2) */
+.error {
+  margin-top: -14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.error::before {
+  content: "Erreur : ";
+  color: var(--navy);
+}
