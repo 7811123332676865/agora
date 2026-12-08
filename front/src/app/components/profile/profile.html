@@ -94,6 +94,25 @@
             user().memberSince | date: 'MMMM y'
           }}</time>
         </p>
+        @if (user().bio) {
+          <p class="mt-1 max-w-2xl text-[15px] leading-relaxed">{{ user().bio }}</p>
+        }
+        <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+          <button
+            class="text-[15px] text-mute hover:underline"
+            type="button"
+            (click)="modal.set('followers')"
+          >
+            <strong class="text-ink">{{ user().followers.length }}</strong> abonnés
+          </button>
+          <button
+            class="text-[15px] text-mute hover:underline"
+            type="button"
+            (click)="modal.set('following')"
+          >
+            <strong class="text-ink">{{ user().following.length }}</strong> abonnements
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -144,5 +163,15 @@
 <app-modal title="Signaler ce profil" [open]="modal() === 'report'" (closed)="modal.set(null)">
   @if (modal() === 'report') {
     <app-report-profile [pseudo]="user().pseudo" (closed)="modal.set(null)" />
+  }
+</app-modal>
+<app-modal title="Abonnés" [open]="modal() === 'followers'" (closed)="modal.set(null)">
+  @if (modal() === 'followers') {
+    <app-member-list [members]="user().followers" empty="Aucun abonné pour l’instant." />
+  }
+</app-modal>
+<app-modal title="Abonnements" [open]="modal() === 'following'" (closed)="modal.set(null)">
+  @if (modal() === 'following') {
+    <app-member-list [members]="user().following" empty="Aucun abonnement pour l’instant." />
   }
 </app-modal>

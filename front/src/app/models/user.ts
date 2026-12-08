@@ -22,6 +22,11 @@ export type Badge = {
   earnedAt: string;
 };
 
+export type Member = {
+  pseudo: string;
+  bio: string;
+};
+
 export type User = {
   pseudo: string;
   firstName: string;
@@ -33,8 +38,9 @@ export type User = {
   country: string;
   memberSince: string;
   lastActive: string;
-  verifiedAt: string | null;
   badges: Badge[];
+  followers: Member[];
+  following: Member[];
   settings: {
     language: 'fr' | 'en';
     theme: 'light' | 'dark' | 'system';

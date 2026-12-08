@@ -1,24 +1,6 @@
 <div class="flex flex-col gap-5">
   <div class="flex flex-col items-center gap-1 text-center">
     <p class="font-display text-xl font-semibold tracking-[0.03em]">{{ user().pseudo }}</p>
-    @if (user().verifiedAt) {
-      <p class="inline-flex items-center gap-1.5 text-sm font-semibold text-success">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Zm-3 9 2 2 4-4" />
-        </svg>
-        Compte vérifié
-      </p>
-    }
     <p class="mt-2 max-w-sm text-sm text-mute">
       Ces informations aident la communauté à juger de l’authenticité des comptes qui participent
       aux débats.
@@ -70,37 +52,6 @@
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Zm-3 9 2 2 4-4" />
-        </svg>
-      </span>
-      <div class="flex min-w-0 flex-col">
-        <b>Vérification</b>
-        <span class="text-sm text-mute">
-          @if (user().verifiedAt; as verifiedAt) {
-            Identité vérifiée le
-            <time [attr.datetime]="verifiedAt">{{ verifiedAt | date: 'd MMMM y' }}</time>
-          } @else {
-            Ce compte n’a pas encore été vérifié.
-          }
-        </span>
-      </div>
-    </li>
-
-    <li class="flex items-start gap-3.5">
-      <span
-        class="grid size-11 flex-none place-items-center rounded-full bg-sand2 text-navy"
-        aria-hidden="true"
-      >
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
           <circle cx="12" cy="12" r="9" />
           <path
             d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"
@@ -112,7 +63,6 @@
         <span class="text-sm text-mute">{{ user().country }}</span>
       </div>
     </li>
-
 
     <li class="flex items-start gap-3.5">
       <span

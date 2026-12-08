@@ -1,5 +1,26 @@
 import { Service, signal } from '@angular/core';
-import { User } from '../models/user';
+import { Member, User } from '../models/user';
+
+const PILOU: Member = {
+  pseudo: 'Pilou',
+  bio: 'Formateur CDA. Sanglier sage de l’Agora, gardien des bonnes pratiques.',
+};
+const PIERRE_LOUIS: Member = {
+  pseudo: 'Pierre-Louis',
+  bio: 'Toujours partant pour un débat, surtout s’il est perdu d’avance.',
+};
+const MAITRE_BASTIN: Member = {
+  pseudo: 'Maître Bastin',
+  bio: 'Objection retenue. Spécialiste des plaidoiries en fin de débat.',
+};
+const BATILEAD: Member = {
+  pseudo: 'Batilead',
+  bio: 'Lead dev le jour, philosophe la nuit.',
+};
+const JONAS: Member = {
+  pseudo: 'Jonas',
+  bio: 'Toujours partant pour un débat, surtout s’il est perdu d’avance.',
+};
 
 const MOCK_USER: User = {
   pseudo: 'John_Doe',
@@ -12,14 +33,23 @@ const MOCK_USER: User = {
   country: 'France',
   memberSince: '2025-03-14',
   lastActive: '2026-12-06',
-  verifiedAt: '2025-04-02',
+  followers: [PILOU, PIERRE_LOUIS, MAITRE_BASTIN, BATILEAD, JONAS],
+  following: [PILOU, MAITRE_BASTIN, BATILEAD],
   badges: [
+    {
+      id: 'pilou',
+      name: 'A survécu à @peacepilou',
+      description: 'A survécu à la formation CDA sous l’œil bienveillant de Pilou, le formateur.',
+      rarity: 'mythic',
+      image: '/badges/pilou.png',
+      earnedAt: '2026-12-07',
+    },
     {
       id: 'oracle',
       name: 'Oracle de Delphes',
       description:
         'Décerné chaque année à un seul membre : celui dont les arguments ont fait changer d’avis le plus de monde.',
-      rarity: 'mythic',
+      rarity: 'legendary',
       image: '/badges/oracle.svg',
       earnedAt: '2026-11-30',
     },
@@ -30,14 +60,6 @@ const MOCK_USER: User = {
       rarity: 'legendary',
       image: '/badges/founder.svg',
       earnedAt: '2025-03-14',
-    },
-    {
-      id: 'pilou',
-      name: 'Disciple de Pilou',
-      description: 'A survécu à la formation CDA sous l’œil bienveillant de Pilou, le formateur.',
-      rarity: 'legendary',
-      image: '/badges/pilou.png',
-      earnedAt: '2026-12-07',
     },
     {
       id: 'moderator',
