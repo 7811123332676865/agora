@@ -7,7 +7,8 @@ import { provideClientHydration } from '@angular/platform-browser';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()), provideClientHydration()
+    provideRouter(routes, withComponentInputBinding()), provideClientHydration(),
     provideHttpClient(),
   ]
 };
+

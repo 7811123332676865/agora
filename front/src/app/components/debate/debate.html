@@ -3,8 +3,8 @@
   <h3 class="title">{{ d.topic }}</h3>
   <p class="summary">{{ d.description }}</p>
   
-  @for (c of d.commentsId.slice(0, 2); track c){
-    <app-comments  [commentId]="c"/>
+  @for (c of firstComments(); track c){
+    <app-comment  [comment]="c"/>
   }
 
   <footer class="card-footer">
@@ -14,7 +14,7 @@
       <span aria-hidden="true">·</span>
       <span>{{ d.createdAt }}</span>
       <span aria-hidden="true">·</span>
-      <span>{{ d.commentsId.length }} commentaires</span>
+      <span>{{ d.comments.length }} commentaires</span>
     </p>
 
     <button type="button" class="btn-primary"
