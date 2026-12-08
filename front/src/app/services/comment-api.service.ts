@@ -11,7 +11,7 @@ export class CommentApiService {
     async getById(id: Comment['publicationId']): Promise<Comment>
     {
         const raw = await firstValueFrom(
-            this.http.get<Serialized<Comment>[]>('mock/comments.json')
+            this.http.get<Serialized<Comment>[]>('/mock/comments.json')
         );
         const comment = raw.find(c => c.publicationId === id);
         if (!comment) {

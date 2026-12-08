@@ -1,7 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
-
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* Jetons de la charte : thème sombre (sections 3.3 et 11.1) */
+:root {
+  --bg: #0F1B2D;
+  --surface: #16253B;
+  --sand: #1B2C45;
+  --sand2: #26395A;
+  --line: #2F4466;
+  --ctl: #7D8FA9;
+  --ink: #F2EFE6;
+  --ink-long: #E6E2D6;
+  --mute: #A9B2C0;
+  --navy: #E3C77A;      /* accent */
+  --onnavy: #0F1B2D;    /* texte posé sur beige ou ocre */
+  --brown: #C9A24A;
+  --ocher: #C9A24A;
+  --beige: #E3C77A;
+
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Section 9.1 : focus toujours visible */
+:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+:root {
+  /* à ajouter aux jetons existants */
+  --avatar: #3A5072;
+  --placeholder: #8F9AAB;
+}
+
+/* Bouton « or » (section 7.3) : déclaré une seule fois ici, utilisable dans tous les composants */
+.btn-primary {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--ocher);
+  border-radius: 10px;
+  background: var(--ocher);
+  color: var(--onnavy);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: #F0DC9A;
+  border-color: #F0DC9A;
+}
+
+/* Bouton « contour » (section 7.3) : action secondaire */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 600 15px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-outline:hover {
+  background: var(--sand2);
+}
 /* Palette du thème sombre, utilisable dans tous les composants */
 :root
 {

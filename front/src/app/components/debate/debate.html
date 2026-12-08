@@ -1,0 +1,28 @@
+@if(debate(); as d){
+<article class="card">
+  <h3 class="title">{{ d.topic }}</h3>
+  <p class="summary">{{ d.description }}</p>
+  
+  @for (c of firstComments(); track c){
+    <app-comment  [comment]="c"/>
+  }
+
+  <footer class="card-footer">
+    <p class="meta">
+<!--      <span class="avatar" aria-hidden="true">{{ d.createdBy }}</span>-->
+      <span>{{ author() }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ d.createdAt }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ d.comments.length }} commentaires</span>
+    </p>
+
+    <button type="button" class="btn-primary"
+            [attr.aria-label]="'Participer au débat : ' + d.topic">
+      Participer au débat
+    </button>
+  </footer>
+</article>
+}
+
+
