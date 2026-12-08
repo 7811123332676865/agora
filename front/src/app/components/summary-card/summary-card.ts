@@ -1,11 +1,23 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  linkedSignal,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 
 const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
+
+export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n'a pas pu être générée.";
 
 @Component({
   imports: [MarkdownComponent, NgTemplateOutlet],
@@ -50,9 +62,31 @@ export class SummaryCard {
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
 
-  readonly expanded = signal(false);
+  readonly noStanceMessage = NO_STANCE_MESSAGE;
+
+  /** Vrai si la synthèse est bien formée mais n'a aucun argument pour ni contre (seulement des neutres). */
+  readonly hasNoStanceArguments = computed(
+    () =>
+      this.parsed() !== null &&
+      this.argumentsFor().length === 0 &&
+      this.argumentsAgainst().length === 0,
+  );
+
+  /**
+   * Repliée par défaut, sauf si la synthèse n'a aucun argument pour ni contre : la bannière d'erreur
+   * du corps doit alors être visible d'emblée. Le bouton de repli reste utilisable ensuite.
+   */
+  readonly expanded = linkedSignal(() => this.hasNoStanceArguments());
+
+  readonly noStanceDismissed = signal(false);
+  private readonly noStanceRegion = viewChild<ElementRef<HTMLElement>>('noStanceRegion');
 
   toggle(): void {
     this.expanded.update((open) => !open);
+  }
+
+  dismissNoStance(): void {
+    this.noStanceDismissed.set(true);
+    this.noStanceRegion()?.nativeElement.focus();
   }
 }

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideMarkdown } from 'ngx-markdown';
-import { SummaryCard } from './summary-card';
+import { NO_STANCE_MESSAGE, SummaryCard } from './summary-card';
 
 const SUMMARY_URL = '/mock/ai-summary/answers/ai-response-debate-1.json';
 
@@ -31,6 +31,19 @@ const NEUTRAL_MARKDOWN = VALID_MARKDOWN + `
 `;
 
 const TWO_NEUTRAL_MARKDOWN = NEUTRAL_MARKDOWN + `- **Effet sur le travail** (1 contribution) : Le revenu pourrait modifier l'incitation à travailler.
+`;
+
+const NEUTRAL_ONLY_MARKDOWN = `## Synthèse du débat
+
+**Générée le :** 2026-12-03
+
+Le débat porte sur l'instauration d'un revenu universel en France.
+
+**Consensus :** Il n'y a pas de consensus.
+
+### Arguments neutre
+
+- **Dépend de la mise en oeuvre** (1 contribution) : Le résultat dépend du niveau du montant versé.
 `;
 
 // Même synthèse avec trois écarts de format (comme answers-errors/ai-response-debate-0.json) :
@@ -144,6 +157,52 @@ describe('SummaryCard', () => {
     fixture.detectChanges();
     expect(body?.hidden).toBe(false);
     expect(toggle?.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('keeps the card frame and header when the summary has neutral arguments only', async () => {
+    await respondWith({ summary: NEUTRAL_ONLY_MARKDOWN });
+
+    expect(fixture.componentInstance.parsed()).not.toBeNull();
+    expect(element.querySelector('section.summary')).not.toBeNull();
+    expect(element.querySelector('.summary-title')?.textContent).toBe('Synthèse');
+    expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
+  });
+
+  it('shows the no-stance banner open by default, without columns, Markdown or footer', async () => {
+    await respondWith({ summary: NEUTRAL_ONLY_MARKDOWN });
+
+    const alert = element.querySelector('[role="alert"]');
+    expect(alert?.textContent).toContain('Erreur :');
+    expect(alert?.textContent).toContain(NO_STANCE_MESSAGE);
+    expect(element.querySelector<HTMLElement>('#summary-body')?.hidden).toBe(false);
+    expect(element.querySelector('.summary-toggle')?.getAttribute('aria-expanded')).toBe('true');
+    expect(element.querySelector('.columns')).toBeNull();
+    expect(element.querySelector('markdown')).toBeNull();
+    expect(element.querySelector('.summary-footer')).toBeNull();
+  });
+
+  it('lets the toggle collapse the body in the no-stance case', async () => {
+    await respondWith({ summary: NEUTRAL_ONLY_MARKDOWN });
+
+    element.querySelector<HTMLButtonElement>('.summary-toggle')?.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector<HTMLElement>('#summary-body')?.hidden).toBe(true);
+    expect(element.querySelector('.summary-toggle')?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('removes the banner on "Fermer" and moves the focus to the alert region', async () => {
+    document.body.appendChild(element);
+    await respondWith({ summary: NEUTRAL_ONLY_MARKDOWN });
+
+    element.querySelector<HTMLButtonElement>('.error-action')?.click();
+    fixture.detectChanges();
+
+    const region = element.querySelector<HTMLElement>('[role="alert"]');
+    expect(element.querySelector('.error-item')).toBeNull();
+    expect(region).not.toBeNull();
+    expect(document.activeElement).toBe(region);
+    element.remove();
   });
 
   it('shows the error message when the summary cannot be loaded', async () => {

@@ -49,7 +49,28 @@
     </h2>
 
     <div id="summary-body" class="summary-body" [hidden]="!expanded()">
-      @if (parsed(); as debate) {
+      @if (hasNoStanceArguments()) {
+        <!-- Bannière provisoire (synthèse sans argument pour ni contre) : à remplacer par <app-error-list [scope]> + errorService.report(NO_STANCE_MESSAGE, …) quand feat/error-service sera fusionnée. -->
+        <div #noStanceRegion class="error-region" role="alert" aria-live="assertive" tabindex="-1">
+          @if (!noStanceDismissed()) {
+            <div class="error-item">
+              <div class="error-message">
+                <p class="error-text"><strong class="error-label">Erreur :</strong> {{ noStanceMessage }}</p>
+              </div>
+              <span class="error-actions">
+                <button
+                  type="button"
+                  class="error-action"
+                  (click)="dismissNoStance()"
+                  [attr.aria-label]="'Fermer : ' + noStanceMessage"
+                >
+                  Fermer
+                </button>
+              </span>
+            </div>
+          }
+        </div>
+      } @else if (parsed(); as debate) {
         <p class="summary-text">{{ debate.summary }}</p>
 
         <div class="columns">
