@@ -1,24 +1,47 @@
-/* Titre de page au-dessus de la carte : Cinzel 28 px / 1.2 / 600 / +0,03 em (section 4.2) */
-h1 {
-  max-width: 640px;
-  margin: 0 auto 20px;
-  font: 600 28px/1.2 var(--font-heading);
-  letter-spacing: 0.03em;
-  color: var(--ink);
-}
-
+/* ========== Page ========== */
 
 :host {
   display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 56px 32px 72px;
+  /* La page réagit à SA largeur (qui change quand la navbar se replie) */
+  container-type: inline-size;
+}
+
+/* Garde-fou : aucune image ne dépasse son conteneur */
+img {
+  max-width: 100%;
+}
+
+/* Deux moitiés égales ; chaque bloc est centré dans la sienne */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  align-items: start;
+  column-gap: 24px;
+  row-gap: 40px;
+}
+
+/* ========== Moitié gauche : création ========== */
+
+.create {
+  width: min(100%, 560px);
+}
+
+/* Titre de page : Cinzel 28 px / 1.2 / 600 / +0,03 em (section 4.2) */
+h1 {
+  margin: 0 0 20px;
+  font: 600 28px/1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
 }
 
 form {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 640px;
-  margin: 0 auto;
   padding: 32px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -34,8 +57,8 @@ label {
   color: var(--ink);
 }
 
-label[for] + input,
-label[for] + textarea {
+label[for]+input,
+label[for]+textarea {
   margin-top: -14px;
 }
 
@@ -48,14 +71,6 @@ textarea {
   background: var(--sand);
   color: var(--ink);
   font: 400 16px/1.55 var(--font-body);
-}
-
-/* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 4px;
 }
 
 input[type="text"] {
@@ -94,38 +109,16 @@ input[type="file"]::file-selector-button:hover {
   background: var(--sand2);
 }
 
+/* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
 p {
   margin: 0;
-}
-
-p:empty {
-  display: none;
-}
-
-/* 1er <p> : image du forum, cercle de 104 px (section 7.12) */
-p:nth-of-type(1) img {
-  width: 104px;
-  height: 104px;
-  object-fit: cover;
-  border: 4px solid var(--surface);
-  border-radius: 50%;
-  background: var(--beige);
-  outline: 1px solid var(--line);
-}
-
-/* 2e <p> : bannière, pleine largeur, 200 px de haut (section 7.12) */
-p:nth-of-type(2) img {
-  display: block;
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-button[type="submit"] {
-  align-self: flex-end;
-  margin-top: 4px;
 }
 
 /* Message d'erreur sous un champ (sections 3.6 et 9.2) */
@@ -140,4 +133,94 @@ button[type="submit"] {
 .error::before {
   content: "Erreur : ";
   color: var(--navy);
+}
+
+/* ========== Moitié droite : aperçu (carte de forum, section 7.12) ========== */
+
+.preview {
+  justify-self: start;
+  position: sticky;
+  top: 24px;
+  width: min(100%, 640px);
+  margin-top: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview-title {
+  margin: 0;
+  font: 600 13px/1.2 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.preview-card {
+  overflow: hidden;
+  /* la bannière suit l'arrondi de la carte */
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.preview-banner {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  background: var(--sand);
+}
+
+.preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 32px 32px;
+}
+
+.preview-name {
+  font: 600 28px/1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* Pastille : taille FIXE, l'image est recadrée dedans */
+.preview-picture {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 120px;
+  margin-top: -56px;
+  object-fit: cover;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--beige);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+.preview-description {
+  font: 400 16px/1.55 var(--font-body);
+  color: var(--ink-long);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.is-placeholder {
+  color: var(--placeholder);
+  font-style: italic;
+}
+
+/* ========== Écran étroit : une colonne, aperçu sous le formulaire ========== */
+
+@container (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    position: static;
+    margin-top: 0;
+  }
 }
