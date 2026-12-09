@@ -12,7 +12,7 @@
     },
     "forumBanner": {
       "pictureId": "p2",
-      "source": "/forums/bannerPictures/banniere-societe-debats.svg",
+      "source": "forums/bannerPictures/banniere-societe-debats.svg",
       "alt": ""
     },
     "debatesIds": [
