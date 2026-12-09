@@ -1,0 +1,46 @@
+<div class="flex items-center gap-3">
+  <img class="size-14 flex-none" [src]="badge().image" alt="" />
+  <div class="flex min-w-0 flex-col items-start gap-1">
+    <h3 class="leading-tight font-semibold">{{ badge().name }}</h3>
+    @switch (badge().rarity) {
+      @case ('mythic') {
+        <span
+          class="rounded-full bg-linear-to-r from-[#c2185b] via-[#6a2fa3] to-[#1f5a99] px-2 py-0.5 text-xs font-bold text-white uppercase"
+        >
+          Mythique
+        </span>
+      }
+      @case ('legendary') {
+        <span class="rounded-full bg-sand2 px-2 py-0.5 text-xs font-bold text-[#86651f] uppercase">
+          Légendaire
+        </span>
+      }
+      @case ('epic') {
+        <span
+          class="rounded-full bg-[#f5eefb] px-2 py-0.5 text-xs font-bold text-[#6a2fa3] uppercase"
+        >
+          Épique
+        </span>
+      }
+      @case ('rare') {
+        <span
+          class="rounded-full bg-[#eef4fb] px-2 py-0.5 text-xs font-bold text-[#1f5a99] uppercase"
+        >
+          Rare
+        </span>
+      }
+      @default {
+        <span
+          class="rounded-full bg-[#f3f2ee] px-2 py-0.5 text-xs font-bold text-[#555a63] uppercase"
+        >
+          Commun
+        </span>
+      }
+    }
+  </div>
+</div>
+<p class="mt-3 text-sm leading-snug">{{ badge().description }}</p>
+<p class="mt-2 border-t border-line pt-2 text-xs text-mute">
+  Obtenu le
+  <time [attr.datetime]="badge().earnedAt">{{ badge().earnedAt | date: 'd MMMM y' }}</time>
+</p>

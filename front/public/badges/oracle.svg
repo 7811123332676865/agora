@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5fa2"/>
+      <stop offset=".35" stop-color="#8b5cf6"/>
+      <stop offset=".7" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#4ade80"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff7c2"/>
+      <stop offset=".6" stop-color="#ffd166" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#glow)"/>
+  <g fill="url(#prism)">
+    <path d="M32 1 36 14 32 11 28 14Z"/>
+    <path d="M32 63 28 50 32 53 36 50Z"/>
+    <path d="M1 32 14 28 11 32 14 36Z"/>
+    <path d="M63 32 50 36 53 32 50 28Z"/>
+  </g>
+  <path d="M32 9 52 20v24L32 55 12 44V20Z" fill="#160f2e"/>
+  <path d="M32 12 49 21.5v21L32 52 15 42.5v-21Z" fill="url(#prism)"/>
+  <path d="M32 12 49 21.5 32 31 15 21.5Z" fill="url(#shine)"/>
+  <path d="M32 31v21M15 21.5 32 31l17-9.5" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
+  <path d="M20 32c4-6 8-8 12-8s8 2 12 8c-4 6-8 8-12 8s-8-2-12-8Z" fill="#fff" stroke="#160f2e" stroke-width="2"/>
+  <circle cx="32" cy="32" r="5.5" fill="#160f2e"/>
+  <circle cx="32" cy="32" r="3" fill="#ffd166"/>
+  <circle cx="33.5" cy="30.5" r="1.2" fill="#fff"/>
+  <g fill="#fff">
+    <path d="M53 8l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/>
+    <path d="M10 50l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2L7 53l2.2-.8Z"/>
+    <path d="M56 50l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z"/>
+  </g>
+</svg>

@@ -1,0 +1,177 @@
+<main class="flex flex-col gap-6 px-4 pt-6 pb-12 desk:px-10 desk:pt-8 desk:pb-16">
+  <section
+    class="overflow-hidden rounded-[14px] border border-line bg-surface"
+    aria-labelledby="profile-title"
+  >
+    <div
+      class="h-28 bg-linear-to-r from-navy via-[#2a3a55] to-ocher desk:h-44"
+      aria-hidden="true"
+    ></div>
+
+    <div class="flex flex-col gap-5 px-5 pb-5 desk:px-8 desk:pb-7">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="-mt-16 rounded-full bg-surface p-1">
+          <app-avatar [pseudo]="user().pseudo" />
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            class="grid size-11 place-items-center rounded-[10px] border border-line bg-surface text-navy hover:bg-sand2"
+            type="button"
+            aria-label="À propos de ce compte"
+            (click)="modal.set('info')"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 11v6M12 7.5v.5" />
+            </svg>
+          </button>
+          <button
+            class="grid size-11 place-items-center rounded-[10px] border border-line bg-surface text-danger hover:bg-danger-soft"
+            type="button"
+            aria-label="Signaler ce profil"
+            (click)="modal.set('report')"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5" />
+            </svg>
+          </button>
+          <a
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+            routerLink="/settings"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 20l1-4.5L16.5 4 20 7.5 8.5 19ZM14.5 6 18 9.5" />
+            </svg>
+            Modifier le profil
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <h1
+            id="profile-title"
+            class="font-display text-[30px] leading-tight font-semibold tracking-[0.03em]"
+          >
+            {{ user().pseudo }}
+          </h1>
+          @if (user().badges.length) {
+            <app-badges [badges]="user().badges" />
+          }
+        </div>
+        <p class="text-[15px] text-mute">
+          Membre depuis
+          <time [attr.datetime]="user().memberSince">{{
+            user().memberSince | date: 'MMMM y'
+          }}</time>
+        </p>
+        @if (user().bio) {
+          <p class="mt-1 max-w-2xl text-[15px] leading-relaxed">{{ user().bio }}</p>
+        }
+        <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+          <button
+            class="text-[15px] text-mute hover:underline"
+            type="button"
+            (click)="modal.set('followers')"
+          >
+            <strong class="text-ink">{{ user().followers.length }}</strong> abonnés
+          </button>
+          <button
+            class="text-[15px] text-mute hover:underline"
+            type="button"
+            (click)="modal.set('following')"
+          >
+            <strong class="text-ink">{{ user().following.length }}</strong> abonnements
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid items-start gap-6 desk:grid-cols-3">
+    <section
+      class="flex min-w-0 flex-col gap-4 desk:col-span-2"
+      aria-label="Activité de l'utilisateur"
+    >
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Contenus du profil">
+        @for (item of tabs; track item.id) {
+          <button
+            class="inline-flex h-10 items-center rounded-md border border-line bg-surface px-[18px] text-sm font-semibold text-navy hover:bg-sand2 aria-selected:border-2 aria-selected:border-navy"
+            type="button"
+            role="tab"
+            [id]="'tab-' + item.id"
+            [attr.aria-selected]="tab() === item.id"
+            [attr.aria-controls]="'panel-' + item.id"
+            (click)="tab.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+      @for (item of tabs; track item.id) {
+        <div
+          class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
+          role="tabpanel"
+          [id]="'panel-' + item.id"
+          [attr.aria-labelledby]="'tab-' + item.id"
+          [hidden]="tab() !== item.id"
+        ></div>
+      }
+    </section>
+
+    <aside
+      class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
+      aria-label="Informations complémentaires"
+    ></aside>
+  </div>
+</main>
+
+<app-modal title="À propos de ce compte" [open]="modal() === 'info'" (closed)="modal.set(null)">
+  @if (modal() === 'info') {
+    <app-profile-info [user]="user()" />
+  }
+</app-modal>
+<app-modal title="Signaler ce profil" [open]="modal() === 'report'" (closed)="modal.set(null)">
+  @if (modal() === 'report') {
+    <app-report-profile [pseudo]="user().pseudo" (closed)="modal.set(null)" />
+  }
+</app-modal>
+<app-modal title="Abonnés" [open]="modal() === 'followers'" (closed)="modal.set(null)">
+  @if (modal() === 'followers') {
+    <app-member-list [members]="user().followers" empty="Aucun abonné pour l’instant." />
+  }
+</app-modal>
+<app-modal title="Abonnements" [open]="modal() === 'following'" (closed)="modal.set(null)">
+  @if (modal() === 'following') {
+    <app-member-list [members]="user().following" empty="Aucun abonnement pour l’instant." />
+  }
+</app-modal>

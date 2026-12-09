@@ -1,0 +1,35 @@
+<dialog
+  #dialog
+  class="m-auto w-[calc(100%-2rem)] max-w-[520px] rounded-[14px] border border-line bg-surface p-0 text-ink shadow-xl backdrop:bg-ink/50"
+  [attr.aria-labelledby]="titleId"
+  (close)="closed.emit()"
+  (click)="closeOnBackdrop($event, dialog)"
+>
+  <div class="flex flex-col gap-5 p-5 desk:p-7">
+    <header class="flex items-start justify-between gap-4">
+      <h2 class="font-display text-[22px] font-semibold tracking-[0.03em]" [id]="titleId">
+        {{ title() }}
+      </h2>
+      <button
+        type="button"
+        class="-mt-1 -mr-2 grid size-11 flex-none place-items-center rounded-lg text-mute hover:bg-sand2"
+        aria-label="Fermer"
+        (click)="dialog.close()"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </header>
+    <ng-content />
+  </div>
+</dialog>
