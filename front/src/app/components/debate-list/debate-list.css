@@ -16,7 +16,7 @@
 }
 .banner::before,
 .banner::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 72%;
   top: 100%;
@@ -25,8 +25,14 @@
   border-radius: 50%;
   opacity: 0.5;
 }
-.banner::before { width: 360px; height: 360px; }
-.banner::after  { width: 240px; height: 240px; }
+.banner::before {
+  width: 360px;
+  height: 360px;
+}
+.banner::after {
+  width: 240px;
+  height: 240px;
+}
 
 /* En-tête : pastille, titre, identifiant, Rejoindre */
 .forum-header {
@@ -41,7 +47,7 @@
   flex: none;
   width: 104px;
   height: 104px;
-  margin-top: -44px;               /* chevauche la bannière */
+  margin-top: -44px; /* chevauche la bannière */
   display: grid;
   place-items: center;
   border: 4px solid var(--surface);
@@ -49,16 +55,22 @@
   background: var(--beige);
   color: var(--onnavy);
   font: 600 32px var(--font-heading);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);   /* seule ombre autorisée */
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); /* seule ombre autorisée */
 }
-.forum-identity { flex: 1; }
+.forum-identity {
+  flex: 1;
+}
 h1 {
   margin: 0;
   font: 600 30px var(--font-heading);
   letter-spacing: 0.03em;
   color: var(--ink);
 }
-.forum-handle { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.forum-handle {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
 
 /* Deux colonnes : fil 760 px max + panneau 340 px, écart 28 px */
 .page {
@@ -69,7 +81,11 @@ h1 {
   gap: 28px;
   padding: 24px 32px 0;
 }
-.feed { display: flex; flex-direction: column; gap: 20px; }
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
 /* Zone « Lancer un débat » */
 .start-debate {
@@ -103,10 +119,15 @@ h1 {
   color: var(--ink);
   font: 16px var(--font-body);
 }
-.start-debate input::placeholder { color: var(--placeholder); }
+.start-debate input::placeholder {
+  color: var(--placeholder);
+}
 
 /* Onglets de tri : actif = bouton plein (section 7.3) */
-.tabs { display: flex; gap: 8px; }
+.tabs {
+  display: flex;
+  gap: 8px;
+}
 .tabs button {
   height: 40px;
   padding: 0 18px;
@@ -117,10 +138,18 @@ h1 {
   font: 600 14px var(--font-body);
   cursor: pointer;
 }
-.tabs button:hover { background: var(--sand2); }
-.tabs button[aria-pressed="true"] { background: var(--navy); color: var(--onnavy); }
+.tabs button:hover {
+  background: var(--sand2);
+}
+.tabs button[aria-pressed='true'] {
+  background: var(--navy);
+  color: var(--onnavy);
+}
 
-.empty { margin: 0; color: var(--mute); }
+.empty {
+  margin: 0;
+  color: var(--mute);
+}
 
 /* Panneau de droite, collant */
 .sidebar {
@@ -141,17 +170,41 @@ h1 {
   font: 600 17px var(--font-heading);
   color: var(--ink);
 }
-.sidebar p { margin: 0; font-size: 14px; color: var(--ink-long); }
+.sidebar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-long);
+}
 
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
-.stats div { display: flex; flex-direction: column-reverse; }   /* chiffre au-dessus du libellé */
-.stats dt { font-size: 13px; color: var(--mute); }
-.stats dd { margin: 0; font-size: 20px; font-weight: 700; color: var(--ink); }
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.stats div {
+  display: flex;
+  flex-direction: column-reverse;
+} /* chiffre au-dessus du libellé */
+.stats dt {
+  font-size: 13px;
+  color: var(--mute);
+}
+.stats dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+}
 
 /* Écran étroit : le panneau passe sous le fil */
 @media (max-width: 1100px) {
-  .page { grid-template-columns: 1fr; }
-  .sidebar { position: static; }
+  .page {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
 }
 
 /* Description du forum : texte secondaire */

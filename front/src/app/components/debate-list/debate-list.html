@@ -1,10 +1,9 @@
-<h1>{{topicForum()}}</h1>
-<h2>{{describeForum()}}</h2>
-
+<h1>{{ topicForum() }}</h1>
+<h2>{{ describeForum() }}</h2>
 
 <div class="start-debate">
   <label for="new-debate">Lancer un débat</label>
-  <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum"/>
+  <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum" />
 </div>
 
 <div class="tabs" role="group" aria-label="Trier les débats">
@@ -13,10 +12,10 @@
   <button type="button" onclick="">Populaires</button>
 </div>
 
-@if(forum(); as f){
-    @for(d of f.debatesIds; track debateIds){
-        <app-debate [debateId]="d" [forumId]="f.id"/>
-    }
+@if (forum(); as f) {
+  @for (d of f.debatesIds; track debateIds) {
+    <app-debate [debateId]="d" [forumId]="f.id" />
+  }
 }
 
 <a routerLink="/forum/create" class="btn-primary">Créer un forum</a>
