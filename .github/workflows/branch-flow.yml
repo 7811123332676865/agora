@@ -25,11 +25,11 @@ jobs:
 
           case "$BASE" in
             develop)
-              pattern='^(feat|fix|chore|docs|refactor|test|ci|perf|build|style|hotfix)/[a-z0-9._-]+$' ;;
+              pattern='^(feat|fix|chore|docs|refactor|test|ci|perf|build|style|hotfix)/[A-Za-z0-9._-]+$' ;;
             staging)
-              pattern='^(develop|hotfix/[a-z0-9._-]+)$' ;;
+              pattern='^(develop|hotfix/[A-Za-z0-9._-]+)$' ;;
             main)
-              pattern='^(staging|hotfix/[a-z0-9._-]+)$' ;;
+              pattern='^(staging|hotfix/[A-Za-z0-9._-]+)$' ;;
             *)
               echo "No flow rule for base '$BASE', skipping."
               exit 0 ;;
