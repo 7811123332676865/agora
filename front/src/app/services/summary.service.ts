@@ -2,9 +2,10 @@ import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { isSummary, Summary } from '../models/debate-summary';
+import { Debate } from '../models/debate.model';
 
 /** Mock local (réponses IA du jeu de test, ignorées par Git) en attendant l'API : `${API_URL}/${debateId}/summary`. */
-function summaryUrl(debateId: number): string {
+function summaryUrl(debateId: Debate['publicationId']): string {
   return `/mock/ai-summary/answers/ai-response-debate-${debateId}.json`;
 }
 
@@ -16,7 +17,7 @@ export class SummaryService {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
 
-  async getSummary(debateId: number): Promise<void> {
+  async getSummary(debateId: Debate['publicationId']): Promise<void> {
     this.loading.set(true);
     this.error.set(null);
     try {
