@@ -14,6 +14,7 @@ import { MarkdownComponent } from 'ngx-markdown';
 import { SummaryService } from '../../services/summary.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
+import { Debate } from '../../models/debate.model';
 
 const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' });
 
@@ -26,7 +27,7 @@ export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n
   templateUrl: './summary-card.html',
 })
 export class SummaryCard {
-  readonly debateId = input.required<number>();
+  readonly debateId = input.required<Debate['publicationId']>();
   private readonly summaryService = inject(SummaryService);
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
