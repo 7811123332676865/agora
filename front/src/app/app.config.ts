@@ -8,7 +8,6 @@ import { provideMarkdown } from 'ngx-markdown';
 import { routes } from './app.routes';
 
 registerLocaleData(localeFr);
-import { provideClientHydration } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
