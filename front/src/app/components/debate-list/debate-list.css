@@ -1,17 +1,19 @@
-/* Colonne du fil : 760 px max, 20 px entre chaque bloc (sections 5.1 et 5.2) */
+/* Colonne centrale : bannière et en-tête pleine largeur, le fil a ses propres marges */
 :host {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 760px;
+  width: 100%;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 32px 32px 64px;
+  padding-bottom: 64px;
 }
 /* Bannière : aplat + deux arcs ocre à 50 % (section 7.12) */
 .banner {
-  position: relative;
+  display: block;
+  width: 100%;
   height: 200px;
-  overflow: hidden;
+  object-fit: cover;
+  object-position: right;
   background: var(--surface);
 }
 .banner::before,
@@ -31,7 +33,7 @@
 /* En-tête : pastille, titre, identifiant, Rejoindre */
 .forum-header {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 20px;
   padding: 0 32px 20px;
   border-bottom: 1px solid var(--line);
@@ -42,16 +44,14 @@
   width: 104px;
   height: 104px;
   margin-top: -44px;               /* chevauche la bannière */
-  display: grid;
-  place-items: center;
+  object-fit: cover;
   border: 4px solid var(--surface);
   border-radius: 50%;
   background: var(--beige);
-  color: var(--onnavy);
-  font: 600 32px var(--font-heading);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);   /* seule ombre autorisée */
 }
-.forum-identity { flex: 1; }
+.forum-identity { flex: 1; min-width: 0; padding-top: 8px; }
+.join { margin-top: 14px; }
 h1 {
   margin: 0;
   font: 600 30px var(--font-heading);
@@ -69,7 +69,7 @@ h1 {
   gap: 28px;
   padding: 24px 32px 0;
 }
-.feed { display: flex; flex-direction: column; gap: 20px; }
+.feed { display: flex; flex-direction: column; gap: 20px; padding: 32px 40px 0; }
 
 /* Zone « Lancer un débat » */
 .start-debate {
@@ -104,6 +104,11 @@ h1 {
   font: 16px var(--font-body);
 }
 .start-debate input::placeholder { color: var(--placeholder); }
+
+#start-debate-profile-picture
+{
+  height: 45px;
+}
 
 /* Onglets de tri : actif = bouton plein (section 7.3) */
 .tabs { display: flex; gap: 8px; }
@@ -160,16 +165,4 @@ h2 {
   font-size: 16px;
   font-weight: 400;
   color: var(--mute);
-}
-
-/* Libellé au-dessus du champ : 14 px / 600, écart 6 px (section 7.4) */
-.start-debate {
-  flex-wrap: wrap;
-  row-gap: 6px;
-}
-.start-debate label {
-  flex-basis: 100%;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
 }

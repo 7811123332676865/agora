@@ -6,7 +6,12 @@
     "registeredAt": "2026-10-10T00:00:00.000Z",
     "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
     "lastLoginAt": "2026-11-02T00:00:00.000Z",
-    "updatedAt": "2026-10-15T00:00:00.000Z"
+    "updatedAt": "2026-10-15T00:00:00.000Z",
+    "profilePicture": {
+      "pictureId": "bbqenjoiseur-pfp",
+      "source": "users/profilePictures/bbq_enjoiseur-pfp.svg",
+      "alt": "BBQ_enjoiseur"
+    }
   },
   {
     "debaterId": "42",
@@ -15,7 +20,12 @@
     "registeredAt": "2026-10-10T00:00:00.000Z",
     "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
     "lastLoginAt": "2026-11-02T00:00:00.000Z",
-    "updatedAt": "2026-10-15T00:00:00.000Z"
+    "updatedAt": "2026-10-15T00:00:00.000Z",
+    "profilePicture": {
+      "pictureId": "penpen-pfp",
+      "source": "users/profilePictures/penpen-pfp.svg",
+      "alt": "Penpen"
+    }
   },
   {
     "debaterId": "66",
@@ -24,7 +34,12 @@
     "registeredAt": "2026-10-10T00:00:00.000Z",
     "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
     "lastLoginAt": "2026-11-02T00:00:00.000Z",
-    "updatedAt": "2026-10-15T00:00:00.000Z"
+    "updatedAt": "2026-10-15T00:00:00.000Z",
+    "profilePicture": {
+      "pictureId": "pangolier-pfp",
+      "source": "users/profilePictures/pangolier-pfp.svg",
+      "alt": "Pangolier"
+    }
   },
   {
     "debaterId": "354",
@@ -33,7 +48,12 @@
     "registeredAt": "2026-12-01T00:00:00.000Z",
     "emailVerifiedAt": "2026-10-10T00:00:00.000Z",
     "lastLoginAt": "2026-12-02T00:00:00.000Z",
-    "updatedAt": "2026-12-01T00:00:00.000Z"
+    "updatedAt": "2026-12-01T00:00:00.000Z",
+    "profilePicture": {
+      "pictureId": "grillbro-pfp",
+      "source": "users/profilePictures/grillbro-pfp.svg",
+      "alt": "GrillBro"
+    }
   },
   {
     "debaterId": "1",

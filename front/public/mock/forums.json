@@ -7,12 +7,12 @@
     "createdAt": "2026-11-02T09:00:00Z",
     "forumPicture": {
       "pictureId": "p1",
-      "source": "/pastille-societe-debats.svg",
+      "source": "forums/forumPictures/pastille-societe-debats.svg",
       "alt": "Pastille du forum Rénovation du centre-ville"
     },
     "forumBanner": {
       "pictureId": "p2",
-      "source": "/banniere-societe-debats.svg",
+      "source": "forums/bannerPictures/banniere-societe-debats.svg",
       "alt": ""
     },
     "debatesIds": [
@@ -26,16 +26,6 @@
     "description": "Préserver et faire vivre les châteaux et les paysages du Val de Loire.",
     "author": "6",
     "createdAt": "2026-11-06T10:00:00Z",
-    "forumPicture": {
-      "pictureId": "p4",
-      "source": "/pastille-societe-debats.svg",
-      "alt": "Pastille du forum Patrimoine de la Loire"
-    },
-    "forumBanner": {
-      "pictureId": "p5",
-      "source": "/banniere-societe-debats.svg",
-      "alt": ""
-    },
     "debatesIds": [
       "8"
     ]
