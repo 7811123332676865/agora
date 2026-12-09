@@ -1,5 +1,7 @@
 import { Component, signal, computed } from '@angular/core';
 import { FormRoot, FormField, form, minLength, required } from '@angular/forms/signals';
+import { Forum } from '../../models/forum.model';
+import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 
@@ -20,8 +22,6 @@ const DEFAULT_BANNER = "/banniere-societe-debats.svg";
 })
 
 export class CreateForum {
-
-
 
   forum = signal<forumCreate>({ title: "", description: "" });
 

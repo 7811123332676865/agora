@@ -1,0 +1,139 @@
+@if (loading()) {
+  <p role="status" id="summary-status">Chargement de la synthèse…</p>
+} @else if (error(); as message) {
+  <p role="alert" id="summary-error">{{ message }}</p>
+} @else if (summary()) {
+  <section class="summary" aria-labelledby="summary-heading">
+    <h2 class="summary-header" id="summary-heading">
+      <button
+        type="button"
+        class="summary-toggle"
+        (click)="toggle()"
+        [attr.aria-expanded]="expanded()"
+        aria-controls="summary-body"
+      >
+        <svg
+          class="summary-star"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+        >
+          <path
+            d="M12 2 C12.6 8 16 11.4 22 12 C16 12.6 12.6 16 12 22 C11.4 16 8 12.6 2 12 C8 11.4 11.4 8 12 2 Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="summary-title">Synthèse</span>
+        <span class="chip">Générée par IA</span>
+        <svg
+          class="summary-chevron"
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 15l6-6 6 6" />
+        </svg>
+      </button>
+    </h2>
+
+    <div id="summary-body" class="summary-body" [hidden]="!expanded()">
+      @if (hasNoStanceArguments()) {
+        <!-- Bannière provisoire (synthèse sans argument pour ni contre) : à remplacer par <app-error-list [scope]> + errorService.report(NO_STANCE_MESSAGE, …) quand feat/error-service sera fusionnée. -->
+        <div #noStanceRegion class="error-region" role="alert" aria-live="assertive" tabindex="-1">
+          @if (!noStanceDismissed()) {
+            <div class="error-item">
+              <div class="error-message">
+                <p class="error-text"><strong class="error-label">Erreur :</strong> {{ noStanceMessage }}</p>
+              </div>
+              <span class="error-actions">
+                <button
+                  type="button"
+                  class="error-action"
+                  (click)="dismissNoStance()"
+                  [attr.aria-label]="'Fermer : ' + noStanceMessage"
+                >
+                  Fermer
+                </button>
+              </span>
+            </div>
+          }
+        </div>
+      } @else if (parsed(); as debate) {
+        <p class="summary-text">{{ debate.summary }}</p>
+
+        <div class="columns">
+          <section class="column column--for" aria-labelledby="args-for">
+            <h3 id="args-for">Arguments pour</h3>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsFor() }"
+            />
+          </section>
+
+          <section class="column column--against" aria-labelledby="args-against">
+            <h3 id="args-against">Arguments contre</h3>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsAgainst() }"
+            />
+          </section>
+        </div>
+
+        @if (argumentsNeutral().length) {
+          <section class="column column--neutral" aria-labelledby="args-neutral">
+            <h3 id="args-neutral">{{ argumentsNeutral().length > 1 ? 'Arguments neutres' : 'Argument neutre' }}</h3>
+            <ng-container
+              *ngTemplateOutlet="argumentList; context: { $implicit: argumentsNeutral() }"
+            />
+          </section>
+        }
+
+        <ng-template #argumentList let-items>
+          <ul>
+            @for (argument of items; track $index) {
+              <li>
+                <strong class="argument-title">{{ argument.title }}</strong>
+                <p class="argument-text">{{ argument.text }}</p>
+                <span class="argument-count"
+                  >{{ argument.contributionCount }}
+                  {{
+                    argument.contributionCount > 1
+                      ? 'contributions fusionnées'
+                      : 'contribution fusionnée'
+                  }}</span
+                >
+              </li>
+            }
+          </ul>
+        </ng-template>
+
+        <p class="consensus"><strong>Point de consensus</strong> · {{ debate.consensus }}</p>
+
+        <!-- La date vient du Markdown ; le nombre de commentaires et d'arguments fusionnés sont en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
+        <footer class="summary-footer">
+          <p class="summary-meta">
+            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> · à partir de 612 commentaires · 38 arguments fusionnés en 6
+          </p>
+          <button type="button" class="btn-outline">Signaler la synthèse</button>
+        </footer>
+      } @else {
+        <!-- Le parser a refusé le format : Markdown brut rendu tel quel, dans le cadre de la carte. -->
+        <markdown class="summary-markdown" [data]="rawMarkdown()"></markdown>
+
+        <footer class="summary-footer">
+          <button type="button" class="btn-outline">Signaler la synthèse</button>
+        </footer>
+      }
+    </div>
+  </section>
+}

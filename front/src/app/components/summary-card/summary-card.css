@@ -1,0 +1,335 @@
+:host {
+  display: block;
+}
+
+.summary {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-long);
+  font-family: var(--font-text), sans-serif;
+  overflow: hidden;
+}
+
+.summary-header {
+  margin: 0;
+  font-size: inherit;
+}
+
+.summary-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.summary-toggle:hover {
+  background: var(--sand2);
+}
+
+.summary-toggle:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+}
+
+.summary-toggle[aria-expanded='true'] {
+  border-bottom: 1px solid var(--line);
+}
+
+.summary-star {
+  flex-shrink: 0;
+  color: var(--ocher);
+}
+
+.summary-title {
+  color: var(--ink);
+  font-family: var(--font-title), serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.chip {
+  padding: 3px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--sand2);
+  color: var(--navy);
+  font-family: var(--font-text), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-toggle:hover .chip {
+  border-color: var(--line);
+}
+
+.summary-chevron {
+  margin-left: auto;
+  color: var(--ocher);
+  transition: transform 0.2s;
+}
+
+.summary-toggle[aria-expanded='false'] .summary-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary-chevron {
+    transition: none;
+  }
+}
+
+.summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px 24px 46px;
+}
+
+.summary-body[hidden] {
+  display: none;
+}
+
+.summary-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.column {
+  padding: 16px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.column h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-title), serif;
+  font-size: 17px;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.column--for h3 {
+  color: var(--ink);
+}
+
+.column--against h3 {
+  color: var(--ocher);
+}
+
+.column--neutral {
+  /* Le corps est espacé de 20px ; on se rapproche des 16px entre les deux colonnes. */
+  margin-top: -4px;
+}
+
+.column--neutral h3 {
+  color: var(--mute);
+}
+
+.column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+}
+
+.column li + li {
+  border-top: 1px solid var(--line);
+}
+
+.argument-title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.argument-text {
+  margin: 0;
+  color: var(--text-long);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.argument-count {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.consensus {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--sand);
+  line-height: 1.6;
+}
+
+.consensus strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.summary-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.summary-meta {
+  margin: 0;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.btn-outline {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--navy);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 600 15px var(--font-text);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: var(--sand2);
+}
+
+.btn-outline:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* États */
+p[role='status'],
+p[role='alert'] {
+  margin: 0;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+p[role='status'] {
+  color: var(--mute);
+}
+
+p[role='alert'] {
+  color: var(--ink);
+}
+
+/* Bannière d'erreur, comme <app-error-list> (feat/error-service) */
+.error-region:focus {
+  outline: none;
+}
+
+.error-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 3px solid var(--danger, #ff5c5c);
+  border-radius: 8px;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-text), sans-serif;
+}
+
+.error-message {
+  flex: 1 1 220px;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.error-text {
+  margin: 0;
+}
+
+.error-label {
+  color: var(--danger, #ff5c5c);
+  font-weight: 700;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.error-action {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--navy);
+  font:
+    600 14px var(--font-text),
+    sans-serif;
+  cursor: pointer;
+}
+
+.error-action:hover {
+  background: var(--sand2);
+}
+
+.error-action:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+markdown {
+  display: block;
+  color: var(--text-long);
+  line-height: 1.6;
+}
+
+/* Le contenu du Markdown (titres, listes…) est stylé dans styles.css, classe summary-markdown :
+   ngx-markdown l'injecte hors de l'encapsulation du composant. */
+
+@media (max-width: 640px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-body {
+    padding: 16px;
+  }
+
+  .summary-toggle {
+    padding: 14px 16px;
+  }
+
+  .summary-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
