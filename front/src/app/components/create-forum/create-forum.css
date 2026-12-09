@@ -239,8 +239,6 @@ p {
     position: static;
     margin-top: 0;
   }
-p:empty {
-  display: none;
 }
 
 /* 1er <p> : image du forum, cercle de 104 px (section 7.12) */
