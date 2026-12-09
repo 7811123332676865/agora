@@ -1,6 +1,11 @@
 import { Routes } from '@angular/router';
+import { CreateForum } from './components/create-forum/create-forum';
+import { DebateList } from './components/debate-list/debate-list';
+import { MainLayout } from './components/main-layout/main-layout';
+import { DebateDetails } from './components/pages/debate-details/debate-details';
 
 export const routes: Routes = [
+  // Pages d'authentification : plein écran, sans header ni side-navbar
   {
     path: 'login',
     title: 'Connexion – Agora',
@@ -17,44 +22,62 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./components/forgot-password/forgot-password').then((m) => m.ForgotPassword),
   },
+
+  // Pages applicatives : dans la coque header / side-navbar / footer
   {
-    path: 'profile',
-    title: 'Mon profil – Agora',
-    loadComponent: () => import('./components/profile/profile').then((m) => m.Profile),
-  },
-  {
-    path: 'settings',
-    loadComponent: () => import('./components/settings/settings').then((m) => m.Settings),
+    path: '',
+    component: MainLayout,
     children: [
+      { path: '', redirectTo: 'forum/1', pathMatch: 'full' },
+      { path: 'forum/create', component: CreateForum },
+      { path: 'forum/:forumId', component: DebateList },
+      { path: 'forum/:forumId/:debateId', component: DebateDetails },
       {
-        path: '',
-        title: 'Informations personnelles – Agora',
-        loadComponent: () => import('./components/settings/account/account').then((m) => m.Account),
+        path: 'profile',
+        title: 'Mon profil – Agora',
+        loadComponent: () => import('./components/profile/profile').then((m) => m.Profile),
       },
       {
-        path: 'preferences',
-        title: 'Préférences de profil – Agora',
-        loadComponent: () =>
-          import('./components/settings/preferences/preferences').then((m) => m.Preferences),
-      },
-      {
-        path: 'privacy',
-        title: 'Confidentialité – Agora',
-        loadComponent: () => import('./components/settings/privacy/privacy').then((m) => m.Privacy),
-      },
-      {
-        path: 'notifications',
-        title: 'Notifications – Agora',
-        loadComponent: () =>
-          import('./components/settings/notifications/notifications').then((m) => m.Notifications),
-      },
-      {
-        path: 'security',
-        title: 'Sécurité – Agora',
-        loadComponent: () =>
-          import('./components/settings/security/security').then((m) => m.Security),
+        path: 'settings',
+        loadComponent: () => import('./components/settings/settings').then((m) => m.Settings),
+        children: [
+          {
+            path: '',
+            title: 'Informations personnelles – Agora',
+            loadComponent: () =>
+              import('./components/settings/account/account').then((m) => m.Account),
+          },
+          {
+            path: 'preferences',
+            title: 'Préférences de profil – Agora',
+            loadComponent: () =>
+              import('./components/settings/preferences/preferences').then((m) => m.Preferences),
+          },
+          {
+            path: 'privacy',
+            title: 'Confidentialité – Agora',
+            loadComponent: () =>
+              import('./components/settings/privacy/privacy').then((m) => m.Privacy),
+          },
+          {
+            path: 'notifications',
+            title: 'Notifications – Agora',
+            loadComponent: () =>
+              import('./components/settings/notifications/notifications').then(
+                (m) => m.Notifications,
+              ),
+          },
+          {
+            path: 'security',
+            title: 'Sécurité – Agora',
+            loadComponent: () =>
+              import('./components/settings/security/security').then((m) => m.Security),
+          },
+        ],
       },
     ],
   },
-  { path: '**', redirectTo: 'login' },
+
+  // Doit rester en dernier
+  { path: '**', redirectTo: '' },
 ];

@@ -1,0 +1,43 @@
+name: branch-flow
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+concurrency:
+  group: branch-flow-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  branch-flow:
+    name: branch-flow
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Enforce branch flow
+        env:
+          BASE: ${{ github.event.pull_request.base.ref }}
+          HEAD: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+
+          case "$BASE" in
+            develop)
+              pattern='^(feat|fix|chore|docs|refactor|test|ci|perf|build|style|hotfix)/[a-z0-9._-]+$' ;;
+            staging)
+              pattern='^(develop|hotfix/[a-z0-9._-]+)$' ;;
+            main)
+              pattern='^(staging|hotfix/[a-z0-9._-]+)$' ;;
+            *)
+              echo "No flow rule for base '$BASE', skipping."
+              exit 0 ;;
+          esac
+
+          if [[ "$HEAD" =~ $pattern ]]; then
+            echo "✅ '$HEAD' -> '$BASE' is allowed."
+          else
+            echo "::error title=Invalid branch flow::'$HEAD' cannot be merged into '$BASE' (expected: $pattern)."
+            exit 1
+          fi

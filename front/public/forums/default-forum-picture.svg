@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="or" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#f0d68f"/>
+      <stop offset="0.6" stop-color="#d9b866"/>
+      <stop offset="1" stop-color="#b8954a"/>
+    </radialGradient>
+    <clipPath id="disque"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+
+  <!-- Fond doré -->
+  <circle cx="256" cy="256" r="256" fill="url(#or)"/>
+
+  <!-- Arcs discrets rappelant le logo Agora -->
+  <g clip-path="url(#disque)" fill="none" stroke="#1b2944" stroke-opacity="0.09" stroke-width="14">
+    <circle cx="256" cy="560" r="230"/>
+    <circle cx="256" cy="560" r="270"/>
+    <circle cx="256" cy="560" r="310"/>
+  </g>
+
+  <!-- Anneau intérieur -->
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#1b2944" stroke-opacity="0.25" stroke-width="4"/>
+
+  <!-- Bulle 1 (bleu nuit) : une voix -->
+  <path d="M120 150 h170 a34 34 0 0 1 34 34 v86 a34 34 0 0 1 -34 34 h-96 l-48 42 l8 -42 h-34 a34 34 0 0 1 -34 -34 v-86 a34 34 0 0 1 34 -34 z"
+        fill="#1b2944"/>
+  <g stroke="#e3c47a" stroke-width="14" stroke-linecap="round">
+    <line x1="132" y1="204" x2="278" y2="204"/>
+    <line x1="132" y1="244" x2="236" y2="244"/>
+  </g>
+
+  <!-- Bulle 2 (crème) : la réponse -->
+  <path d="M244 236 h150 a32 32 0 0 1 32 32 v78 a32 32 0 0 1 -32 32 h-30 l8 40 l-46 -40 h-82 a32 32 0 0 1 -32 -32 v-78 a32 32 0 0 1 32 -32 z"
+        fill="#f6efdf" stroke="#1b2944" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#1b2944" stroke-width="13" stroke-linecap="round">
+    <line x1="268" y1="288" x2="398" y2="288"/>
+    <line x1="268" y1="326" x2="356" y2="326"/>
+  </g>
+</svg>

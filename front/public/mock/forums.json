@@ -1,0 +1,33 @@
+[
+  {
+    "id": "1",
+    "title": "Rénovation du centre-ville",
+    "description": "Espace d'échange autour du projet de rénovation du centre-ville : circulation, commerces, espaces verts.",
+    "author": "1",
+    "createdAt": "2026-11-02T09:00:00Z",
+    "forumPicture": {
+      "pictureId": "p1",
+      "source": "forums/forumPictures/pastille-societe-debats.svg",
+      "alt": "Pastille du forum Rénovation du centre-ville"
+    },
+    "forumBanner": {
+      "pictureId": "p2",
+      "source": "forums/bannerPictures/banniere-societe-debats.svg",
+      "alt": ""
+    },
+    "debatesIds": [
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Patrimoine de la Loire",
+    "description": "Préserver et faire vivre les châteaux et les paysages du Val de Loire.",
+    "author": "6",
+    "createdAt": "2026-11-06T10:00:00Z",
+    "debatesIds": [
+      "8"
+    ]
+  }
+]
