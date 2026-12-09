@@ -1,6 +1,46 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+/* Utilitaires Tailwind (bg-surface, text-ink…) branchés sur les jetons du thème sombre déclarés plus bas */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-sand: var(--sand);
+  --color-sand2: var(--sand2);
+  --color-line: var(--line);
+  --color-ctl: var(--ctl);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-accent: var(--navy);
+  --color-brown: var(--brown);
+  --color-navy: var(--navy);
+  --color-ocher: var(--ocher);
+  --color-gold-hover: var(--navy-hover);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+  --font-display: Cinzel, serif;
+  --breakpoint-desk: 56.25rem;
+  --breakpoint-wide: 75rem;
+}
+
+@custom-variant compact (@media (min-width: 900px) and (max-height: 960px));
+@custom-variant fit (@media (min-width: 900px) and (min-height: 600px));
+
+/* États (erreur / succès) absents de la charte sombre : valeurs lisibles sur --bg et --surface */
+:root {
+  --danger: #f2a49c;
+  --danger-soft: #3a2228;
+  --success: #7fcf9a;
+}
+
+@layer base {
+  label[for] {
+    cursor: pointer;
+  }
+}
+
 :root {
   --bg: #0f1b2d;
   --surface: #16253b;

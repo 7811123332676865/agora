@@ -1,0 +1,57 @@
+<form
+  class="flex flex-col gap-[22px] rounded-[14px] border border-line bg-surface p-5 lg:px-7 lg:py-[26px]"
+  aria-labelledby="notifications-title"
+  (submit)="$event.preventDefault()"
+>
+  <h2 id="notifications-title" class="font-display text-[22px] font-semibold tracking-[0.03em]">
+    Notifications
+  </h2>
+  <p class="text-[15px] text-mute">
+    Choisissez où recevoir chaque notification : dans Agora (cloche) et/ou par e-mail.
+  </p>
+
+  <div class="border-b border-line">
+    @for (option of settings().notifications; track option.title) {
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line py-3.5"
+        role="group"
+        [attr.aria-label]="option.title"
+      >
+        <span class="flex min-w-0 flex-col gap-0.5">
+          <b>{{ option.title }}</b>
+          <small class="text-sm leading-snug text-mute">{{ option.hint }}</small>
+        </span>
+        <span class="flex gap-5">
+          <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-mute"
+            >Agora<input
+              class="relative h-7 w-[46px] flex-none cursor-pointer appearance-none rounded-full border border-ctl bg-sand2 after:absolute after:top-[3px] after:left-[3px] after:size-5 after:rounded-full after:bg-mute after:transition-[left] after:content-[''] checked:border-navy checked:bg-ocher checked:after:left-[21px] checked:after:bg-navy"
+              type="checkbox"
+              role="switch"
+              [checked]="option.app"
+          /></label>
+          <label class="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-mute"
+            >E-mail<input
+              class="relative h-7 w-[46px] flex-none cursor-pointer appearance-none rounded-full border border-ctl bg-sand2 after:absolute after:top-[3px] after:left-[3px] after:size-5 after:rounded-full after:bg-mute after:transition-[left] after:content-[''] checked:border-navy checked:bg-ocher checked:after:left-[21px] checked:after:bg-navy"
+              type="checkbox"
+              role="switch"
+              [checked]="option.email"
+          /></label>
+        </span>
+      </div>
+    }
+  </div>
+
+  <div class="flex flex-wrap gap-x-3 gap-y-2.5">
+    <button
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+      type="submit"
+    >
+      Enregistrer les modifications
+    </button>
+    <a
+      class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      routerLink="/profile"
+      >Annuler</a
+    >
+  </div>
+</form>

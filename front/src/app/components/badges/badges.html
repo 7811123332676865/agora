@@ -1,0 +1,55 @@
+<ul
+  class="flex flex-wrap items-center gap-0.5 rounded-[10px] border border-line bg-sand p-1"
+  aria-label="Badges"
+>
+  @for (badge of visible(); track badge.id) {
+    <li>
+      <button
+        class="grid size-8 place-items-center rounded-md"
+        type="button"
+        [attr.aria-label]="badge.name"
+        (click)="selected.set(badge)"
+      >
+        <img class="size-6" [src]="badge.image" alt="" />
+      </button>
+    </li>
+  }
+  @if (hidden() > 0) {
+    <li>
+      <button
+        class="grid h-8 min-w-8 place-items-center rounded-md px-1.5 text-sm font-bold text-navy"
+        type="button"
+        [attr.aria-label]="'Voir les ' + badges().length + ' badges'"
+        (click)="selected.set(badges()[0])"
+      >
+        +{{ hidden() }}
+      </button>
+    </li>
+  }
+</ul>
+
+<app-modal title="Badges" [open]="selected() !== null" (closed)="selected.set(null)">
+  @if (selected(); as current) {
+    <div class="flex flex-col gap-5">
+      <ul class="grid grid-cols-4 gap-2 desk:grid-cols-6" aria-label="Tous les badges">
+        @for (badge of badges(); track badge.id) {
+          <li>
+            <button
+              class="grid aspect-square w-full place-items-center rounded-[10px] border border-transparent aria-pressed:border-ocher aria-pressed:bg-sand"
+              type="button"
+              [attr.aria-label]="badge.name"
+              [attr.aria-pressed]="current.id === badge.id"
+              (click)="selected.set(badge)"
+            >
+              <img class="size-10" [src]="badge.image" alt="" />
+            </button>
+          </li>
+        }
+      </ul>
+
+      <section class="rounded-[14px] border border-line bg-sand p-4" aria-live="polite">
+        <app-badge-card [badge]="current" />
+      </section>
+    </div>
+  }
+</app-modal>

@@ -1,0 +1,38 @@
+<form class="flex flex-col gap-4" [formRoot]="deleteForm">
+  <p class="text-[15px]">
+    Cette action est <strong class="text-danger">irréversible</strong> : votre profil et vos données
+    personnelles seront définitivement supprimés.
+  </p>
+
+  <div class="flex min-w-0 flex-col gap-1.5">
+    <label for="delete-password" class="text-sm font-semibold"
+      >Mot de passe<span class="text-danger" aria-hidden="true">*</span></label
+    >
+    <input
+      class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent aria-[invalid=true]:border-danger aria-[invalid=true]:bg-danger-soft"
+      id="delete-password"
+      type="password"
+      [formField]="deleteForm.password"
+      autocomplete="current-password"
+      [attr.aria-invalid]="deleteForm.password().touched() && deleteForm.password().invalid()"
+      aria-describedby="delete-password-error"
+    />
+    <app-field-error id="delete-password-error" [field]="deleteForm.password" />
+  </div>
+
+  <div class="flex flex-wrap justify-end gap-x-3 gap-y-2.5 border-t border-line pt-4">
+    <button
+      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      type="button"
+      (click)="closed.emit()"
+    >
+      Annuler
+    </button>
+    <button
+      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-danger bg-danger px-[22px] text-[15px] font-semibold text-surface hover:bg-danger/90"
+      type="submit"
+    >
+      Supprimer mon compte
+    </button>
+  </div>
+</form>
