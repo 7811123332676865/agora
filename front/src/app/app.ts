@@ -7,7 +7,7 @@ import { SideNavbar } from './components/side-navbar/side-navbar';
 
 
 @Component({
-  imports: [RouterOutlet, SummaryCard,Header, Footer, SideNavbar],
+  imports: [RouterOutlet, Header, Footer, SideNavbar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

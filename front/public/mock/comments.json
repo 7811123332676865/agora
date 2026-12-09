@@ -129,5 +129,185 @@
     "createdAt": "2026-11-07T14:45:00Z",
     "updatedAt": "2026-11-07T14:45:00Z",
     "createdBy": "2"
+  },
+  {
+    "publicationId": "1266",
+    "text": "Moi je dis oui au barbecue par -10 degrés, il suffit d'une bonne parka et d'un bon feu de bois.",
+    "relevanceScore": 120,
+    "parentId": "1",
+    "createdAt": "2026-12-05T09:12:00.000Z",
+    "updatedAt": "2026-12-05T09:12:00.000Z",
+    "createdBy": "7"
+  },
+  {
+    "publicationId": "1267",
+    "text": "Franchement, sans la saucisse de Morteau, le barbecue ça n'a aucun intérêt.",
+    "relevanceScore": 85,
+    "parentId": "1",
+    "createdAt": "2026-12-05T11:40:00.000Z",
+    "updatedAt": "2026-12-05T11:40:00.000Z",
+    "createdBy": "9"
+  },
+  {
+    "publicationId": "1268",
+    "text": "Une parka, c'est bien, mais les gants sont la vraie question : impossible de retourner une brochette avec des moufles.",
+    "relevanceScore": 60,
+    "parentId": "1266",
+    "createdAt": "2026-12-05T13:05:00.000Z",
+    "updatedAt": "2026-12-05T13:05:00.000Z",
+    "createdBy": "11"
+  },
+  {
+    "publicationId": "1269",
+    "text": "La saucisse, d'accord, mais tu oublies le poisson fumé. C'est le vrai plat du Grand Nord.",
+    "relevanceScore": 40,
+    "parentId": "1267",
+    "createdAt": "2026-12-05T15:30:00.000Z",
+    "updatedAt": "2026-12-05T15:30:00.000Z",
+    "createdBy": "66"
+  },
+  {
+    "publicationId": "1270",
+    "text": "Les pingouins ont l'avantage : ils ont déjà la graisse pour tenir au froid. Le barbecue, c'est juste une question de dosage.",
+    "relevanceScore": 33,
+    "parentId": "1",
+    "createdAt": "2026-12-06T08:20:00.000Z",
+    "updatedAt": "2026-12-06T08:20:00.000Z",
+    "createdBy": "14"
+  },
+  {
+    "publicationId": "1271",
+    "text": "Le problème, c'est le charbon mouillé. Sur la banquise, il n'y a même pas de bois.",
+    "relevanceScore": 210,
+    "parentId": "1",
+    "createdAt": "2026-12-06T10:00:00.000Z",
+    "updatedAt": "2026-12-06T10:00:00.000Z",
+    "createdBy": "12"
+  },
+  {
+    "publicationId": "1272",
+    "text": "On peut prendre du bois flotté sur la plage, c'est assez courant chez nous. Il faut juste le faire sécher avant.",
+    "relevanceScore": 18,
+    "parentId": "1271",
+    "createdAt": "2026-12-06T12:45:00.000Z",
+    "updatedAt": "2026-12-06T12:45:00.000Z",
+    "createdBy": "8"
+  },
+  {
+    "publicationId": "1273",
+    "text": "Honnêtement, on passe plus de temps à faire fondre la neige qu'à cuire la viande.",
+    "relevanceScore": 47,
+    "parentId": "1",
+    "createdAt": "2026-12-06T16:10:00.000Z",
+    "updatedAt": "2026-12-06T16:10:00.000Z",
+    "createdBy": "10"
+  },
+  {
+    "publicationId": "1274",
+    "text": "Bon, on est d'accord sur le principe : la chipo, c'est sacré, et la bière aussi. On fait ça quand ?",
+    "relevanceScore": 95,
+    "parentId": "1",
+    "createdAt": "2026-12-07T09:00:00.000Z",
+    "updatedAt": "2026-12-07T09:00:00.000Z",
+    "createdBy": "42"
+  },
+  {
+    "publicationId": "1275",
+    "text": "Samedi, si la météo le permet. Je ramène le grill et les chipos, vous amenez la bière.",
+    "relevanceScore": 70,
+    "parentId": "1274",
+    "createdAt": "2026-12-07T09:45:00.000Z",
+    "updatedAt": "2026-12-07T09:45:00.000Z",
+    "createdBy": "354"
+  },
+  {
+    "publicationId": "1276",
+    "text": "Ok pour samedi, mais pas de charbon bon marché : celui qui brûle mal dégage une fumée horrible.",
+    "relevanceScore": 25,
+    "parentId": "1275",
+    "createdAt": "2026-12-07T11:30:00.000Z",
+    "updatedAt": "2026-12-07T11:30:00.000Z",
+    "createdBy": "13"
+  },
+  {
+    "publicationId": "1277",
+    "text": "Je suis pour, à condition de ne pas le faire dans le hall de l'igloo. La fumée et les pingouins, ce n'est pas compatible.",
+    "relevanceScore": 12,
+    "parentId": "1",
+    "createdAt": "2026-12-07T14:00:00.000Z",
+    "updatedAt": "2026-12-07T14:00:00.000Z",
+    "createdBy": "2"
+  },
+  {
+    "publicationId": "1278",
+    "text": "Je vote contre le barbecue en plein hiver : le vent emporte les braises et tout le monde finit grillé.",
+    "relevanceScore": 8,
+    "parentId": "1",
+    "createdAt": "2026-12-07T16:20:00.000Z",
+    "updatedAt": "2026-12-07T16:20:00.000Z",
+    "createdBy": "13"
+  },
+  {
+    "publicationId": "1279",
+    "text": "Le vent ? Il suffit de se mettre dos au vent. Les pingouins le font depuis des siècles.",
+    "relevanceScore": 30,
+    "parentId": "1278",
+    "createdAt": "2026-12-08T08:10:00.000Z",
+    "updatedAt": "2026-12-08T08:10:00.000Z",
+    "createdBy": "9"
+  },
+  {
+    "publicationId": "1280",
+    "text": "Question sérieuse : à partir de quelle température le feu refuse-t-il de prendre sans briquet à gaz ?",
+    "relevanceScore": 16,
+    "parentId": "1",
+    "createdAt": "2026-12-08T10:25:00.000Z",
+    "updatedAt": "2026-12-08T10:25:00.000Z",
+    "createdBy": "11"
+  },
+  {
+    "publicationId": "1281",
+    "text": "Sans briquet, c'est le frottement qui compte, pas la température. Mais le plus simple reste d'avoir de l'alcool à brûler.",
+    "relevanceScore": 22,
+    "parentId": "1280",
+    "createdAt": "2026-12-08T11:00:00.000Z",
+    "updatedAt": "2026-12-08T11:00:00.000Z",
+    "createdBy": "7"
+  },
+  {
+    "publicationId": "1282",
+    "text": "Mouais, le barbecue c'est sympa, mais pour un repas chaud en hiver, une bonne soupe bat n'importe quelle grillade.",
+    "relevanceScore": 4,
+    "parentId": "1",
+    "createdAt": "2026-12-08T13:50:00.000Z",
+    "updatedAt": "2026-12-08T13:50:00.000Z",
+    "createdBy": "66"
+  },
+  {
+    "publicationId": "1283",
+    "text": "Ce serait plus simple de déplacer la fête dans un igloo avec un poêle à bois. Le barbecue, c'est pour l'été.",
+    "relevanceScore": 19,
+    "parentId": "1",
+    "createdAt": "2026-12-08T15:15:00.000Z",
+    "updatedAt": "2026-12-08T15:15:00.000Z",
+    "createdBy": "14"
+  },
+  {
+    "publicationId": "1284",
+    "text": "Bon, avis tranché : on fait le barbecue samedi, abri ou pas. Merci à tous pour vos idées !",
+    "relevanceScore": 140,
+    "parentId": "1",
+    "createdAt": "2026-12-08T18:00:00.000Z",
+    "updatedAt": "2026-12-08T18:00:00.000Z",
+    "createdBy": "42"
+  },
+  {
+    "publicationId": "1285",
+    "text": "Pensez à apporter des serviettes chauffantes, ça évitera les doigts gelés pendant la cuisson.",
+    "relevanceScore": 35,
+    "parentId": "1284",
+    "createdAt": "2026-12-09T08:30:00.000Z",
+    "updatedAt": "2026-12-09T08:30:00.000Z",
+    "createdBy": "12"
   }
 ]
