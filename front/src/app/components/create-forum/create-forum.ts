@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { Forum } from '../../models/forum.model';
+import { Component, signal, computed } from '@angular/core';
 import { FormRoot, FormField, form, minLength, required } from '@angular/forms/signals';
+import { Forum } from '../../models/forum.model';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
@@ -8,6 +8,9 @@ type forumCreate = {
   title: string;
   description: string;
 };
+
+const DEFAULT_PICTURE = "/pastille-societe-debats.svg";
+const DEFAULT_BANNER = "/banniere-societe-debats.svg";
 
 @Component({
   imports: [FormField, FormRoot, RouterLink],
