@@ -8,9 +8,9 @@
             <label for="forum-title">Nom du forum</label>
             <input id="forum-title" type="text" placeholder="Nom du forum" [formField]="forumForm.title" />
             @if (forumForm.title().touched() && forumForm.title().invalid()) {
-            @for (error of forumForm.title().errors(); track error.kind) {
-            <p class="error" role="alert">{{ error.message }}</p>
-            }
+              @for (error of forumForm.title().errors(); track error.kind) {
+                <p class="error" role="alert">{{ error.message }}</p>
+              }
             }
 
             <label>Image <input type="file" accept="image/*" (change)="chooseImage($event)"></label>
@@ -20,9 +20,9 @@
             <label for="forum-description">Description</label>
             <textarea id="forum-description" placeholder="Description" [formField]="forumForm.description"></textarea>
             @if (forumForm.description().touched() && forumForm.description().invalid()) {
-            @for (error of forumForm.description().errors(); track error.kind) {
-            <p class="error" role="alert">{{ error.message }}</p>
-            }
+              @for (error of forumForm.description().errors(); track error.kind) {
+                <p class="error" role="alert">{{ error.message }}</p>
+              }
             }
 
             <div class="actions">
@@ -42,15 +42,15 @@
                 <img class="preview-picture" [src]="previewPicture()" alt="" />
 
                 @if (previewName()) {
-                <p class="preview-name">{{ previewName() }}</p>
+                    <p class="preview-name">{{ previewName() }}</p>
                 } @else {
-                <p class="preview-name is-placeholder">Nom du forum</p>
+                    <p class="preview-name is-placeholder">Nom du forum</p>
                 }
 
                 @if (previewDescription()) {
-                <p class="preview-description">{{ previewDescription() }}</p>
+                    <p class="preview-description">{{ previewDescription() }}</p>
                 } @else {
-                <p class="preview-description is-placeholder">La description de votre forum apparaîtra ici.</p>
+                    <p class="preview-description is-placeholder">La description de votre forum apparaîtra ici.</p>
                 }
             </div>
         </article>
