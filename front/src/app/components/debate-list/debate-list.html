@@ -4,6 +4,26 @@
 <div class="start-debate">
   <label for="new-debate">Lancer un débat</label>
   <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum" />
+@if(forum(); as f){
+  <img class="banner" id="forum-banner" [src]="f.forumBanner?.source ?? 'forums/default-banner.svg'" [alt]="f.forumBanner?.alt ?? ''">
+
+  <header class="forum-header">
+    <img class="forum-badge" id="forum-picture" [src]="f.forumPicture?.source ?? 'forums/default-forum-picture.svg'" [alt]="f.forumPicture?.alt ?? ''">
+    <div class="forum-identity">
+      <h1>{{topicForum()}}</h1>
+      <h2>{{describeForum()}}</h2>
+    </div>
+    <button type="button" class="btn-primary join">Rejoindre</button>
+  </header>
+}
+
+<div class="feed">
+
+<div class="start-debate">
+  <img id="start-debate-profile-picture" src="users/default-avatar.svg">  <!--TODO : Make this picture be the current user's profile picture-->
+  <label for="new-debate" class="sr-only">Lancer un débat</label>
+  <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum"/>
+  <button type="button" class="btn-primary">Lancer un débat</button>
 </div>
 
 <div class="tabs" role="group" aria-label="Trier les débats">
@@ -19,3 +39,4 @@
 }
 
 <a routerLink="/forum/create" class="btn-primary">Créer un forum</a>
+</div>

@@ -1,17 +1,19 @@
-/* Colonne du fil : 760 px max, 20 px entre chaque bloc (sections 5.1 et 5.2) */
+/* Colonne centrale : bannière et en-tête pleine largeur, le fil a ses propres marges */
 :host {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  max-width: 760px;
+  width: 100%;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 32px 32px 64px;
+  padding-bottom: 64px;
 }
 /* Bannière : aplat + deux arcs ocre à 50 % (section 7.12) */
 .banner {
-  position: relative;
+  display: block;
+  width: 100%;
   height: 200px;
-  overflow: hidden;
+  object-fit: cover;
+  object-position: right;
   background: var(--surface);
 }
 .banner::before,
@@ -37,7 +39,7 @@
 /* En-tête : pastille, titre, identifiant, Rejoindre */
 .forum-header {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 20px;
   padding: 0 32px 20px;
   border-bottom: 1px solid var(--line);
@@ -47,6 +49,7 @@
   flex: none;
   width: 104px;
   height: 104px;
+
   margin-top: -44px; /* chevauche la bannière */
   display: grid;
   place-items: center;
@@ -56,9 +59,12 @@
   color: var(--onnavy);
   font: 600 32px var(--font-heading);
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); /* seule ombre autorisée */
+  margin-top: -44px;               /* chevauche la bannière */
+  object-fit: cover;
 }
 .forum-identity {
   flex: 1;
+  .join { margin-top: 14px; }
 }
 h1 {
   margin: 0;
@@ -85,6 +91,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  padding: 32px 40px 0;
 }
 
 /* Zone « Lancer un débat » */
@@ -121,6 +128,11 @@ h1 {
 }
 .start-debate input::placeholder {
   color: var(--placeholder);
+}
+
+#start-debate-profile-picture
+{
+  height: 45px;
 }
 
 /* Onglets de tri : actif = bouton plein (section 7.3) */

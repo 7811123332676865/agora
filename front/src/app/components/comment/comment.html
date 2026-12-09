@@ -3,7 +3,9 @@
     {
         <div class="comment-header">
             @if(user(); as u) {
-                <img [src]="u.profilePicture">
+                <!-- @if(u.profilePicture){<img [src]="u.profilePicture">} -->
+                @if(u.profilePicture){<img [src]="u.profilePicture.source">}
+                @else {<img src="users/default-avatar.svg">}
                 <p>{{ u.username }}</p>
                 @if(c.createdAt.toDateString()  === c.updatedAt.toDateString()){<p>Écrit le {{ c.createdAt.getDate() }}/{{ c.createdAt.getMonth() }}</p>}
                 @else {<p>Modifié le {{ c.updatedAt }}</p>}
