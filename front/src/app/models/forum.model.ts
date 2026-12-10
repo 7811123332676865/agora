@@ -9,5 +9,6 @@ export type Forum = {
   createdAt: string;
   forumPicture : Picture;
   forumBanner : Picture;
-  debatesIds: string[];
+  debates: string[];
+  members: string[];
 };

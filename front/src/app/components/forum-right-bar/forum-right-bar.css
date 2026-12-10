@@ -1,0 +1,150 @@
+:host {
+  display: block;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+/* Sections séparées par un filet */
+.rb-section {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.rb-section:first-of-type { padding-top: 0; }
+
+.rb-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.rb-text,
+.rb-empty {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.rb-empty {
+  color: var(--mute);
+  font-style: italic;
+}
+
+/* Statistiques : grille 2 x 2, valeur au-dessus du libellé */
+.rb-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+}
+.rb-stats div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.rb-stats dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.rb-stats dt {
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+
+/* Liens dorés soulignés */
+.rb-links {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rb-links a {
+  color: var(--navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rb-links a:hover { color: var(--navy-hover); }
+
+/* Règles numérotées, numéros dorés */
+.rb-rules {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+.rb-rules li::marker {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Encart d'information */
+.rb-notice {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--sand2);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Modérateurs : pastille + nom + rôle aligné à droite */
+.rb-moderators {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rb-moderators li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+.rb-avatar {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--avatar, #3a5072);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.rb-role {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--mute);
+}
+
+/* Bouton contour doré, pleine largeur */
+.rb-contact {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.rb-contact:hover {
+  background: var(--navy);
+  color: var(--onnavy);
+}
+
+.rb-links a:focus-visible,
+.rb-contact:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}

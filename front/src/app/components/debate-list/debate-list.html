@@ -10,27 +10,35 @@
     <button type="button" class="btn-primary join">Rejoindre</button>
   </header>
 }
+<div class="page">
 
-<div class="feed">
+  <div class="feed">
+    <div class="start-debate">
+      <img id="start-debate-profile-picture" src="users/default-avatar.svg" alt="">  <!--TODO : Make this picture be the current user's profile picture-->
+      <label for="new-debate" class="sr-only">Lancer un débat</label>
+      <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum"/>
+      <button type="button" class="btn-primary">Lancer un débat</button>
+    </div>
 
-<div class="start-debate">
-  <img id="start-debate-profile-picture" src="users/default-avatar.svg">  <!--TODO : Make this picture be the current user's profile picture-->
-  <label for="new-debate" class="sr-only">Lancer un débat</label>
-  <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum"/>
-  <button type="button" class="btn-primary">Lancer un débat</button>
-</div>
+    <div class="tabs" role="group" aria-label="Trier les débats">
+      <button type="button">Pertinents</button>
+      <button type="button">Récents</button>
+      <button type="button">Populaires</button>
+    </div>
 
-<div class="tabs" role="group" aria-label="Trier les débats">
-  <button type="button" onclick="">Pertinents</button>
-  <button type="button" onclick="">Récents</button>
-  <button type="button" onclick="">Populaires</button>
-</div>
-
-@if(forum(); as f){
-    @for(d of f.debatesIds; track debateIds){
+    @if (forum(); as f) {
+      @for (d of f.debates; track d) {
         <app-debate [debateId]="d" [forumId]="f.id"/>
+      }
     }
-}
 
-<a routerLink="/forum/create" class="btn-primary">Créer un forum</a>
+    <a routerLink="/forum/create" class="btn-primary">Créer un forum</a>
+  </div>
+
+  @if (forum(); as f) {
+    <aside class="sidebar">
+      <app-forum-right-bar [forum]="f" [messagesCount]="messagesCount()" />
+    </aside>
+  }
+
 </div>

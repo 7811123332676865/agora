@@ -25,4 +25,10 @@ export class DebateApiService {
         );
         return raw.map(d => reviveDates<Debate>(d));
     }
+
+        async getByIds(ids: Debate['publicationId'][]): Promise<Debate[]>
+    {
+        const debates = await this.getAll();          // un seul chargement du fichier
+        return debates.filter(d => ids.includes(d.publicationId));
+    }
 }
