@@ -5,9 +5,10 @@ import { Comment as CommentComponent } from '../comment/comment';
 import { DebateApiService } from '../../services/debate-api.service';
 import { UserApiService } from '../../services/user-api.service';
 import { CommentApiService } from '../../services/comment-api.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CommentComponent],
+  imports: [CommentComponent, RouterLink],
   selector: 'app-debate',
   styleUrl: './debate.css',
   templateUrl: './debate.html',
