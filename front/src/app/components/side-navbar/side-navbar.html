@@ -4,7 +4,7 @@
         (click)="toggle()"
         [attr.aria-expanded]="!collapsed()"
         [attr.aria-label]="collapsed() ? 'Déplier le menu' : 'Replier le menu'">
-        {{ collapsed() ? '→' : '← Replier' }}
+        {{ collapsed() ? '▶︎' : '◀︎ Replier' }}
     </button>
     @if (!collapsed()) {
         <hr>
