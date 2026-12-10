@@ -1,9 +1,11 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ARGUMENTS_REFRESH_MS, CommentThread } from './comment-thread';
 import { ArgumentApiService } from '../../services/argument-api.service';
 import { CommentApiService } from '../../services/comment-api.service';
-import { MergedArgument } from '../../models/mergedArgument.model';
+import { MergedArgument, SerializedMergedArgument } from '../../models/mergedArgument.model';
 import { Comment } from '../../models/comment.model';
 
 function makeComment(id: string, parentId = '302'): Comment {
@@ -187,5 +189,67 @@ describe('CommentThread', () => {
       expect(host.querySelectorAll('app-argument-card')).toHaveLength(1);
       expect(host.querySelectorAll('section > app-comment-node')).toHaveLength(1);
     });
+  });
+});
+
+describe('CommentThread with the real ArgumentApiService', () => {
+  const URL_302 = '/mock/comments-fusion/api/arguments-debate-302.json';
+  const SERIALIZED: SerializedMergedArgument = {
+    argumentId: '302-1',
+    argumentText: "Rendre le vote obligatoire ne réglerait pas le désintérêt politique.",
+    mergedAt: '2026-12-08T10:00:00.000Z',
+    sharedRelevanceScore: 584,
+    publicationIds: ['30201', '30203', '30206'],
+  };
+  let fixture: ComponentFixture<CommentThread>;
+  let httpMock: HttpTestingController;
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+
+    await TestBed.configureTestingModule({
+      imports: [CommentThread],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: CommentApiService, useValue: { getById: vi.fn() } },
+      ],
+    }).compileComponents();
+
+    httpMock = TestBed.inject(HttpTestingController);
+    fixture = TestBed.createComponent(CommentThread);
+    fixture.componentRef.setInput('commentThread', []);
+    fixture.componentRef.setInput('debateId', '302');
+    await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    httpMock.verify();
+  });
+
+  it('sends a single request when the arguments arrive (no request loop)', async () => {
+    httpMock.expectOne(URL_302).flush([SERIALIZED]);
+    // Laisse le service publier la réponse avant de stabiliser (sinon la boucle passe inaperçue).
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    httpMock.expectNone(URL_302);
+    expect(TestBed.inject(ArgumentApiService).arguments()).toHaveLength(1);
+  });
+
+  it('refreshes with exactly one request per interval', async () => {
+    httpMock.expectOne(URL_302).flush([SERIALIZED]);
+    // Laisse le service publier la réponse avant de stabiliser (sinon la boucle passe inaperçue).
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
+    httpMock.expectOne(URL_302).flush([SERIALIZED]);
+    // Laisse le service publier la réponse avant de stabiliser (sinon la boucle passe inaperçue).
+    await Promise.resolve();
+    await fixture.whenStable();
+
+    httpMock.expectNone(URL_302);
   });
 });

@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Comment } from "../../models/comment.model";
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { CommentApiService } from '../../services/comment-api.service';
@@ -16,7 +16,6 @@ type Thread =
 
 /** Intervalle de relecture des arguments : la fusion des commentaires tourne périodiquement côté back. */
 export const ARGUMENTS_REFRESH_MS = 5 * 60 * 1000;
-
 
 @Component({
   imports: [ CommentNodeComponent, ArgumentCard],
@@ -85,7 +84,8 @@ export class CommentThread {
     // onCleanup arrête la minuterie quand le composant disparaît ou quand debateId change.
     effect((onCleanup) => {
       const debateId = this.debateId();
-      void this.argumentApi.getArguments(debateId);
+      // L'effect ne doit dépendre que de debateId : getArguments lit des signaux du service, untracked évite qu'il soit relancé à chaque réponse (boucle de requêtes).
+      untracked(() => void this.argumentApi.getArguments(debateId));
       const timerId = setInterval(() => void this.argumentApi.getArguments(debateId), ARGUMENTS_REFRESH_MS);
       onCleanup(() => clearInterval(timerId));
     });
