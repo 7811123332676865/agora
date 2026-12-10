@@ -28,7 +28,6 @@ export const routes: Routes = [
     path: '',
     component: MainLayout,
     children: [
-      { path: '', redirectTo: 'forum/1', pathMatch: 'full' },
       { path: 'forum/create', component: CreateForum },
       { path: 'forum/:forumId', component: ForumView },
       { path: 'forum/:forumId/:debateId', component: DebateDetails },
@@ -79,5 +78,6 @@ export const routes: Routes = [
   },
 
   // Doit rester en dernier
+
   { path: '**', redirectTo: '' },
 ];
