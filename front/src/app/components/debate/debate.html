@@ -1,6 +1,6 @@
 @if(debate(); as d){
 <article class="card">
-  <h3 class="title">{{ d.topic }}</h3>
+  <h3 class="title"><a [routerLink]="['/forum', forumId(), d.publicationId]">{{ d.topic }}</a></h3>
   <p class="summary">{{ d.description }}</p>
   
   @for (c of firstComments(); track c){
@@ -17,10 +17,11 @@
       <span>{{ d.comments.length }} commentaires</span>
     </p>
 
-    <button type="button" class="btn-primary"
-            [attr.aria-label]="'Participer au débat : ' + d.topic">
+    <a type="button" class="btn-primary"
+            [attr.aria-label]="'Participer au débat : ' + d.topic"
+            [routerLink]="['/forum', forumId(), d.publicationId]">
       Participer au débat
-    </button>
+    </a>
   </footer>
 </article>
 }
