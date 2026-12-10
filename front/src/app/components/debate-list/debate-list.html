@@ -1,9 +1,6 @@
 <h1>{{ topicForum() }}</h1>
 <h2>{{ describeForum() }}</h2>
 
-<div class="start-debate">
-  <label for="new-debate">Lancer un débat</label>
-  <input id="new-debate" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum" />
 @if(forum(); as f){
   <img class="banner" id="forum-banner" [src]="f.forumBanner?.source ?? 'forums/default-banner.svg'" [alt]="f.forumBanner?.alt ?? ''">
 
@@ -34,7 +31,7 @@
 
     @if (forum(); as f) {
       @for (d of f.debates; track $index) {
-        <app-debate [debateId]="d" [forumId]="f.id"/>
+        <app-debate [debateId]="d" [forumId]="f.forumId"/>
       }
     }
 
@@ -46,5 +43,4 @@
       <app-forum-right-bar [forum]="f" [messagesCount]="messagesCount()" />
     </aside>
   }
-
 </div>
