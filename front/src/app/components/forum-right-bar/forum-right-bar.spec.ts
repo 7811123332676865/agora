@@ -19,3 +19,6 @@ describe('ForumRightBar', () => {
     expect(component).toBeTruthy();
   });
 });
+
+
+
