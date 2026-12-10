@@ -234,7 +234,7 @@ p {
   .layout {
     grid-template-columns: 1fr;
   }
-
+}
   .preview {
     position: static;
     margin-top: 0;

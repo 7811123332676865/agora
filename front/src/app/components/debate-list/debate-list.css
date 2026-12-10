@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 840px;
+  max-width: 1200px;   /* était 840px */
   margin: 0 auto;
   padding-bottom: 64px;
 }
@@ -164,24 +164,20 @@ h1 {
 }
 
 /* Panneau de droite, collant */
+.feed { display: flex; flex-direction: column; gap: 20px; }
+
+/* Panneau de droite, collant au défilement */
 .sidebar {
   position: sticky;
   top: 16px;
-  padding: 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 14px;
 }
-.sidebar section + section {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
-}
+
 .sidebar h2 {
   margin: 0 0 8px;
   font: 600 17px var(--font-heading);
   color: var(--ink);
 }
+
 .sidebar p {
   margin: 0;
   font-size: 14px;

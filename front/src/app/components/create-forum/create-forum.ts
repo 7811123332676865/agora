@@ -9,8 +9,8 @@ type forumCreate = {
   description: string;
 };
 
-const DEFAULT_PICTURE = "/pastille-societe-debats.svg";
-const DEFAULT_BANNER = "/banniere-societe-debats.svg";
+const DEFAULT_PICTURE = "/forums/default-forum-picture.svg";
+const DEFAULT_BANNER = "/forums/default-banner.svg";
 
 @Component({
   imports: [FormField, FormRoot, RouterLink],
