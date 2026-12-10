@@ -1,8 +1,8 @@
 import { Routes } from '@angular/router';
 import { CreateForum } from './components/create-forum/create-forum';
-import { DebateList } from './components/debate-list/debate-list';
 import { MainLayout } from './components/main-layout/main-layout';
 import { DebateDetails } from './components/pages/debate-details/debate-details';
+import { ForumView } from './components/forum-view/forum-view';
 
 export const routes: Routes = [
   // Pages d'authentification : plein écran, sans header ni side-navbar
@@ -30,7 +30,7 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'forum/1', pathMatch: 'full' },
       { path: 'forum/create', component: CreateForum },
-      { path: 'forum/:forumId', component: DebateList },
+      { path: 'forum/:forumId', component: ForumView },
       { path: 'forum/:forumId/:debateId', component: DebateDetails },
       {
         path: 'profile',
