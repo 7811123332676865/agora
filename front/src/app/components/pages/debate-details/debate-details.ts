@@ -36,9 +36,10 @@ export class DebateDetails {
         this.focusedPicture.set(this.debate()?.pictures[0]);
       }
     } 
-    catch (error) 
+    catch (error)
     {
-      this.debate.set(undefined);      
+      console.error(error);
+      this.debate.set(undefined);
     }
     finally
     {

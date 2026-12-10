@@ -235,10 +235,10 @@ p {
     grid-template-columns: 1fr;
   }
 }
-  .preview {
-    position: static;
-    margin-top: 0;
-  }
+
+.preview {
+  position: static;
+  margin-top: 0;
 }
 
 /* 1er <p> : image du forum, cercle de 104 px (section 7.12) */
