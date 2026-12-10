@@ -9,7 +9,7 @@ import {
 } from '../models/mergedArgument.model';
 
 const URL_302 = '/mock/comments-fusion/api/arguments-debate-302.json';
-const ERROR_MESSAGE = "L'argument n'a pas pu être chargé.";
+const ERROR_MESSAGE = "Les arguments n'ont pas pu être chargés.";
 
 const VALID: SerializedMergedArgument = {
   argumentId: '302-1',
@@ -37,7 +37,7 @@ describe('ArgumentApiService', () => {
   });
 
   it('requests the arguments of the given debate', async () => {
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     const request = httpMock.expectOne(URL_302);
     expect(request.request.method).toBe('GET');
     request.flush([]);
@@ -45,7 +45,7 @@ describe('ArgumentApiService', () => {
   });
 
   it('is loading while the request is pending, then stores the argument with a Date for mergedAt', async () => {
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     expect(service.loading()).toBe(true);
     expect(service.error()).toBeNull();
 
@@ -54,37 +54,37 @@ describe('ArgumentApiService', () => {
 
     expect(service.loading()).toBe(false);
     expect(service.error()).toBeNull();
-    const result = service.argument();
-    expect(result).not.toBeNull();
-    expect(result?.mergedAt).toBeInstanceOf(Date);
-    expect(result?.mergedAt.toISOString()).toBe(VALID.mergedAt);
-    expect(result?.argumentId).toBe(VALID.argumentId);
-    expect(result?.argumentText).toBe(VALID.argumentText);
-    expect(result?.sharedRelevanceScore).toBe(VALID.sharedRelevanceScore);
-    expect(result?.publicationIds).toEqual(VALID.publicationIds);
+    const result = service.arguments();
+    expect(result).toHaveLength(1);
+    expect(result[0].mergedAt).toBeInstanceOf(Date);
+    expect(result[0].mergedAt.toISOString()).toBe(VALID.mergedAt);
+    expect(result[0].argumentId).toBe(VALID.argumentId);
+    expect(result[0].argumentText).toBe(VALID.argumentText);
+    expect(result[0].sharedRelevanceScore).toBe(VALID.sharedRelevanceScore);
+    expect(result[0].publicationIds).toEqual(VALID.publicationIds);
   });
 
-  it('keeps the argument with the highest sharedRelevanceScore', async () => {
+  it('keeps every argument in the order received', async () => {
     const heavier: SerializedMergedArgument = {
       ...VALID,
       argumentId: '302-2',
       sharedRelevanceScore: 900,
       publicationIds: ['30202', '30204'],
     };
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     httpMock.expectOne(URL_302).flush([VALID, heavier]);
     await pending;
 
-    expect(service.argument()?.argumentId).toBe('302-2');
+    expect(service.arguments().map((argument) => argument.argumentId)).toEqual(['302-1', '302-2']);
     expect(service.error()).toBeNull();
   });
 
   it('has no argument and no error for an empty answer', async () => {
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     httpMock.expectOne(URL_302).flush([]);
     await pending;
 
-    expect(service.argument()).toBeNull();
+    expect(service.arguments()).toEqual([]);
     expect(service.error()).toBeNull();
     expect(service.loading()).toBe(false);
   });
@@ -102,36 +102,82 @@ describe('ArgumentApiService', () => {
   ];
 
   it.each(invalidBodies)('sets the error message for an invalid answer: %s', async (_label, body) => {
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     httpMock.expectOne(URL_302).flush(body);
     await pending;
 
-    expect(service.argument()).toBeNull();
+    expect(service.arguments()).toEqual([]);
     expect(service.error()).toBe(ERROR_MESSAGE);
     expect(service.loading()).toBe(false);
   });
 
   it('sets the error message when the request fails with 404', async () => {
-    const pending = service.getArgument(302);
+    const pending = service.getArguments('302');
     httpMock.expectOne(URL_302).flush('Not found', { status: 404, statusText: 'Not Found' });
     await pending;
 
-    expect(service.argument()).toBeNull();
+    expect(service.arguments()).toEqual([]);
     expect(service.error()).toBe(ERROR_MESSAGE);
     expect(service.loading()).toBe(false);
   });
 
-  it('clears the previous argument when a new request fails', async () => {
-    const first = service.getArgument(302);
+  it('does not set loading again when refreshing a debate already displayed', async () => {
+    const first = service.getArguments('302');
     httpMock.expectOne(URL_302).flush([VALID]);
     await first;
-    expect(service.argument()).not.toBeNull();
 
-    const second = service.getArgument(302);
+    const refresh = service.getArguments('302');
+    expect(service.loading()).toBe(false);
+    httpMock.expectOne(URL_302).flush([VALID]);
+    await refresh;
+
+    expect(service.loading()).toBe(false);
+    expect(service.arguments()).toHaveLength(1);
+  });
+
+  it('keeps the displayed arguments and sets the error when a refresh fails', async () => {
+    const first = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush([VALID]);
+    await first;
+
+    const refresh = service.getArguments('302');
     httpMock.expectOne(URL_302).flush('Server error', { status: 500, statusText: 'Internal Server Error' });
-    await second;
+    await refresh;
 
-    expect(service.argument()).toBeNull();
+    expect(service.arguments()).toHaveLength(1);
+    expect(service.arguments()[0].argumentId).toBe(VALID.argumentId);
+    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(service.loading()).toBe(false);
+  });
+
+  it('clears the error once a later refresh succeeds', async () => {
+    const failed = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush('Server error', { status: 500, statusText: 'Internal Server Error' });
+    await failed;
+    expect(service.error()).toBe(ERROR_MESSAGE);
+
+    const retry = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush([VALID]);
+    await retry;
+
+    expect(service.error()).toBeNull();
+    expect(service.arguments()).toHaveLength(1);
+  });
+
+  it('drops the previous debate arguments when another debate fails to load', async () => {
+    const first = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush([VALID]);
+    await first;
+
+    const other = service.getArguments('303');
+    expect(service.arguments()).toEqual([]);
+    expect(service.loading()).toBe(true);
+    httpMock
+      .expectOne('/mock/comments-fusion/api/arguments-debate-303.json')
+      .flush('Not found', { status: 404, statusText: 'Not Found' });
+    await other;
+
+    expect(service.arguments()).toEqual([]);
     expect(service.error()).toBe(ERROR_MESSAGE);
   });
 });

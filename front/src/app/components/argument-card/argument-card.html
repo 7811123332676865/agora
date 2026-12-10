@@ -1,1 +1,37 @@
-<p>argument works!</p>
+<article class="argument" [attr.aria-label]="'Argument : fusion de ' + mergedCount() + ' commentaires'">
+  <header class="head">
+    <span class="label"><span aria-hidden="true">✦</span> Argument</span>
+    <span class="badge">Fusion de {{ mergedCount() }} commentaires</span>
+  </header>
+  <p class="text">{{ argument().argumentText }}</p>
+  <div class="footer">
+    <div class="votes">
+      <button type="button" aria-label="Voter pour">▲</button>
+      <button type="button" aria-label="Voter contre">▼</button>
+      <span class="score">{{ argument().sharedRelevanceScore }}</span>
+    </div>
+    <button type="button" class="more" aria-label="Plus d'actions">···</button>
+    <button type="button" class="reply">Répondre</button>
+  </div>
+</article>
+@if (mergedComments().length > 0) {
+  <button
+    type="button"
+    class="merged-toggle"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="'merged-' + argument().argumentId"
+    (click)="toggle()"
+  >
+    {{ expanded() ? 'Masquer' : 'Voir' }} les {{ mergedComments().length }} commentaires fusionnés
+  </button>
+  @if (expanded()) {
+    <ul class="merged" [id]="'merged-' + argument().argumentId">
+      @for (comment of mergedComments(); track comment.publicationId) {
+        <li class="merged-comment">
+          <p>{{ comment.text }}</p>
+          <span class="merged-score" [attr.aria-label]="'Score ' + comment.relevanceScore">{{ comment.relevanceScore }}</span>
+        </li>
+      }
+    </ul>
+  }
+}

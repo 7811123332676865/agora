@@ -2,10 +2,9 @@ import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { isMergedArgumentList, MergedArgument, toMergedArgument } from '../models/mergedArgument.model';
-import { pickHeaviestArgument } from '../utils/pick-heaviest-argument';
 
 /** Mock local (réponses simulées du back, ignorées par Git) en attendant l'API : `${API_URL}/debates/${debateId}/arguments`. */
-function argumentsUrl(debateId: number): string {
+function argumentsUrl(debateId: string): string {
   return `/mock/comments-fusion/api/arguments-debate-${debateId}.json`;
 }
 
@@ -13,22 +12,34 @@ function argumentsUrl(debateId: number): string {
 export class ArgumentApiService {
   private readonly http = inject(HttpClient);
 
-  readonly argument = signal<MergedArgument | null>(null);
+  readonly arguments = signal<MergedArgument[]>([]);
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
 
-  async getArgument(debateId: number): Promise<void> {
-    this.loading.set(true);
+  /** Débat dont les arguments sont actuellement en mémoire. */
+  private loadedDebateId: string | null = null;
+
+  /**
+   * Le back renvoie au plus un argument par fil de commentaires. Appelée périodiquement :
+   * - loading n'est vrai que tant qu'il n'y a rien à afficher (pas de clignotement aux rafraîchissements) ;
+   * - en cas d'échec, les arguments déjà affichés pour ce débat sont gardés ; seule l'erreur est signalée.
+   */
+  async getArguments(debateId: string): Promise<void> {
+    if (debateId !== this.loadedDebateId) {
+      // Autre débat : on ne garde jamais les arguments du précédent.
+      this.loadedDebateId = debateId;
+      this.arguments.set([]);
+    }
+    this.loading.set(this.arguments().length === 0);
     this.error.set(null);
     try {
       const body = await firstValueFrom(this.http.get<unknown>(argumentsUrl(debateId)));
       if (!isMergedArgumentList(body)) {
         throw new Error('Réponse invalide : liste d\'arguments fusionnés attendue.');
       }
-      this.argument.set(pickHeaviestArgument(body.map(toMergedArgument)));
+      this.arguments.set(body.map(toMergedArgument));
     } catch {
-      this.argument.set(null);
-      this.error.set("L'argument n'a pas pu être chargé.");
+      this.error.set("Les arguments n'ont pas pu être chargés.");
     } finally {
       this.loading.set(false);
     }

@@ -1,20 +1,55 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { Comment } from "../../models/comment.model";
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { CommentApiService } from '../../services/comment-api.service';
 import { CommentNode } from '../../models/commentNode.model';
+import { ArgumentApiService } from '../../services/argument-api.service';
+import { ArgumentCard } from '../argument-card/argument-card';
+import { MergedArgument } from '../../models/mergedArgument.model';
+
+type ArgumentWithComments = { argument: MergedArgument, comments: Comment[] };
+
+/** Intervalle de relecture des arguments : la fusion des commentaires tourne périodiquement côté back. */
+export const ARGUMENTS_REFRESH_MS = 5 * 60 * 1000;
+
 
 @Component({
-  imports: [ CommentNodeComponent],
+  imports: [ CommentNodeComponent, ArgumentCard],
   selector: 'app-comment-thread',
   styleUrl: './comment-thread.css',
   templateUrl: './comment-thread.html',
 })
 export class CommentThread {
   private readonly commentApi = inject(CommentApiService);
+  private readonly argumentApi = inject(ArgumentApiService);
   commentThread = input.required<Comment['publicationId'][]>();
   debateId = input.required<string>();
   comments = signal<Comment[]>([]);
+  readonly arguments = this.argumentApi.arguments;
+
+  readonly argumentsWithComments = computed<ArgumentWithComments[]>(() => {
+    const byId = new Map<Comment['publicationId'], Comment>();
+    for (const comment of this.comments()) {
+      byId.set(comment.publicationId, comment);
+    }
+    return this.arguments().map((argument) => ({
+      argument,
+      comments: argument.publicationIds
+        .map((id) => byId.get(id))
+        .filter((c): c is Comment => c !== undefined),
+    }));
+  });
+
+  constructor() {
+    // Charge les arguments du débat tout de suite, puis toutes les ARGUMENTS_REFRESH_MS.
+    // onCleanup arrête la minuterie quand le composant disparaît ou quand debateId change.
+    effect((onCleanup) => {
+      const debateId = this.debateId();
+      void this.argumentApi.getArguments(debateId);
+      const timerId = setInterval(() => void this.argumentApi.getArguments(debateId), ARGUMENTS_REFRESH_MS);
+      onCleanup(() => clearInterval(timerId));
+    });
+  }
 
   loading = signal(true);
 

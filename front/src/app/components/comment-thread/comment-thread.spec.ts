@@ -1,22 +1,131 @@
+import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CommentThread } from './comment-thread';
+import { ARGUMENTS_REFRESH_MS, CommentThread } from './comment-thread';
+import { ArgumentApiService } from '../../services/argument-api.service';
+import { CommentApiService } from '../../services/comment-api.service';
+import { MergedArgument } from '../../models/mergedArgument.model';
+import { Comment } from '../../models/comment.model';
+
+function makeComment(id: string): Comment {
+  return {
+    publicationId: id,
+    text: 'Texte ' + id,
+    relevanceScore: 1,
+    parentId: '302',
+    createdAt: new Date('2026-12-08T09:00:00.000Z'),
+    updatedAt: new Date('2026-12-08T09:00:00.000Z'),
+    deletedAt: undefined,
+    createdBy: 'u1',
+  };
+}
+
+const ARGUMENT: MergedArgument = {
+  argumentId: '302-1',
+  argumentText: "Rendre le vote obligatoire ne réglerait pas le désintérêt politique.",
+  mergedAt: new Date('2026-12-08T10:00:00.000Z'),
+  sharedRelevanceScore: 584,
+  publicationIds: ['30201', '30203', '30206'],
+};
 
 describe('CommentThread', () => {
   let component: CommentThread;
   let fixture: ComponentFixture<CommentThread>;
+  // Faux service : on espionne getArguments et on pilote le signal arguments à la main.
+  const fakeArgumentApi = {
+    arguments: signal<MergedArgument[]>([]),
+    getArguments: vi.fn<(debateId: string) => Promise<void>>(),
+  };
 
   beforeEach(async () => {
+    // Seules les minuteries périodiques sont simulées : Angular garde ses propres setTimeout.
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    fakeArgumentApi.arguments.set([]);
+    fakeArgumentApi.getArguments.mockReset();
+    fakeArgumentApi.getArguments.mockResolvedValue(undefined);
+
     await TestBed.configureTestingModule({
-      imports: [CommentThread]
-    })
-      .compileComponents();
+      imports: [CommentThread],
+      providers: [
+        { provide: ArgumentApiService, useValue: fakeArgumentApi },
+        { provide: CommentApiService, useValue: { getById: vi.fn() } },
+      ],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CommentThread);
     component = fixture.componentInstance;
+    // Les inputs requis doivent être fournis avant le premier rendu (sinon NG0950).
+    fixture.componentRef.setInput('commentThread', []);
+    fixture.componentRef.setInput('debateId', '302');
     await fixture.whenStable();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('loads the arguments of the debate as soon as it is displayed', () => {
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(1);
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledWith('302');
+  });
+
+  it('reloads the arguments every ARGUMENTS_REFRESH_MS', () => {
+    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS - 1);
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(1);
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(2);
+
+    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(3);
+    expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('302');
+  });
+
+  it('stops reloading once the component is destroyed', () => {
+    fixture.destroy();
+    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS * 3);
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(1);
+  });
+
+  it('restarts the timer with the new id when debateId changes', async () => {
+    fixture.componentRef.setInput('debateId', '303');
+    await fixture.whenStable();
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(2);
+    expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('303');
+
+    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
+    // Une seule minuterie active : celle de l'ancien débat a été arrêtée.
+    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(3);
+    expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('303');
+  });
+
+  it('displays one argument card per argument of the signal', async () => {
+    const host: HTMLElement = fixture.nativeElement;
+    expect(host.querySelectorAll('app-argument-card')).toHaveLength(0);
+
+    fakeArgumentApi.arguments.set([ARGUMENT, { ...ARGUMENT, argumentId: '302-2' }]);
+    await fixture.whenStable();
+    expect(host.querySelectorAll('app-argument-card')).toHaveLength(2);
+
+    fakeArgumentApi.arguments.set([]);
+    await fixture.whenStable();
+    expect(host.querySelectorAll('app-argument-card')).toHaveLength(0);
+  });
+
+  it('associates each argument with its loaded comments, ignoring unknown ids', async () => {
+    component.comments.set([makeComment('30201'), makeComment('30203'), makeComment('99999')]);
+    fakeArgumentApi.arguments.set([{ ...ARGUMENT, publicationIds: ['30203', 'inconnu', '30201'] }]);
+    await fixture.whenStable();
+
+    const result = component.argumentsWithComments();
+    expect(result).toHaveLength(1);
+    expect(result[0].comments.map((c) => c.publicationId)).toEqual(['30203', '30201']);
+
+    expect(fixture.nativeElement.querySelector('app-argument-card')?.textContent).toContain(
+      'Voir les 2 commentaires fusionnés',
+    );
   });
 });
