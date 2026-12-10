@@ -12,3 +12,6 @@ export class ForumRightBar {
   readonly forum = input.required<Forum>();
   readonly messagesCount = input.required<number>();
 }
+
+
+
