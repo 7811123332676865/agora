@@ -1,4 +1,4 @@
-import { DebateSummary, Stance, SummaryArgument } from '../models/debate-summary';
+import { DebateSummaryModel, Stance, SummaryArgument } from '../models/debateSummary.model';
 
 const SUMMARY_HEADING = '## Synthèse du débat';
 const GENERATED_PREFIX = '**Générée le :** ';
@@ -61,7 +61,7 @@ function isValidIsoDate(value: string): boolean {
  * Chaque section est facultative (au moins une est requise) ; la section neutre l'est donc aussi.
  * Retourne null si le format n'est pas respecté : l'appelant affiche alors le Markdown brut.
  */
-export function parseDebateSummary(markdown: string): DebateSummary | null {
+export function parseDebateSummary(markdown: string): DebateSummaryModel | null {
   const lines = markdown.replace(/\r\n/g, '\n').trim().split('\n').map((line) => line.trimEnd());
 
   if (lines[0] !== SUMMARY_HEADING) {

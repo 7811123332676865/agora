@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
-import { SummaryService } from '../../services/summary.service';
+import { SummaryApiService } from '../../services/summary-api.service';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 import { Debate } from '../../models/debate.model';
@@ -28,7 +28,7 @@ export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n
 })
 export class SummaryCard {
   readonly debateId = input.required<Debate['publicationId']>();
-  private readonly summaryService = inject(SummaryService);
+  private readonly summaryService = inject(SummaryApiService);
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
   readonly error = this.summaryService.error;

@@ -78,7 +78,7 @@ describe('SummaryCard', () => {
 
     httpMock = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SummaryCard);
-    fixture.componentRef.setInput('debateId', 1);
+    fixture.componentRef.setInput('debateId', '1');
     fixture.detectChanges();
     element = fixture.nativeElement;
   });

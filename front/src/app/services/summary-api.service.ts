@@ -1,8 +1,8 @@
 import { inject, Service, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { isSummary, Summary } from '../models/debate-summary';
 import { Debate } from '../models/debate.model';
+import { isSummary, Summary } from '../models/debateSummary.model';
 
 /** Mock local (réponses IA du jeu de test, ignorées par Git) en attendant l'API : `${API_URL}/${debateId}/summary`. */
 function summaryUrl(debateId: Debate['publicationId']): string {
@@ -10,7 +10,7 @@ function summaryUrl(debateId: Debate['publicationId']): string {
 }
 
 @Service()
-export class SummaryService {
+export class SummaryApiService {
   private readonly http = inject(HttpClient);
 
   readonly summary = signal<Summary | null>(null);

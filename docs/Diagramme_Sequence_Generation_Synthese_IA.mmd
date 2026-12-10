@@ -18,7 +18,7 @@ sequenceDiagram
     box rgb(237, 235, 252) Serveur Spring Boot
         participant PSVC as PostService
         participant TIMER as SummaryScheduler<br/>(un timer par fil)
-        participant SVC as SummaryService
+        participant SVC as SummaryApiService
         participant REPO as Repositories<br/>(Thread, Post, Summary)
         participant DB as MySQL
     end
