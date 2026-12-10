@@ -27,7 +27,7 @@
 </div>
 
 @if(forum(); as f){
-    @for(d of f.debatesIds; track debateIds){
+    @for(d of f.debates; track $index){
         <app-debate [debateId]="d" [forumId]="f.id"/>
     }
 }

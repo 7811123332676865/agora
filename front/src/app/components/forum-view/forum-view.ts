@@ -23,7 +23,7 @@ export class ForumView implements OnInit {
   readonly topicForum = computed(() => this.forum()?.title);
   readonly describeForum = computed(() => this.forum()?.description);
 
-  readonly debateIds = computed(() => this.forum()?.debatesIds ?? []);
+  readonly debateIds = computed(() => this.forum()?.debates ?? []);
 
   newTopic = signal<string>("");
   formNewTopic = form(this.newTopic);
