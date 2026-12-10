@@ -29,7 +29,7 @@
                         </div>
                     }
                 }
-                <!-- <app-debate-summary [debateId]="debate().publicationId"/> -->
+                @if(d.publicationId){<app-summary-card [debateId]="d.publicationId"/>}
             }
         </div>
         <section id="forum-info-container">

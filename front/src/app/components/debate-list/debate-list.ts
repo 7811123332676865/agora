@@ -8,7 +8,6 @@ import { Router } from '@angular/router';
 import { DebateApiService } from '../../services/debate-api.service';
 import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
 
-
 @Component({
   imports: [DebateCard, FormField, RouterLink, ForumRightBar],
   selector: 'app-debate-list',
@@ -16,7 +15,6 @@ import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
   templateUrl: './debate-list.html',
 })
 export class DebateList implements OnInit {
-
   apiForum = inject(ForumApiService);
   apiDebate = inject(DebateApiService);
   readonly forumId = input.required<string>();
@@ -29,7 +27,7 @@ export class DebateList implements OnInit {
 
   readonly debateIds = computed(() => this.forum()?.debates ?? []);
 
-  newTopic = signal<string>("");
+  newTopic = signal<string>('');
   formNewTopic = form(this.newTopic);
 
   
@@ -49,6 +47,4 @@ async ngOnInit(): Promise<void> {
       console.error(error);
     }
   }
-
-
 }

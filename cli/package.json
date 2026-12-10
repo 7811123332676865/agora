@@ -1,0 +1,19 @@
+{
+  "name": "agora-cli",
+  "version": "1.0.0",
+  "description": "🦉 ag — le CLI Git interactif de l'équipe Agora",
+  "type": "module",
+  "bin": {
+    "ag": "bin/ag.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "private": true,
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@clack/core": "^1.6.0",
+    "@clack/prompts": "^1.9.0",
+    "picocolors": "^1.1.1"
+  }
+}

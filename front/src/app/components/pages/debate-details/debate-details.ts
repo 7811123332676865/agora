@@ -5,9 +5,10 @@ import { DebateApiService } from '../../../services/debate-api.service';
 import { UserApiService } from '../../../services/user-api.service';
 import { User } from '../../../models/user.model';
 import { Picture } from '../../../models/picture.model';
+import { SummaryCard } from '../../summary-card/summary-card';
 
 @Component({
-  imports: [CommentThread],
+  imports: [CommentThread, SummaryCard],
   selector: 'app-debate-details',
   styleUrl: './debate-details.css',
   templateUrl: './debate-details.html',

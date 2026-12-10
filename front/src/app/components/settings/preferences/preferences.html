@@ -1,0 +1,94 @@
+<form
+  class="flex flex-col gap-[22px] rounded-[14px] border border-line bg-surface p-5 lg:px-7 lg:py-[26px]"
+  aria-labelledby="preferences-title"
+  (submit)="$event.preventDefault()"
+>
+  <h2 id="preferences-title" class="font-display text-[22px] font-semibold tracking-[0.03em]">
+    Préférences de profil
+  </h2>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-5">
+    <div class="flex min-w-0 flex-col gap-1.5 col-span-full">
+      <label for="bio" class="text-sm font-semibold">Biographie</label>
+      <textarea
+        class="min-h-27 w-full resize-y rounded-[10px] border border-ctl bg-surface px-3.5 py-3 text-base text-ink hover:border-accent focus:border-accent"
+        id="bio"
+        rows="4"
+        maxlength="200"
+        aria-describedby="bio-count"
+        [value]="user().bio"
+        (input)="bioLength.set(bio.value.length)"
+        #bio
+      ></textarea>
+      <small class="text-[13px] text-mute" id="bio-count">{{ bioLength() }} / 200 caractères</small>
+    </div>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="country" class="text-sm font-semibold">Pays</label>
+      <select
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="country"
+        autocomplete="country-name"
+      >
+        @for (country of countries; track country) {
+          <option [value]="country" [selected]="user().country === country">{{ country }}</option>
+        }
+      </select>
+    </div>
+    <div class="flex min-w-0 flex-col gap-1.5">
+      <label for="language" class="text-sm font-semibold">Langue de l'interface</label>
+      <select
+        class="h-[46px] w-full rounded-[10px] border border-ctl bg-surface px-3.5 text-base text-ink hover:border-accent focus:border-accent"
+        id="language"
+      >
+        @for (language of languages; track language.id) {
+          <option [value]="language.id" [selected]="settings().language === language.id">
+            {{ language.label }}
+          </option>
+        }
+      </select>
+    </div>
+    <fieldset class="flex min-w-0 flex-col gap-1.5">
+      <legend class="text-sm font-semibold">Thème</legend>
+      <label class="flex min-h-11 items-center gap-2.5 text-[15px]"
+        ><input
+          class="size-5 flex-none accent-accent"
+          type="radio"
+          name="theme"
+          value="light"
+          [checked]="settings().theme === 'light'"
+        />Clair</label
+      >
+      <label class="flex min-h-11 items-center gap-2.5 text-[15px]"
+        ><input
+          class="size-5 flex-none accent-accent"
+          type="radio"
+          name="theme"
+          value="dark"
+          [checked]="settings().theme === 'dark'"
+        />Sombre</label
+      >
+      <label class="flex min-h-11 items-center gap-2.5 text-[15px]"
+        ><input
+          class="size-5 flex-none accent-accent"
+          type="radio"
+          name="theme"
+          value="system"
+          [checked]="settings().theme === 'system'"
+        />Selon mon appareil</label
+      >
+    </fieldset>
+  </div>
+
+  <div class="flex flex-wrap gap-x-3 gap-y-2.5">
+    <button
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+      type="submit"
+    >
+      Enregistrer les modifications
+    </button>
+    <a
+      class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      routerLink="/profile"
+      >Annuler</a
+    >
+  </div>
+</form>

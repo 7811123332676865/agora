@@ -4,12 +4,10 @@ import { Forum } from '../../models/forum.model';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-
-
 type forumCreate = {
   title: string;
   description: string;
-}
+};
 
 const DEFAULT_PICTURE = "/forums/default-forum-picture.svg";
 const DEFAULT_BANNER = "/forums/default-banner.svg";
@@ -20,31 +18,18 @@ const DEFAULT_BANNER = "/forums/default-banner.svg";
   styleUrl: './create-forum.css',
   templateUrl: './create-forum.html',
 })
-
 export class CreateForum {
+  forum = signal<forumCreate>({ title: '', description: '' });
 
-  forum = signal<forumCreate>({ title: "", description: "" });
-
-  forumForm = form(
-    this.forum,
-    (path) => {
-      required(path.title, { message: 'Le titre est obligatoire.' });
-      minLength(path.title, 5, { message: '5 caractères au moins.' });
-      required(path.description, { message: 'La description est obligatoire.' });
-      minLength(path.description, 15, { message: '15 caractères au moins.' });
-    },
-  )
+  forumForm = form(this.forum, (path) => {
+    required(path.title, { message: 'Le titre est obligatoire.' });
+    minLength(path.title, 5, { message: '5 caractères au moins.' });
+    required(path.description, { message: 'La description est obligatoire.' });
+    minLength(path.description, 15, { message: '15 caractères au moins.' });
+  });
 
   forumPicture = signal<string | undefined>(undefined);
   forumBanner = signal<string | undefined>(undefined);
-
-  // Image choisie par l'utilisateur, sinon image par défaut
-  previewPicture = computed(() => this.forumPicture() ?? DEFAULT_PICTURE);
-  previewBanner = computed(() => this.forumBanner() ?? DEFAULT_BANNER);
-
-  // Texte saisi sans les espaces autour ; chaîne vide si rien n'est saisi
-  previewName = computed(() => this.forum().title.trim());
-  previewDescription = computed(() => this.forum().description.trim());
 
   chooseImage(event: Event): void {
     if (!(event.target instanceof HTMLInputElement)) {
@@ -91,5 +76,4 @@ export class CreateForum {
 
     this.forumBanner.set(URL.createObjectURL(fichier));
   }
-
 }
