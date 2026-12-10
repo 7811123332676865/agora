@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
 import { FormField, form } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 
-
 @Component({
   imports: [DebateCard, FormField, RouterLink],
   selector: 'app-debate-list',
@@ -14,7 +13,6 @@ import { Router } from '@angular/router';
   templateUrl: './debate-list.html',
 })
 export class DebateList implements OnInit {
-
   apiForum = inject(ForumApiService);
   readonly forumId = input.required<string>();
 
@@ -25,7 +23,7 @@ export class DebateList implements OnInit {
 
   readonly debateIds = computed(() => this.forum()?.debatesIds ?? []);
 
-  newTopic = signal<string>("");
+  newTopic = signal<string>('');
   formNewTopic = form(this.newTopic);
 
   async ngOnInit(): Promise<void> {
@@ -36,6 +34,4 @@ export class DebateList implements OnInit {
       console.error(error);
     }
   }
-
-
 }

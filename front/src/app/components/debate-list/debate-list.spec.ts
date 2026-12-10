@@ -7,9 +7,8 @@ describe('DebateList', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DebateList]
-    })
-      .compileComponents();
+      imports: [DebateList],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(DebateList);
     component = fixture.componentInstance;
