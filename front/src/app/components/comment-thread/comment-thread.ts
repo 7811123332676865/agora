@@ -9,6 +9,11 @@ import { MergedArgument } from '../../models/mergedArgument.model';
 
 type ArgumentWithComments = { argument: MergedArgument, comments: Comment[] };
 
+/** Une colonne du fil : soit un argument fusionné (avec les réponses à ses commentaires), soit un commentaire racine. */
+type Thread =
+  | { kind: 'argument', key: string, item: ArgumentWithComments, replies: CommentNode[] }
+  | { kind: 'comment', key: string, node: CommentNode };
+
 /** Intervalle de relecture des arguments : la fusion des commentaires tourne périodiquement côté back. */
 export const ARGUMENTS_REFRESH_MS = 5 * 60 * 1000;
 
@@ -38,6 +43,41 @@ export class CommentThread {
         .map((id) => byId.get(id))
         .filter((c): c is Comment => c !== undefined),
     }));
+  });
+
+  readonly threads = computed<Thread[]>(() => {
+    const tree = this.commentTree();
+    const roots = tree.filter((node) => node.depth === 0);
+
+    // Index des nœuds par id, pour retrouver les réponses d'un commentaire fusionné.
+    const nodeById = new Map<Comment['publicationId'], CommentNode>();
+    for (const node of tree) {
+      nodeById.set(node.comment.publicationId, node);
+    }
+
+    // Commentaire chargé -> argument qui l'a fusionné.
+    const argumentByCommentId = new Map<Comment['publicationId'], ArgumentWithComments>();
+    for (const item of this.argumentsWithComments()) {
+      for (const comment of item.comments) {
+        argumentByCommentId.set(comment.publicationId, item);
+      }
+    }
+
+    const threads: Thread[] = [];
+    const emitted = new Set<ArgumentWithComments>();
+    for (const root of roots) {
+      const item = argumentByCommentId.get(root.comment.publicationId);
+      if (!item) {
+        threads.push({ kind: 'comment', key: root.comment.publicationId, node: root });
+        continue;
+      }
+      // L'argument prend la place de la première racine fusionnée ; les suivantes sont sautées.
+      if (emitted.has(item)) continue;
+      emitted.add(item);
+      const replies = item.comments.flatMap((c) => nodeById.get(c.publicationId)?.children ?? []);
+      threads.push({ kind: 'argument', key: item.argument.argumentId, item, replies });
+    }
+    return threads;
   });
 
   constructor() {

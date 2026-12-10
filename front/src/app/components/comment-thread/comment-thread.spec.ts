@@ -6,12 +6,12 @@ import { CommentApiService } from '../../services/comment-api.service';
 import { MergedArgument } from '../../models/mergedArgument.model';
 import { Comment } from '../../models/comment.model';
 
-function makeComment(id: string): Comment {
+function makeComment(id: string, parentId = '302'): Comment {
   return {
     publicationId: id,
     text: 'Texte ' + id,
     relevanceScore: 1,
-    parentId: '302',
+    parentId,
     createdAt: new Date('2026-12-08T09:00:00.000Z'),
     updatedAt: new Date('2026-12-08T09:00:00.000Z'),
     deletedAt: undefined,
@@ -106,7 +106,9 @@ describe('CommentThread', () => {
     const host: HTMLElement = fixture.nativeElement;
     expect(host.querySelectorAll('app-argument-card')).toHaveLength(0);
 
-    fakeArgumentApi.arguments.set([ARGUMENT, { ...ARGUMENT, argumentId: '302-2' }]);
+    // Une carte n'apparaît que si au moins un de ses commentaires est chargé.
+    component.comments.set([makeComment('30201'), makeComment('40201')]);
+    fakeArgumentApi.arguments.set([ARGUMENT, { ...ARGUMENT, argumentId: '302-2', publicationIds: ['40201'] }]);
     await fixture.whenStable();
     expect(host.querySelectorAll('app-argument-card')).toHaveLength(2);
 
@@ -127,5 +129,63 @@ describe('CommentThread', () => {
     expect(fixture.nativeElement.querySelector('app-argument-card')?.textContent).toContain(
       'Voir les 2 commentaires fusionnés',
     );
+  });
+
+  describe('threads', () => {
+    const A = makeComment('A');
+    const B = makeComment('B');
+    const C = makeComment('C');
+
+    function mergeOf(...ids: string[]): MergedArgument {
+      return { ...ARGUMENT, publicationIds: ids };
+    }
+
+    it('returns one comment entry per root, in order, when there is no argument', () => {
+      component.comments.set([A, B, C]);
+      expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'comment', 'comment']);
+      expect(component.threads().map((t) => t.key)).toEqual(['A', 'B', 'C']);
+    });
+
+    it('puts the argument in place of the first merged root (B + C)', () => {
+      component.comments.set([A, B, C]);
+      fakeArgumentApi.arguments.set([mergeOf('B', 'C')]);
+      expect(component.threads().map((t) => t.key)).toEqual(['A', '302-1']);
+      expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'argument']);
+    });
+
+    it('puts the argument in place of the first merged root (A + C)', () => {
+      component.comments.set([A, B, C]);
+      fakeArgumentApi.arguments.set([mergeOf('A', 'C')]);
+      expect(component.threads().map((t) => t.key)).toEqual(['302-1', 'B']);
+      expect(component.threads().map((t) => t.kind)).toEqual(['argument', 'comment']);
+    });
+
+    it('gathers the replies of the merged comments under the argument', () => {
+      const R1 = makeComment('R1', 'B');
+      const R2 = makeComment('R2', 'C');
+      component.comments.set([A, B, C, R1, R2]);
+      fakeArgumentApi.arguments.set([mergeOf('B', 'C')]);
+
+      const argumentThread = component.threads().find((t) => t.kind === 'argument');
+      expect(argumentThread?.kind === 'argument' ? argumentThread.replies.map((r) => r.comment.publicationId) : []).toEqual(['R1', 'R2']);
+    });
+
+    it('ignores an argument whose comments are not loaded', () => {
+      component.comments.set([A, B]);
+      fakeArgumentApi.arguments.set([mergeOf('X', 'Y')]);
+      expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'comment']);
+      expect(component.threads().map((t) => t.key)).toEqual(['A', 'B']);
+    });
+
+    it('renders the argument as one column and no longer renders merged roots as columns', async () => {
+      component.comments.set([A, B, C]);
+      fakeArgumentApi.arguments.set([mergeOf('B', 'C')]);
+      await fixture.whenStable();
+
+      const host: HTMLElement = fixture.nativeElement;
+      expect(host.querySelectorAll('.argument-thread')).toHaveLength(1);
+      expect(host.querySelectorAll('app-argument-card')).toHaveLength(1);
+      expect(host.querySelectorAll('section > app-comment-node')).toHaveLength(1);
+    });
   });
 });
