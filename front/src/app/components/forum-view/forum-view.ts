@@ -3,12 +3,13 @@ import { ForumApiService } from '../../services/forum-api.service';
 import { Forum } from '../../models/forum.model';
 import { RouterLink } from '@angular/router';
 import { FormField, form } from '@angular/forms/signals';
-import { Router } from '@angular/router';
+import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
 import { DebateCard } from '../debate/debate';
+import { DebateApiService } from '../../services/debate-api.service';
 
 
 @Component({
-  imports: [DebateCard, FormField, RouterLink],
+  imports: [DebateCard, FormField, RouterLink, ForumRightBar],
   selector: 'app-forum-view',
   styleUrl: './forum-view.css',
   templateUrl: './forum-view.html',
@@ -16,14 +17,14 @@ import { DebateCard } from '../debate/debate';
 export class ForumView implements OnInit {
 
   apiForum = inject(ForumApiService);
+  apiDebate = inject(DebateApiService);
   readonly forumId = input.required<string>();
 
   readonly forum = signal<Forum | undefined>(undefined);
+  readonly messagesCount = signal(0);
 
   readonly topicForum = computed(() => this.forum()?.title);
   readonly describeForum = computed(() => this.forum()?.description);
-
-  readonly debateIds = computed(() => this.forum()?.debatesIds ?? []);
 
   newTopic = signal<string>("");
   formNewTopic = form(this.newTopic);
@@ -32,10 +33,13 @@ export class ForumView implements OnInit {
     try {
       const forum = await this.apiForum.getById(this.forumId());
       this.forum.set(forum);
+
+      const debates = await this.apiDebate.getByIds(forum.debates);
+      this.messagesCount.set(
+        debates.reduce((total, debate) => total + debate.comments.length, 0)
+      );
     } catch (error: unknown) {
       console.error(error);
     }
   }
-
-
 }
