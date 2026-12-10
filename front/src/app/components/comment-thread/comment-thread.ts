@@ -3,7 +3,7 @@ import { Comment } from "../../models/comment.model";
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { CommentApiService } from '../../services/comment-api.service';
 import { CommentNode } from '../../models/commentNode.model';
-  
+
 @Component({
   imports: [ CommentNodeComponent],
   selector: 'app-comment-thread',
@@ -26,15 +26,15 @@ export class CommentThread {
         const newNode : CommentNode = { comment: c, children: [], depth: undefined};
         if(c.parentId === this.debateId()) newNode.depth = 0;
         tree.push( newNode);
-      };
+      }
 
       for(let c of this.comments())
       {
-        const currentNode = tree.find((value) => value.comment.publicationId === c.publicationId); 
+        const currentNode = tree.find((value) => value.comment.publicationId === c.publicationId);
         const parentNode = tree.find((value) => value.comment.publicationId === c.parentId);
         if(currentNode)
         {
-          if(parentNode) 
+          if(parentNode)
           {
             // currentNode.depth = parentNode.depth +1;
             parentNode.children.push(currentNode);
@@ -58,10 +58,10 @@ export class CommentThread {
       }
       console.log(this.commentTree());
     } catch (error) {
-      
+      console.error(error);
     } finally
     {
 
-    };
+    }
   }
 }

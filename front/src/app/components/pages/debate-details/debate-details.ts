@@ -37,8 +37,11 @@ export class DebateDetails {
       }
     } 
     catch (error) 
+    }
+    catch (error)
     {
-      this.debate.set(undefined);      
+      console.error(error);
+      this.debate.set(undefined);
     }
     finally
     {
