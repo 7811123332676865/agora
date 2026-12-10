@@ -17,12 +17,12 @@ export class Comment {
 
   async ngOnInit() : Promise<void>
   {
-    try 
+    try
     {
       this.user.set(await this.userApi.getById( this.comment().createdBy) );
-    } catch (error) 
+    } catch (error)
     {
-      
+      console.error(error);
     } finally
     {
 

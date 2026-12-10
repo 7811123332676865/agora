@@ -1,8 +1,9 @@
 import { Comment } from "./comment.model";
 import { Picture } from "./picture.model";
 import { User } from "./user.model";
+import {Forum} from './forum.model';
 
-export type Debate = 
+export type Debate =
 {
     publicationId: string,
     topic: string,
@@ -11,7 +12,7 @@ export type Debate =
     summaryTimer: Date | undefined,
     shareCount: number,
     closedAt: Date | undefined,
-    forumId: string,   //Forum['forumId'] TODO
+    forumId: Forum['forumId'],
     comments: Comment['publicationId'][],
     pictures: Picture[], //Picture['pictureId'][], TODO
     createdAt: Date,
