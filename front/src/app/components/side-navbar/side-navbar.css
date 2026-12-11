@@ -35,7 +35,8 @@ svg
     stroke-linejoin: round;
 }
 
-button
+button,
+a
 {
     display: flex;
     align-items: center;
@@ -44,9 +45,13 @@ button
     border-radius: 6px;
     text-align: left;
     font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-button:hover
+button:hover,
+a:hover
 {
     background-color: var(--card);
 }
