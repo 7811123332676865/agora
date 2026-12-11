@@ -10,6 +10,8 @@ const DATE_FIELDS = [
     'registeredAt',
     'emailVerifiedAt',
     'lastLoginAt',
+    'earnedAt',
+    'followedAt',
 ] as const;
 
 // Même forme qu'un model, mais avec des chaînes à la place des Date

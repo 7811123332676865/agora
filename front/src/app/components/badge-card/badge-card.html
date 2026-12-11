@@ -11,27 +11,27 @@
         </span>
       }
       @case ('legendary') {
-        <span class="rounded-full bg-sand2 px-2 py-0.5 text-xs font-bold text-[#86651f] uppercase">
+        <span class="rounded-full bg-ocher/20 px-2 py-0.5 text-xs font-bold text-accent uppercase">
           Légendaire
         </span>
       }
       @case ('epic') {
         <span
-          class="rounded-full bg-[#f5eefb] px-2 py-0.5 text-xs font-bold text-[#6a2fa3] uppercase"
+          class="rounded-full bg-[#6a2fa3]/30 px-2 py-0.5 text-xs font-bold text-[#d4b8f0] uppercase"
         >
           Épique
         </span>
       }
       @case ('rare') {
         <span
-          class="rounded-full bg-[#eef4fb] px-2 py-0.5 text-xs font-bold text-[#1f5a99] uppercase"
+          class="rounded-full bg-[#1f5a99]/35 px-2 py-0.5 text-xs font-bold text-[#a9cdf5] uppercase"
         >
           Rare
         </span>
       }
       @default {
         <span
-          class="rounded-full bg-[#f3f2ee] px-2 py-0.5 text-xs font-bold text-[#555a63] uppercase"
+          class="rounded-full bg-sand2 px-2 py-0.5 text-xs font-bold text-mute uppercase"
         >
           Commun
         </span>
@@ -42,5 +42,5 @@
 <p class="mt-3 text-sm leading-snug">{{ badge().description }}</p>
 <p class="mt-2 border-t border-line pt-2 text-xs text-mute">
   Obtenu le
-  <time [attr.datetime]="badge().earnedAt">{{ badge().earnedAt | date: 'd MMMM y' }}</time>
+  <time [attr.datetime]="badge().earnedAt | date: 'yyyy-MM-dd'">{{ badge().earnedAt | date: 'd MMMM y' }}</time>
 </p>

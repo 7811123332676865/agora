@@ -37,8 +37,10 @@ input
     background-color: var(--field);
 }
 
-button
+a
 {
+    display: inline-flex;
+    align-items: center;
     height: 44px;
     padding: 0 22px;
     border: 1px solid var(--gold);

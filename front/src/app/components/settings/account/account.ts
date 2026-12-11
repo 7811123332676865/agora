@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { UserService } from '../../../services/user.service';
+import { User } from '../../../models/user.model';
+import { UserApiService } from '../../../services/user-api.service';
 
 @Component({
   imports: [RouterLink],
@@ -8,5 +9,11 @@ import { UserService } from '../../../services/user.service';
   templateUrl: './account.html',
 })
 export class Account {
-  protected readonly user = inject(UserService).user;
+  private readonly userApi = inject(UserApiService);
+
+  protected readonly user = signal<User | undefined>(undefined);
+
+  async ngOnInit(): Promise<void> {
+    this.user.set(await this.userApi.getById(this.userApi.currentUserId));
+  }
 }

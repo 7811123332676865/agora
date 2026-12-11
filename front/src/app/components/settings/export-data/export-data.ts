@@ -1,6 +1,7 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { FormField, FormRoot, form, validate } from '@angular/forms/signals';
-import { UserService } from '../../../services/user.service';
+import { User } from '../../../models/user.model';
+import { UserApiService } from '../../../services/user-api.service';
 import { FieldError } from '../../field-error/field-error';
 
 type ExportRequest = {
@@ -15,7 +16,9 @@ type ExportRequest = {
   templateUrl: './export-data.html',
 })
 export class ExportData {
-  protected readonly user = inject(UserService).user;
+  private readonly userApi = inject(UserApiService);
+
+  protected readonly user = signal<User | undefined>(undefined);
 
   readonly closed = output();
 
@@ -45,4 +48,8 @@ export class ExportData {
       },
     },
   );
+
+  async ngOnInit(): Promise<void> {
+    this.user.set(await this.userApi.getById(this.userApi.currentUserId));
+  }
 }

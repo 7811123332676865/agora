@@ -11,7 +11,8 @@
       "pictureId": "bbqenjoiseur-pfp",
       "source": "users/profilePictures/bbq_enjoiseur-pfp.svg",
       "alt": "BBQ_enjoiseur"
-    }
+    },
+    "bio": "Toujours partant pour un débat, surtout s’il est perdu d’avance."
   },
   {
     "debaterId": "42",
@@ -25,7 +26,8 @@
       "pictureId": "penpen-pfp",
       "source": "users/profilePictures/penpen-pfp.svg",
       "alt": "Penpen"
-    }
+    },
+    "bio": "Objection retenue. Spécialiste des plaidoiries en fin de débat."
   },
   {
     "debaterId": "66",
@@ -39,7 +41,8 @@
       "pictureId": "pangolier-pfp",
       "source": "users/profilePictures/pangolier-pfp.svg",
       "alt": "Pangolier"
-    }
+    },
+    "bio": "Lead dev le jour, philosophe la nuit."
   },
   {
     "debaterId": "354",
@@ -53,7 +56,8 @@
       "pictureId": "grillbro-pfp",
       "source": "users/profilePictures/grillbro-pfp.svg",
       "alt": "GrillBro"
-    }
+    },
+    "bio": "Sanglier sage de l’Agora, gardien des bonnes pratiques."
   },
   {
     "debaterId": "1",
@@ -71,7 +75,8 @@
     "registeredAt": "2026-10-02T09:00:00Z",
     "emailVerifiedAt": "2026-10-02T09:10:00Z",
     "lastLoginAt": "2026-11-05T11:20:00Z",
-    "updatedAt": "2026-10-02T09:10:00Z"
+    "updatedAt": "2026-10-02T09:10:00Z",
+    "bio": "J’écoute d’abord, je réponds ensuite."
   },
   {
     "debaterId": "3",
@@ -171,5 +176,16 @@
     "emailVerifiedAt": "2026-12-01T11:04:00Z",
     "lastLoginAt": "2026-12-08T15:10:00Z",
     "updatedAt": "2026-12-01T11:04:00Z"
+  },
+  {
+    "debaterId": "100",
+    "email": "john.doe@example.com",
+    "username": "John_Doe",
+    "bio": "Passionné de démocratie locale et d’histoire. J’aime les débats où l’on change d’avis.",
+    "country": "France",
+    "registeredAt": "2025-03-14T00:00:00.000Z",
+    "emailVerifiedAt": "2025-03-14T00:00:00.000Z",
+    "lastLoginAt": "2026-12-06T00:00:00.000Z",
+    "updatedAt": "2026-12-06T00:00:00.000Z"
   }
 ]

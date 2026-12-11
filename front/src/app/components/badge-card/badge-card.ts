@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { Badge } from '../../models/user';
+import { UserBadge } from '../../models/badge.model';
 
 @Component({
   imports: [DatePipe],
@@ -8,5 +8,5 @@ import { Badge } from '../../models/user';
   templateUrl: './badge-card.html',
 })
 export class BadgeCard {
-  readonly badge = input.required<Badge>();
+  readonly badge = input.required<UserBadge>();
 }

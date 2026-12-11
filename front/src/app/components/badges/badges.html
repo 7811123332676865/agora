@@ -2,7 +2,7 @@
   class="flex flex-wrap items-center gap-0.5 rounded-[10px] border border-line bg-sand p-1"
   aria-label="Badges"
 >
-  @for (badge of visible(); track badge.id) {
+  @for (badge of visible(); track badge.badgeId) {
     <li>
       <button
         class="grid size-8 place-items-center rounded-md"
@@ -32,13 +32,13 @@
   @if (selected(); as current) {
     <div class="flex flex-col gap-5">
       <ul class="grid grid-cols-4 gap-2 desk:grid-cols-6" aria-label="Tous les badges">
-        @for (badge of badges(); track badge.id) {
+        @for (badge of badges(); track badge.badgeId) {
           <li>
             <button
               class="grid aspect-square w-full place-items-center rounded-[10px] border border-transparent aria-pressed:border-ocher aria-pressed:bg-sand"
               type="button"
               [attr.aria-label]="badge.name"
-              [attr.aria-pressed]="current.id === badge.id"
+              [attr.aria-pressed]="current.badgeId === badge.badgeId"
               (click)="selected.set(badge)"
             >
               <img class="size-10" [src]="badge.image" alt="" />
