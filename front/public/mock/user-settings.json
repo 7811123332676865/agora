@@ -1,0 +1,47 @@
+[
+  {
+    "debaterId": "100",
+    "language": "fr",
+    "visibility": "public",
+    "privacy": {
+      "showDebates": true,
+      "showComments": true,
+      "showForums": true,
+      "showBadges": true,
+      "showSeniority": true,
+      "searchable": false
+    },
+    "notifications": [
+      {
+        "type": "comment-reply",
+        "app": true,
+        "email": true
+      },
+      {
+        "type": "comment-merged",
+        "app": true,
+        "email": false
+      },
+      {
+        "type": "debate-activity",
+        "app": true,
+        "email": true
+      },
+      {
+        "type": "badge-earned",
+        "app": true,
+        "email": false
+      },
+      {
+        "type": "trending-debates",
+        "app": false,
+        "email": false
+      },
+      {
+        "type": "weekly-digest",
+        "app": false,
+        "email": true
+      }
+    ]
+  }
+]

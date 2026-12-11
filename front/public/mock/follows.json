@@ -1,0 +1,42 @@
+[
+  {
+    "followerId": "12",
+    "followedId": "100",
+    "followedAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+    "followerId": "42",
+    "followedId": "100",
+    "followedAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+    "followerId": "66",
+    "followedId": "100",
+    "followedAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+    "followerId": "354",
+    "followedId": "100",
+    "followedAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+    "followerId": "2",
+    "followedId": "100",
+    "followedAt": "2026-01-10T00:00:00.000Z"
+  },
+  {
+    "followerId": "100",
+    "followedId": "354",
+    "followedAt": "2026-01-12T00:00:00.000Z"
+  },
+  {
+    "followerId": "100",
+    "followedId": "42",
+    "followedAt": "2026-01-12T00:00:00.000Z"
+  },
+  {
+    "followerId": "100",
+    "followedId": "66",
+    "followedAt": "2026-01-12T00:00:00.000Z"
+  }
+]
