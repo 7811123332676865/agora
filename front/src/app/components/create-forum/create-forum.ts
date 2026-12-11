@@ -20,6 +20,7 @@ const DEFAULT_BANNER = "/forums/default-banner.svg";
 export class CreateForum {
 
   forum = signal<forumCreate>({ title: "", description: "" });
+  forumLink = signal<string | null>(localStorage.getItem("backLink"));
 
   forumForm = form(
     this.forum,
