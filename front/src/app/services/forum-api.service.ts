@@ -1,4 +1,4 @@
-import { inject, Service, signal } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { Forum } from '../models/forum.model';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -9,10 +9,10 @@ export class ForumApiService {
 
     private readonly http = inject(HttpClient);
 
-    async getById(id: Forum['id']): Promise<Forum>
+    async getById(id: Forum['forumId']): Promise<Forum>
     {
         const forums = await this.getAll();
-        const forum = forums.find(f => f.id === id);
+        const forum = forums.find(f => f.forumId === id);
         if (!forum) {
             throw new Error(`Forum ${id} introuvable`);
         }

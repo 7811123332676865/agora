@@ -2,12 +2,13 @@ import { User } from './user.model';
 import { Picture } from './picture.model';
 
 export type Forum = {
-  id: string;
+  forumId: string;
   title: string;
   description: string;
   author: User['debaterId'];
   createdAt: string;
   forumPicture : Picture;
   forumBanner : Picture;
-  debatesIds: string[];
+  debates: string[];
+  members: string[];
 };

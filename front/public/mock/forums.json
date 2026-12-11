@@ -1,6 +1,6 @@
 [
   {
-    "id": "1",
+    "forumId": "1",
     "title": "Rénovation du centre-ville",
     "description": "Espace d'échange autour du projet de rénovation du centre-ville : circulation, commerces, espaces verts.",
     "author": "1",
@@ -15,19 +15,51 @@
       "source": "forums/bannerPictures/banniere-societe-debats.svg",
       "alt": ""
     },
-    "debatesIds": [
+    "debates": [
+      "54",
+      "55"
+    ],
+    "members": [
       "1",
-      "2"
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "9",
+      "12",
+      "42",
+      "66",
+      "354"
     ]
   },
   {
-    "id": "2",
+    "forumId": "2",
     "title": "Patrimoine de la Loire",
     "description": "Préserver et faire vivre les châteaux et les paysages du Val de Loire.",
     "author": "6",
     "createdAt": "2026-11-06T10:00:00Z",
-    "debatesIds": [
-      "8"
+    "debates": [
+      "56"
+    ],
+    "members": [
+      "6",
+      "2",
+      "5",
+      "8",
+      "10",
+      "11",
+      "14"
     ]
+  },
+  {
+    "forumId": "126425",
+    "title": "Guerres culinaires",
+    "description": "Défendez vos saucisses ! Battez vous pour vos choux ! Levez vous contre l'oppression des citrouilles ! Et chantez les louanges de vos ragouts !",
+    "author": "42",
+    "createdAt": "2026-11-06T10:00:00Z",
+    "debates": ["1", "2"],
+    "members": ["42", "12", "66", "354", "7", "9"]
   }
 ]

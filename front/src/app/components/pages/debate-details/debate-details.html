@@ -2,6 +2,7 @@
     <article>
         <!-- TODO Insérer ici les flairs du débat (penser aussi à ajouter les flairs à la BDD) -->
         <div>
+            @if (forum(); as f){<a [routerLink]="['/forum', f.forumId]">◀︎ {{ f.title }}</a>}
             @if(debate(); as d)
             {
                 <div id="topic-container">
@@ -11,7 +12,7 @@
                         <button>Partager</button>
                     </div>
                 </div>
-                @if(debateAuthor(); as a) 
+                @if(debateAuthor(); as a)
                 {
                     <p id="debate-metadata">Posté par {{ a.username }} · {{ d.createdAt.getDate() }}/{{ d.createdAt.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.shareCount }} partages </p>
                 }

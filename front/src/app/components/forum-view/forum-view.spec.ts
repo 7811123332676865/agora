@@ -1,16 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DebateList } from './debate-list';
+import { ForumView } from './forum-view';
 
-describe('DebateList', () => {
-  let component: DebateList;
-  let fixture: ComponentFixture<DebateList>;
+describe('ForumView', () => {
+  let component: ForumView;
+  let fixture: ComponentFixture<ForumView>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [DebateList],
-    }).compileComponents();
+      imports: [ForumView]
+    })
+      .compileComponents();
 
-    fixture = TestBed.createComponent(DebateList);
+    fixture = TestBed.createComponent(ForumView);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

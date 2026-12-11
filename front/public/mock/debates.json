@@ -76,7 +76,7 @@
     "summary": "Les participants sont plutôt favorables, mais s'inquiètent des livraisons et du stationnement.",
     "summaryTimer": "2026-11-10T14:20:00Z",
     "shareCount": 12,
-    "commentsId": [
+    "comments": [
       "3",
       "4",
       "5"
@@ -92,7 +92,7 @@
     "topic": "Quelle place pour les espaces verts sur la place du marché ?",
     "description": "La place du marché va être réaménagée. Arbres, pelouse, fontaine : vos idées ?",
     "shareCount": 4,
-    "commentsId": [
+    "comments": [
       "6",
       "7"
     ],
@@ -107,7 +107,7 @@
     "topic": "Faut-il limiter le nombre de visiteurs dans les châteaux ?",
     "description": "Certains sites saturent l'été. Quotas, réservations obligatoires, horaires étendus : quelles solutions ?",
     "shareCount": 7,
-    "commentsId": [
+    "comments": [
       "9",
       "10"
     ],
