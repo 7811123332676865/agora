@@ -1,17 +1,18 @@
-<main class="flex flex-col gap-6 px-4 pt-6 pb-12 desk:px-10 desk:pt-8 desk:pb-16">
+@if (user(); as user) {
+<main class="flex w-full flex-col gap-6 px-4 pt-6 pb-12 desk:px-10 desk:pt-8 desk:pb-16">
   <section
     class="overflow-hidden rounded-[14px] border border-line bg-surface"
     aria-labelledby="profile-title"
   >
     <div
-      class="h-28 bg-linear-to-r from-navy via-[#2a3a55] to-ocher desk:h-44"
+      class="h-28 bg-linear-to-r from-sand via-sand2 to-ocher/60 desk:h-44"
       aria-hidden="true"
     ></div>
 
     <div class="flex flex-col gap-5 px-5 pb-5 desk:px-8 desk:pb-7">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="-mt-16 rounded-full bg-surface p-1">
-          <app-avatar [pseudo]="user().pseudo" />
+          <app-avatar [pseudo]="user.username" />
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button
@@ -55,7 +56,7 @@
             </svg>
           </button>
           <a
-            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-navy hover:bg-gold-hover"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-onaccent hover:bg-gold-hover"
             routerLink="/settings"
           >
             <svg
@@ -82,20 +83,20 @@
             id="profile-title"
             class="font-display text-[30px] leading-tight font-semibold tracking-[0.03em]"
           >
-            {{ user().pseudo }}
+            {{ user.username }}
           </h1>
-          @if (user().badges.length) {
-            <app-badges [badges]="user().badges" />
+          @if (badges().length) {
+            <app-badges [badges]="badges()" />
           }
         </div>
         <p class="text-[15px] text-mute">
           Membre depuis
-          <time [attr.datetime]="user().memberSince">{{
-            user().memberSince | date: 'MMMM y'
+          <time [attr.datetime]="user.registeredAt | date: 'yyyy-MM-dd'">{{
+            user.registeredAt | date: 'MMMM y'
           }}</time>
         </p>
-        @if (user().bio) {
-          <p class="mt-1 max-w-2xl text-[15px] leading-relaxed">{{ user().bio }}</p>
+        @if (user.bio) {
+          <p class="mt-1 max-w-2xl text-[15px] leading-relaxed">{{ user.bio }}</p>
         }
         <div class="mt-1 flex flex-wrap gap-x-5 gap-y-1">
           <button
@@ -103,14 +104,14 @@
             type="button"
             (click)="modal.set('followers')"
           >
-            <strong class="text-ink">{{ user().followers.length }}</strong> abonnés
+            <strong class="text-ink">{{ followers().length }}</strong> abonnés
           </button>
           <button
             class="text-[15px] text-mute hover:underline"
             type="button"
             (click)="modal.set('following')"
           >
-            <strong class="text-ink">{{ user().following.length }}</strong> abonnements
+            <strong class="text-ink">{{ following().length }}</strong> abonnements
           </button>
         </div>
       </div>
@@ -157,21 +158,22 @@
 
 <app-modal title="À propos de ce compte" [open]="modal() === 'info'" (closed)="modal.set(null)">
   @if (modal() === 'info') {
-    <app-profile-info [user]="user()" />
+    <app-profile-info [user]="user" />
   }
 </app-modal>
 <app-modal title="Signaler ce profil" [open]="modal() === 'report'" (closed)="modal.set(null)">
   @if (modal() === 'report') {
-    <app-report-profile [pseudo]="user().pseudo" (closed)="modal.set(null)" />
+    <app-report-profile [pseudo]="user.username" (closed)="modal.set(null)" />
   }
 </app-modal>
 <app-modal title="Abonnés" [open]="modal() === 'followers'" (closed)="modal.set(null)">
   @if (modal() === 'followers') {
-    <app-member-list [members]="user().followers" empty="Aucun abonné pour l’instant." />
+    <app-member-list [members]="followers()" empty="Aucun abonné pour l’instant." />
   }
 </app-modal>
 <app-modal title="Abonnements" [open]="modal() === 'following'" (closed)="modal.set(null)">
   @if (modal() === 'following') {
-    <app-member-list [members]="user().following" empty="Aucun abonnement pour l’instant." />
+    <app-member-list [members]="following()" empty="Aucun abonnement pour l’instant." />
   }
 </app-modal>
+}

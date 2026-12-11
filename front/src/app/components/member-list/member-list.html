@@ -1,14 +1,14 @@
 <ul class="flex max-h-[60vh] flex-col overflow-y-auto">
-  @for (member of members(); track member.pseudo) {
+  @for (member of members(); track member.debaterId) {
     <li class="flex items-center gap-3 border-t border-line py-3 first:border-t-0">
       <span
-        class="grid size-11 flex-none place-items-center rounded-full bg-navy font-display text-lg font-semibold text-ocher"
+        class="grid size-11 flex-none place-items-center rounded-full bg-sand2 font-display text-lg font-semibold text-accent"
         aria-hidden="true"
       >
-        {{ member.pseudo[0] }}
+        {{ member.username[0] }}
       </span>
       <div class="flex min-w-0 flex-col">
-        <p class="font-semibold">{{ member.pseudo }}</p>
+        <p class="font-semibold">{{ member.username }}</p>
         <p class="truncate text-sm text-mute">{{ member.bio }}</p>
       </div>
     </li>
