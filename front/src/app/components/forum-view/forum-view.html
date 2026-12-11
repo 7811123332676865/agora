@@ -28,7 +28,7 @@
 
     @if (forum(); as f) {
       @for (d of f.debates; track d) {
-        <app-debate [debateId]="d" [forumId]="f.id"/>
+        <app-debate [debateId]="d" [forumId]="f.forumId"/>
       }
     }
 

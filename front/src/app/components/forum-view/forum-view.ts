@@ -33,6 +33,7 @@ export class ForumView implements OnInit {
     try {
       const forum = await this.apiForum.getById(this.forumId());
       this.forum.set(forum);
+      localStorage.setItem('backLink', `/forum/${this.forumId()}`);
 
       const debates = await this.apiDebate.getByIds(forum.debates);
       this.messagesCount.set(

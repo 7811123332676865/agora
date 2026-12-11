@@ -2,7 +2,7 @@
     <article>
         <!-- TODO Insérer ici les flairs du débat (penser aussi à ajouter les flairs à la BDD) -->
         <div>
-            @if (forum(); as f){<a [routerLink]="[forum, f.forumId]">◀︎ {{ f.title }}</a>}
+            @if (forum(); as f){<a [routerLink]="['/forum', f.forumId]">◀︎ {{ f.title }}</a>}
             @if(debate(); as d)
             {
                 <div id="topic-container">
