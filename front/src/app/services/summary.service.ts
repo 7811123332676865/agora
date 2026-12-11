@@ -6,7 +6,7 @@ import { Debate } from '../models/debate.model';
 
 /** Mock local (réponses IA du jeu de test, ignorées par Git) en attendant l'API : `${API_URL}/${debateId}/summary`. */
 function summaryUrl(debateId: Debate['publicationId']): string {
-  return `/mock/ai-summary/answers/ai-response-debate-${debateId}.json`;
+  return `/mock/ai-response-debate-${debateId}.json`;
 }
 
 @Service()
