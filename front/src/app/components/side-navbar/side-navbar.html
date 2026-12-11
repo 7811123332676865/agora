@@ -8,12 +8,12 @@
     </button>
     @if (!collapsed()) {
         <hr>
-        <button>
+        <a [routerLink]="lastForumLink()">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
             </svg>
             Accueil
-        </button>
+        </a>
         <button>
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />

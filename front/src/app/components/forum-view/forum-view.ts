@@ -6,6 +6,7 @@ import { FormField, form } from '@angular/forms/signals';
 import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
 import { DebateCard } from '../debate/debate';
 import { DebateApiService } from '../../services/debate-api.service';
+import { LastForumService } from '../../services/last-forum.service';
 
 
 @Component({
@@ -18,6 +19,7 @@ export class ForumView implements OnInit {
 
   apiForum = inject(ForumApiService);
   apiDebate = inject(DebateApiService);
+  private readonly lastForum = inject(LastForumService);
   readonly forumId = input.required<string>();
 
   readonly forum = signal<Forum | undefined>(undefined);
@@ -33,7 +35,7 @@ export class ForumView implements OnInit {
     try {
       const forum = await this.apiForum.getById(this.forumId());
       this.forum.set(forum);
-      localStorage.setItem('backLink', `/forum/${this.forumId()}`);
+      this.lastForum.save(`/forum/${this.forumId()}`);
 
       const debates = await this.apiDebate.getByIds(forum.debates);
       this.messagesCount.set(
