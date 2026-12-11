@@ -1,0 +1,86 @@
+[
+  {
+    "badgeId": "pilou",
+    "name": "A survécu à @peacepilou",
+    "description": "A survécu à la formation CDA sous l’œil bienveillant de Pilou, le formateur.",
+    "rarity": "mythic",
+    "image": "/badges/pilou.png"
+  },
+  {
+    "badgeId": "oracle",
+    "name": "Oracle de Delphes",
+    "description": "Décerné chaque année à un seul membre : celui dont les arguments ont fait changer d’avis le plus de monde.",
+    "rarity": "legendary",
+    "image": "/badges/oracle.svg"
+  },
+  {
+    "badgeId": "founder",
+    "name": "Fondateur de l’Agora",
+    "description": "Inscrit pendant le premier mois d’ouverture d’Agora.",
+    "rarity": "legendary",
+    "image": "/badges/founder.svg"
+  },
+  {
+    "badgeId": "moderator",
+    "name": "Gardien du débat",
+    "description": "Membre de l’équipe de modération de la communauté.",
+    "rarity": "epic",
+    "image": "/badges/moderator.svg"
+  },
+  {
+    "badgeId": "orator",
+    "name": "Orateur",
+    "description": "A publié 10 débats ayant reçu au moins 20 réponses.",
+    "rarity": "rare",
+    "image": "/badges/orator.svg"
+  },
+  {
+    "badgeId": "open-mind",
+    "name": "Esprit ouvert",
+    "description": "A changé de position au cours d’un débat.",
+    "rarity": "common",
+    "image": "/badges/open-mind.svg"
+  },
+  {
+    "badgeId": "veteran",
+    "name": "Vétéran",
+    "description": "Membre actif depuis plus d’un an.",
+    "rarity": "epic",
+    "image": "/badges/veteran.svg"
+  },
+  {
+    "badgeId": "peacemaker",
+    "name": "Artisan de la paix",
+    "description": "A apaisé 5 échanges signalés comme tendus.",
+    "rarity": "epic",
+    "image": "/badges/peacemaker.svg"
+  },
+  {
+    "badgeId": "fact-checker",
+    "name": "Vérificateur",
+    "description": "A ajouté 25 sources fiables à ses arguments.",
+    "rarity": "rare",
+    "image": "/badges/fact-checker.svg"
+  },
+  {
+    "badgeId": "night-owl",
+    "name": "Oiseau de nuit",
+    "description": "A participé à un débat entre minuit et 5 h du matin.",
+    "rarity": "rare",
+    "image": "/badges/night-owl.svg"
+  },
+  {
+    "badgeId": "first-debate",
+    "name": "Premier pas",
+    "description": "A lancé son tout premier débat.",
+    "rarity": "common",
+    "image": "/badges/first-debate.svg"
+  },
+  {
+    "badgeId": "commenter",
+    "name": "Plume active",
+    "description": "A publié 50 commentaires.",
+    "rarity": "common",
+    "image": "/badges/commenter.svg"
+  }
+]

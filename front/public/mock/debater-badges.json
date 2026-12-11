@@ -1,0 +1,62 @@
+[
+  {
+    "debaterId": "100",
+    "badgeId": "pilou",
+    "earnedAt": "2026-12-07T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "oracle",
+    "earnedAt": "2026-11-30T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "founder",
+    "earnedAt": "2025-03-14T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "moderator",
+    "earnedAt": "2025-06-02T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "orator",
+    "earnedAt": "2025-09-21T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "open-mind",
+    "earnedAt": "2025-04-08T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "veteran",
+    "earnedAt": "2026-03-14T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "peacemaker",
+    "earnedAt": "2026-01-19T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "fact-checker",
+    "earnedAt": "2025-11-03T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "night-owl",
+    "earnedAt": "2025-07-12T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "first-debate",
+    "earnedAt": "2025-03-16T00:00:00.000Z"
+  },
+  {
+    "debaterId": "100",
+    "badgeId": "commenter",
+    "earnedAt": "2025-05-27T00:00:00.000Z"
+  }
+]
