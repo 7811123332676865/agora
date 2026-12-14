@@ -2,8 +2,9 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ARGUMENTS_REFRESH_MS, CommentThread } from './comment-thread';
-import { ArgumentApiService } from '../../services/argument-api.service';
+import { ARGUMENTS_REFRESH_MS, COMMENTS_SCOPE, CommentThread } from './comment-thread';
+import { ErrorService } from '../../services/error.service';
+import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
 import { CommentApiService } from '../../services/comment-api.service';
 import { MergedArgument, SerializedMergedArgument } from '../../models/mergedArgument.model';
 import { Comment } from '../../models/comment.model';
@@ -189,6 +190,50 @@ describe('CommentThread', () => {
       expect(host.querySelectorAll('app-argument-card')).toHaveLength(1);
       expect(host.querySelectorAll('section > app-comment-node')).toHaveLength(1);
     });
+  });
+});
+
+describe('CommentThread errors', () => {
+  const getById = vi.fn<(id: string) => Promise<Comment>>();
+  let fixture: ComponentFixture<CommentThread>;
+
+  beforeEach(async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    getById.mockReset();
+    await TestBed.configureTestingModule({
+      imports: [CommentThread],
+      providers: [
+        { provide: ArgumentApiService, useValue: { arguments: signal<MergedArgument[]>([]), getArguments: vi.fn().mockResolvedValue(undefined) } },
+        { provide: CommentApiService, useValue: { getById } },
+      ],
+    }).compileComponents();
+    fixture = TestBed.createComponent(CommentThread);
+    fixture.componentRef.setInput('debateId', '302');
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('reports a comment that fails to load in COMMENTS_SCOPE and displays it', async () => {
+    getById.mockRejectedValue(new Error('boom'));
+    fixture.componentRef.setInput('commentThread', ['30201']);
+    await fixture.whenStable();
+
+    expect(TestBed.inject(ErrorService).messageFor(COMMENTS_SCOPE)).toBe("Les commentaires n'ont pas pu être chargés.");
+    const lists = (fixture.nativeElement as HTMLElement).querySelectorAll('app-error-list');
+    expect(lists[1].textContent).toContain("Les commentaires n'ont pas pu être chargés.");
+  });
+
+  it('displays an error of ARGUMENTS_SCOPE in the thread', async () => {
+    fixture.componentRef.setInput('commentThread', []);
+    await fixture.whenStable();
+    TestBed.inject(ErrorService).report('Les arguments reçus sont illisibles.', ARGUMENTS_SCOPE);
+    await fixture.whenStable();
+
+    const lists = (fixture.nativeElement as HTMLElement).querySelectorAll('app-error-list');
+    expect(lists[0].textContent).toContain('Les arguments reçus sont illisibles.');
   });
 });
 

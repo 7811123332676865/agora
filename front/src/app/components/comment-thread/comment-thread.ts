@@ -3,7 +3,9 @@ import { Comment } from "../../models/comment.model";
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { CommentApiService } from '../../services/comment-api.service';
 import { CommentNode } from '../../models/commentNode.model';
-import { ArgumentApiService } from '../../services/argument-api.service';
+import { ErrorService } from '../../services/error.service';
+import { ErrorList } from '../error-list/error-list';
+import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
 import { ArgumentCard } from '../argument-card/argument-card';
 import { MergedArgument } from '../../models/mergedArgument.model';
 
@@ -17,8 +19,11 @@ type Thread =
 /** Intervalle de relecture des arguments : la fusion des commentaires tourne périodiquement côté back. */
 export const ARGUMENTS_REFRESH_MS = 5 * 60 * 1000;
 
+/** Scope des erreurs de chargement des commentaires du fil dans ErrorService. */
+export const COMMENTS_SCOPE = 'comments';
+
 @Component({
-  imports: [ CommentNodeComponent, ArgumentCard],
+  imports: [ CommentNodeComponent, ArgumentCard, ErrorList],
   selector: 'app-comment-thread',
   styleUrl: './comment-thread.css',
   templateUrl: './comment-thread.html',
@@ -26,6 +31,9 @@ export const ARGUMENTS_REFRESH_MS = 5 * 60 * 1000;
 export class CommentThread {
   private readonly commentApi = inject(CommentApiService);
   private readonly argumentApi = inject(ArgumentApiService);
+  private readonly errors = inject(ErrorService);
+  protected readonly argumentsScope = ARGUMENTS_SCOPE;
+  protected readonly commentsScope = COMMENTS_SCOPE;
   commentThread = input.required<Comment['publicationId'][]>();
   debateId = input.required<string>();
   comments = signal<Comment[]>([]);
@@ -131,12 +139,8 @@ export class CommentThread {
         const newComment = await this.commentApi.getById(commentId);
         this.comments.update( (value) => ([...value, newComment]));
       }
-      console.log(this.commentTree());
     } catch (error) {
-      console.error(error);
-    } finally
-    {
-
+      this.errors.report(error, COMMENTS_SCOPE, "Les commentaires n'ont pas pu être chargés.");
     }
   }
 }

@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ArgumentApiService } from './argument-api.service';
+import { ARGUMENTS_SCOPE, ArgumentApiService } from './argument-api.service';
+import { ErrorService } from './error.service';
 import {
   isMergedArgumentList,
   SerializedMergedArgument,
@@ -9,6 +10,7 @@ import {
 } from '../models/mergedArgument.model';
 
 const URL_302 = '/mock/comments-fusion/api/arguments-debate-302.json';
+const UNREADABLE_MESSAGE = 'Les arguments reçus sont illisibles.';
 const ERROR_MESSAGE = "Les arguments n'ont pas pu être chargés.";
 
 const VALID: SerializedMergedArgument = {
@@ -23,13 +25,16 @@ const VALID: SerializedMergedArgument = {
 describe('ArgumentApiService', () => {
   let service: ArgumentApiService;
   let httpMock: HttpTestingController;
+  let errors: ErrorService;
 
   beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(ArgumentApiService);
     httpMock = TestBed.inject(HttpTestingController);
+    errors = TestBed.inject(ErrorService);
   });
 
   afterEach(() => {
@@ -47,13 +52,13 @@ describe('ArgumentApiService', () => {
   it('is loading while the request is pending, then stores the argument with a Date for mergedAt', async () => {
     const pending = service.getArguments('302');
     expect(service.loading()).toBe(true);
-    expect(service.error()).toBeNull();
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBeNull();
 
     httpMock.expectOne(URL_302).flush([VALID]);
     await pending;
 
     expect(service.loading()).toBe(false);
-    expect(service.error()).toBeNull();
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBeNull();
     const result = service.arguments();
     expect(result).toHaveLength(1);
     expect(result[0].mergedAt).toBeInstanceOf(Date);
@@ -76,7 +81,7 @@ describe('ArgumentApiService', () => {
     await pending;
 
     expect(service.arguments().map((argument) => argument.argumentId)).toEqual(['302-1', '302-2']);
-    expect(service.error()).toBeNull();
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBeNull();
   });
 
   it('has no argument and no error for an empty answer', async () => {
@@ -85,7 +90,7 @@ describe('ArgumentApiService', () => {
     await pending;
 
     expect(service.arguments()).toEqual([]);
-    expect(service.error()).toBeNull();
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBeNull();
     expect(service.loading()).toBe(false);
   });
 
@@ -107,7 +112,7 @@ describe('ArgumentApiService', () => {
     await pending;
 
     expect(service.arguments()).toEqual([]);
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBe(UNREADABLE_MESSAGE);
     expect(service.loading()).toBe(false);
   });
 
@@ -117,7 +122,7 @@ describe('ArgumentApiService', () => {
     await pending;
 
     expect(service.arguments()).toEqual([]);
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBe(ERROR_MESSAGE);
     expect(service.loading()).toBe(false);
   });
 
@@ -146,7 +151,7 @@ describe('ArgumentApiService', () => {
 
     expect(service.arguments()).toHaveLength(1);
     expect(service.arguments()[0].argumentId).toBe(VALID.argumentId);
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBe(ERROR_MESSAGE);
     expect(service.loading()).toBe(false);
   });
 
@@ -154,13 +159,13 @@ describe('ArgumentApiService', () => {
     const failed = service.getArguments('302');
     httpMock.expectOne(URL_302).flush('Server error', { status: 500, statusText: 'Internal Server Error' });
     await failed;
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBe(ERROR_MESSAGE);
 
     const retry = service.getArguments('302');
     httpMock.expectOne(URL_302).flush([VALID]);
     await retry;
 
-    expect(service.error()).toBeNull();
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBeNull();
     expect(service.arguments()).toHaveLength(1);
   });
 
@@ -178,7 +183,28 @@ describe('ArgumentApiService', () => {
     await other;
 
     expect(service.arguments()).toEqual([]);
-    expect(service.error()).toBe(ERROR_MESSAGE);
+    expect(errors.messageFor(ARGUMENTS_SCOPE)).toBe(ERROR_MESSAGE);
+  });
+});
+
+describe('ArgumentApiService unreadable refresh', () => {
+  it('keeps the displayed arguments when a refresh answer is unreadable', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const service = TestBed.inject(ArgumentApiService);
+    const httpMock = TestBed.inject(HttpTestingController);
+
+    const first = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush([VALID]);
+    await first;
+    const refresh = service.getArguments('302');
+    httpMock.expectOne(URL_302).flush({});
+    await refresh;
+
+    expect(service.arguments()).toHaveLength(1);
+    expect(TestBed.inject(ErrorService).messageFor(ARGUMENTS_SCOPE)).toBe(UNREADABLE_MESSAGE);
+    expect(service.loading()).toBe(false);
+    httpMock.verify();
   });
 });
 
