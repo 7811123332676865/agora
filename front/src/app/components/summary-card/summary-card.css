@@ -70,12 +70,10 @@
   border-color: var(--line);
 }
 
-/* Badge « Analyse indisponible » : texte et bordure --danger (#ff5c5c) sur fond --bg (#0f1b2d), contraste ≈ 5,7:1 (≥ 4,5:1). */
+/* Badge « Analyse indisponible » : même style que le badge IA, avec une bordure rouge de 1 px (aussi au survol). */
 .chip--unavailable,
 .summary-toggle:hover .chip--unavailable {
   border-color: var(--danger);
-  background: var(--bg);
-  color: var(--danger);
 }
 
 .summary-chevron {
