@@ -1,0 +1,15 @@
+<ul>
+  <!-- Les titres ne sont pas garantis uniques par le parser : on suit la position. -->
+  @for (argument of items(); track $index) {
+    <li>
+      <strong class="argument-title">{{ argument.title }}</strong>
+      <p class="argument-text">{{ argument.text }}</p>
+      <span class="argument-count"
+        >{{ argument.contributionCount }}
+        {{
+          argument.contributionCount > 1 ? 'contributions fusionnées' : 'contribution fusionnée'
+        }}</span
+      >
+    </li>
+  }
+</ul>
