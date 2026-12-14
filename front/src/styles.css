@@ -189,6 +189,9 @@ body {
 .btn-outline:hover {
   background: var(--sand2);
 }
+
+
+
 /* Palette du thème sombre, utilisable dans tous les composants */
 :root
 {

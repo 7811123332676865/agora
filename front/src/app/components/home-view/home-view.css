@@ -1,0 +1,131 @@
+/* Colonne de la page d'accueil : même largeur que la page forum */
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+  box-sizing: border-box;
+}
+
+/* Accroche : Cinzel en or, « arguments » plus clair */
+.tagline {
+  margin: 0;
+  text-align: center;
+  font: 600 30px/1.3 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ocher);
+  text-wrap: balance;
+}
+.tagline strong {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Zone « Lancer un débat » */
+.start-debate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.start-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--onnavy);
+}
+.start-avatar svg { width: 55%; height: 55%; }
+.start-debate input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--ctl);
+  border-radius: 10px;
+  background: var(--sand);
+  color: var(--ink);
+  font: 16px var(--font-body);
+}
+.start-debate input::placeholder { color: var(--placeholder); }
+.start-debate .btn-primary { min-height: 48px; }
+
+/* Onglets « Pour vous / Tendances / Récents » : contour or sur l'actif (maquette) */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tab {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--navy);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.tab:hover { background: var(--sand2); }
+.tab[aria-pressed="true"] {
+  border-color: var(--navy);
+  background: var(--bg);
+}
+
+/* Carte « D'après vos recherches récentes » */
+.recent-searches {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.recent-searches h2 {
+  margin: 0;
+  font: 600 24px/1.3 var(--font-heading);
+  color: var(--ink);
+}
+.recent-searches p {
+  margin: 0;
+  color: var(--ink-long);
+}
+
+/* Pastilles de filtre */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--sand2);
+  color: var(--navy);
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--navy); }
+
+/* Écran étroit : accroche plus petite, bouton sous le champ */
+@media (max-width: 700px) {
+  :host { padding: 24px 16px 48px; }
+  .tagline { font-size: 22px; }
+  .start-debate { flex-wrap: wrap; }
+  .start-debate .btn-primary { width: 100%; }
+}

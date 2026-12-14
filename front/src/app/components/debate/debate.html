@@ -1,10 +1,14 @@
 @if(debate(); as d){
 <article class="card">
   <h3 class="title"><a [routerLink]="['/forum', forumId(), d.publicationId]">{{ d.topic }}</a></h3>
-  <p class="summary">{{ d.description }}</p>
-  
-  @for (c of firstComments(); track c){
-    <app-comment  [comment]="c"/>
+    <p class="summary">{{ d.description }}</p>
+
+  @if (firstComments().length > 0) {
+    <div class="comments">
+      @for (c of firstComments(); track c.publicationId) {
+        <app-comment [comment]="c"/>
+      }
+    </div>
   }
 
   <footer class="card-footer">
