@@ -103,34 +103,131 @@ La carte signale aussi elle-même deux messages dans le scope `summary` (constan
 - `FORMAT_NOTICE` : le format de la synthèse est refusé par le parser ; le Markdown brut s'affiche sous le message.
 - `NO_STANCE_MESSAGE` : la synthèse n'a aucun argument pour ni contre.
 
-## 6. Tester
+## 6. Exemples de code
 
-Dans un spec, on injecte le service et on lit la liste. On coupe `console.error`, car chaque erreur y est écrite.
+### Brancher le gestionnaire global (`app.config.ts`)
 
 ```ts
-vi.spyOn(console, 'error').mockImplementation(() => undefined);
-const errorService = TestBed.inject(ErrorService);
+import { ErrorHandler } from '@angular/core';
+import { GlobalErrorHandler } from './errors/global-error-handler';
 
-// ... action testée ...
-
-expect(errorService.messageFor(SUMMARY_SCOPE)).toBe('La synthèse n\'a pas pu être chargée.');
-expect(errorService.forScope(SUMMARY_SCOPE).length).toBe(1);
-expect(console.error).toHaveBeenCalledWith('[summary] Erreur : La synthèse reçue est illisible.');
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
+    // ...
+  ],
+};
 ```
 
-Provoquer les cas en local (carte Synthèse) :
+Toute erreur non attrapée (promesses rejetées comprises) part alors dans `GLOBAL_SCOPE`, affichée par `<app-error-list scope="global" />` dans `app.html`.
 
-- **Échec HTTP (404)** : le mock `/mock/ai-response-debate-<id>.json` (dossier `front/public/mock/`) n'existe pas pour l'`id` demandé. Actuellement, il n'existe que pour les ids `1` et `16` : tous les autres ids donnent un 404.
-- **Réponse illisible** : remplacer le contenu d'un mock existant (par exemple `front/public/mock/ai-response-debate-1.json`) par celui de l'un des fichiers de `front/public/mock/error-service/error-input/` : `ai-response-invalid-json.json`, `ai-response-summary-missing.json`, `ai-response-summary-not-text.json`.
+### Créer un scope local pour une nouvelle zone
 
-## 7. À faire / à ne pas faire
+Exemple pour une liste de forums (noms donnés à titre d'illustration) :
 
-- [x] Passer par `report()` (ou `raise()`) pour toute erreur visible par l'utilisateur.
-- [x] Écrire le message utilisateur en français, clair, sans jargon technique.
-- [x] Un scope par zone d'écran, déclaré en constante exportée.
-- [x] Appeler `clear(scope)` avant de relancer l'action.
-- [x] Typer les réponses réseau en `unknown` puis vérifier avec un type guard (comme `isSummary`).
-- [ ] Ne pas afficher soi-même les détails techniques : ils restent en console.
-- [ ] Ne pas utiliser `any`, ni `as` pour forcer le type d'une réponse réseau.
-- [ ] Ne pas passer les erreurs de saisie de formulaire par ce service : chaque champ les gère.
-- [ ] Ne pas mettre `[closable]="false"` sans retirer l'erreur côté code.
+```ts
+// forum.service.ts
+/** Scope des erreurs de la liste des forums dans ErrorService. */
+export const FORUM_SCOPE = 'forum';
+
+@Service()
+export class ForumService {
+  private readonly http = inject(HttpClient);
+  private readonly errors = inject(ErrorService);
+
+  readonly forums = signal<readonly Forum[]>([]);
+
+  async load(): Promise<void> {
+    this.errors.clear(FORUM_SCOPE);
+    try {
+      const body = await firstValueFrom(this.http.get<unknown>('/mock/forums.json'));
+      if (!isForumList(body)) {
+        this.errors.report('La liste des forums est illisible.', FORUM_SCOPE);
+        return;
+      }
+      this.forums.set(body);
+    } catch (error) {
+      // Sans message : le texte suit le code HTTP (404 → « Ressource introuvable. »).
+      this.errors.report(error, FORUM_SCOPE);
+    }
+  }
+}
+```
+
+```ts
+// forum-view.ts
+@Component({
+  selector: 'app-forum-view',
+  imports: [ErrorList],
+  templateUrl: './forum-view.html',
+})
+export class ForumView {
+  protected readonly forumScope = FORUM_SCOPE;
+}
+```
+
+```html
+<!-- forum-view.html -->
+<app-error-list [scope]="forumScope" />
+```
+
+### Lever une erreur avec `raise()`
+
+À la place de `throw new Error(...)`, quand le code ne peut pas continuer :
+
+```ts
+const debate = this.debates().find((item) => item.publicationId === id);
+if (!debate) {
+  // Enregistre « Débat introuvable. » dans le scope, puis lève l'erreur.
+  this.errors.raise('Débat introuvable.', DEBATE_SCOPE);
+}
+```
+
+L'erreur levée remonte ensuite jusqu'à `GlobalErrorHandler`, qui ne l'enregistre pas une seconde fois.
+
+### Lire l'erreur d'un scope dans un composant (`summary-card.ts`)
+
+```ts
+private readonly errorService = inject(ErrorService);
+readonly error = computed(() => this.errorService.messageFor(SUMMARY_SCOPE));
+```
+
+```html
+@if (summary() && !loading()) {
+  <!-- carte normale -->
+} @else if (error() && !loading()) {
+  <!-- carte en échec : badge « Analyse indisponible » et erreur non fermable -->
+}
+```
+
+### Signaler depuis un composant (`summary-card.ts`)
+
+Un composant peut aussi signaler un message dans le scope de son service, par exemple dans un `effect` :
+
+```ts
+effect(() => {
+  if (this.summary() && this.parsed() === null) {
+    this.errorService.report(FORMAT_NOTICE, SUMMARY_SCOPE);
+  } else if (this.hasNoStanceArguments()) {
+    this.errorService.report(NO_STANCE_MESSAGE, SUMMARY_SCOPE);
+  }
+});
+```
+
+Pas de doublon : `getSummary()` vide le scope à chaque chargement, et deux messages identiques du même scope n'en font qu'un à l'écran.
+
+### Retirer une erreur non fermable
+
+Avec `[closable]="false"`, c'est au code de retirer l'erreur :
+
+```ts
+// Au prochain essai : toutes les erreurs du scope disparaissent.
+this.errors.clear(SUMMARY_SCOPE);
+
+// Ou une erreur précise, par son id :
+const first = this.errors.forScope(SUMMARY_SCOPE)[0];
+if (first) {
+  this.errors.dismiss(first.id);
+}
+```
