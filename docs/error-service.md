@@ -88,13 +88,20 @@ Le composant affiche « Erreur : message ». Si plusieurs erreurs attendent, un 
 
 Attention avec `[closable]="false"` : le composant ne ferme rien. L'appelant doit retirer l'erreur lui-même (`clear` ou `dismiss`). Sinon la première erreur reste affichée et les suivantes attendent derrière.
 
-Cas réel dans `summary-card.html`, quand il n'y a pas de synthèse à afficher (branche `@else if (error() && !loading())`) :
+Cas réel dans `summary-card.html`, quand il n'y a pas de synthèse à afficher (branche `@else if (error() && !loading())`). La carte garde son en-tête (titre « Synthèse », badge « Générée par IA », chevron), avec en plus le badge « Analyse indisponible » (bordure rouge). Son corps ne contient que l'erreur :
 
 ```html
-<app-error-list [scope]="summaryScope" [closable]="false" />
+<div id="summary-body" class="summary-body" [hidden]="!expanded()">
+  <app-error-list [scope]="summaryScope" [closable]="false" />
+</div>
 ```
 
-Ici l'erreur remplace le contenu de la carte : la fermer laisserait une carte vide. `SummaryService.getSummary` appelle `clear(SUMMARY_SCOPE)` à chaque chargement, donc l'erreur disparaît au chargement suivant.
+L'erreur est le seul contenu de la carte : la fermer laisserait une carte vide. Le chevron replie et déplie la carte comme d'habitude. `SummaryService.getSummary` appelle `clear(SUMMARY_SCOPE)` à chaque chargement, donc l'erreur disparaît au chargement suivant.
+
+La carte signale aussi elle-même deux messages dans le scope `summary` (constantes exportées de `summary-card.ts`). Ceux-là restent fermables, car la carte a encore du contenu à montrer :
+
+- `FORMAT_NOTICE` : le format de la synthèse est refusé par le parser ; le Markdown brut s'affiche sous le message.
+- `NO_STANCE_MESSAGE` : la synthèse n'a aucun argument pour ni contre.
 
 ## 6. Tester
 
@@ -113,8 +120,8 @@ expect(console.error).toHaveBeenCalledWith('[summary] Erreur : La synthèse reç
 
 Provoquer les cas en local (carte Synthèse) :
 
-- **Échec HTTP (404)** : le mock `/mock/ai-summary/answers/ai-response-debate-<id>.json` n'existe pas pour l'`id` demandé. Actuellement, `front/public/mock/ai-summary/answers/` ne contient que `_old/` : tous les ids donnent donc un 404.
-- **Réponse illisible** : mettre à la place du mock l'un des fichiers de `front/public/mock/error-service/error-input/` : `ai-response-invalid-json.json`, `ai-response-summary-missing.json`, `ai-response-summary-not-text.json`.
+- **Échec HTTP (404)** : le mock `/mock/ai-response-debate-<id>.json` (dossier `front/public/mock/`) n'existe pas pour l'`id` demandé. Actuellement, il n'existe que pour les ids `1` et `16` : tous les autres ids donnent un 404.
+- **Réponse illisible** : remplacer le contenu d'un mock existant (par exemple `front/public/mock/ai-response-debate-1.json`) par celui de l'un des fichiers de `front/public/mock/error-service/error-input/` : `ai-response-invalid-json.json`, `ai-response-summary-missing.json`, `ai-response-summary-not-text.json`.
 
 ## 7. À faire / à ne pas faire
 
