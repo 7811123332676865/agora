@@ -8,8 +8,21 @@
                 <div id="topic-container">
                     <h1>{{ d.topic }}</h1>
                     <div id="debate-buttons">
-                        <button>...</button>
-                        <button>Partager</button>
+                        <div class="actions-menu">
+                            <button
+                                type="button"
+                                class="debate-action debate-more"
+                                aria-label="Plus d'actions sur le débat"
+                                [attr.aria-expanded]="menuOpen()"
+                                (click)="menuOpen.update(o => !o)"
+                            >⋯</button>
+                            @if (menuOpen()) {
+                                <ul class="actions-menu-list">
+                                    <li><button type="button" (click)="reportDebate(d)">Signaler</button></li>
+                                </ul>
+                            }
+                        </div>
+                        <button type="button" class="debate-action debate-share">Partager</button>
                     </div>
                 </div>
                 @if(debateAuthor(); as a)
@@ -55,4 +68,14 @@
         </section>
     </article>
     @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" [debateId]="d.publicationId"/>}
+
+    <app-modal
+        [title]="reportTitle()"
+        [open]="reportDialog.target() !== null"
+        (closed)="reportDialog.close()"
+    >
+        @if (reportDialog.target(); as t) {
+            <app-report-content [target]="t" (closed)="reportDialog.close()" />
+        }
+    </app-modal>
 </section>

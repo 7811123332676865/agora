@@ -6,7 +6,7 @@
   @if (firstComments().length > 0) {
     <div class="comments">
       @for (c of firstComments(); track c.publicationId) {
-        <app-comment [comment]="c"/>
+        <app-comment [comment]="c" [showActions]="false"/>
       }
     </div>
   }

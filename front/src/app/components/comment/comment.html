@@ -3,7 +3,6 @@
     {
         <div class="comment-header">
             @if(user(); as u) {
-                <!-- @if(u.profilePicture){<img [src]="u.profilePicture">} -->
                 @if(u.profilePicture){<img [src]="u.profilePicture.source">}
                 @else {<img src="users/default-avatar.svg">}
                 <p>{{ u.username }}</p>
@@ -18,7 +17,21 @@
                 <button id="comment-downvote-button">⇓</button>
                 <p id="comment-relevance-score">{{ c.relevanceScore }}</p>
             </div>
-            <button>...</button>
+            @if (showActions()) {
+                <div class="actions-menu">
+                    <button
+                        type="button"
+                        aria-label="Plus d'actions sur le commentaire"
+                        [attr.aria-expanded]="menuOpen()"
+                        (click)="menuOpen.update(o => !o)"
+                    >...</button>
+                    @if (menuOpen()) {
+                        <ul class="actions-menu-list">
+                            <li><button type="button" (click)="report(c)">Signaler</button></li>
+                        </ul>
+                    }
+                </div>
+            }
             <button>Répondre</button>
         </div>
     }

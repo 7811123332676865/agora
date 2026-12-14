@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, OnDestroy, signal } from '@angular/core';
 import { CommentThread } from '../../comment-thread/comment-thread';
 import { Debate } from '../../../models/debate.model';
 import { DebateApiService } from '../../../services/debate-api.service';
@@ -9,17 +9,21 @@ import { SummaryCard } from '../../summary-card/summary-card';
 import { Forum } from '../../../models/forum.model';
 import { ForumApiService } from '../../../services/forum-api.service';
 import { RouterLink } from '@angular/router';
+import { Modal } from '../../modal/modal';
+import { ReportContent } from '../../report-content/report-content';
+import { ReportDialogService } from '../../../services/report-dialog.service';
 
 @Component({
-  imports: [CommentThread, SummaryCard, RouterLink],
+  imports: [CommentThread, SummaryCard, RouterLink, Modal, ReportContent],
   selector: 'app-debate-details',
   styleUrl: './debate-details.css',
   templateUrl: './debate-details.html',
 })
-export class DebateDetails {
+export class DebateDetails implements OnDestroy {
   private readonly debateApi = inject(DebateApiService);
   private readonly userApi = inject(UserApiService);
   private readonly forumApi = inject(ForumApiService);
+  protected readonly reportDialog = inject(ReportDialogService);
 
   debateId= input.required<string>();
   forumId= input.required<string>();
@@ -31,6 +35,12 @@ export class DebateDetails {
   focusedPicture = signal<Picture | undefined>(undefined);
 
   loading = signal(true);
+
+  protected readonly menuOpen = signal(false);
+
+  protected readonly reportTitle = computed(() =>
+    this.reportDialog.target()?.type === 'comment' ? 'Signaler ce commentaire' : 'Signaler ce débat',
+  );
 
   async ngOnInit(): Promise<void>
   {
@@ -54,5 +64,17 @@ export class DebateDetails {
     {
       this.loading.set(false);
     }
+  }
+
+  ngOnDestroy(): void
+  {
+    // Le service vit plus longtemps que la page : on ne laisse pas de signalement « ouvert »
+    this.reportDialog.close();
+  }
+
+  protected reportDebate(debate: Debate): void
+  {
+    this.menuOpen.set(false);
+    this.reportDialog.open({ type: 'debate', id: debate.publicationId, label: debate.topic });
   }
 }
