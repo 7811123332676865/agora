@@ -156,7 +156,12 @@ body {
 }
 
 /* Bouton « or » (section 7.3) : déclaré une seule fois ici, utilisable dans tous les composants */
+/* Bouton « or » (section 7.3) : déclaré une seule fois ici, utilisable dans tous les composants.
+   Fonctionne sur un <button> comme sur un lien <a> */
 .btn-primary {
+  display: inline-flex;       /* le lien devient un conteneur flex… */
+  align-items: center;        /* …qui centre son texte verticalement… */
+  justify-content: center;    /* …et horizontalement */
   min-height: 44px;
   padding: 0 22px;
   border: 1px solid var(--ocher);
@@ -164,9 +169,11 @@ body {
   background: var(--ocher);
   color: var(--onnavy);
   font: 600 15px/1 var(--font-body);
+  text-decoration: none;      /* pas de soulignement quand c'est un lien */
   cursor: pointer;
   white-space: nowrap;
 }
+
 .btn-primary:hover {
   background: #F0DC9A;
   border-color: #F0DC9A;
