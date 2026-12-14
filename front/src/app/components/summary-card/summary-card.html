@@ -1,69 +1,56 @@
-@if (loading()) {
-  <p role="status" id="summary-status">Chargement de la synthèse…</p>
-} @else if (error(); as message) {
-  <p role="alert" id="summary-error">{{ message }}</p>
-} @else if (summary()) {
-  <section class="summary" aria-labelledby="summary-heading">
-    <h2 class="summary-header" id="summary-heading">
-      <button
-        type="button"
-        class="summary-toggle"
-        (click)="toggle()"
-        [attr.aria-expanded]="expanded()"
-        aria-controls="summary-body"
+<!-- Zone de statut toujours présente : un lecteur d'écran n'annonce un message que si la zone existait avant lui. -->
+<p role="status" id="summary-status">@if (loading()) {Chargement de la synthèse…}</p>
+<!-- En-tête de la carte, partagé entre le cas normal et le cas d'échec : "unavailable" ajoute le badge « Analyse indisponible ». Un seul des deux cas est affiché : les ids restent uniques. -->
+<ng-template #cardHeader let-unavailable>
+  <h2 class="summary-header" id="summary-heading">
+    <button
+      type="button"
+      class="summary-toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="expanded()"
+      aria-controls="summary-body"
+    >
+      <svg
+        class="summary-star"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
       >
-        <svg
-          class="summary-star"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-        >
-          <use href="summary-star.svg#star" />
-        </svg>
-        <span class="summary-title">Synthèse</span>
-        <span class="chip">Générée par IA</span>
-        <svg
-          class="summary-chevron"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M6 15l6-6 6 6" />
-        </svg>
-      </button>
-    </h2>
+        <use href="summary-star.svg#star" />
+      </svg>
+      <span class="summary-title">Synthèse</span>
+      <span class="chip">Générée par IA</span>
+      @if (unavailable) {
+        <span class="chip chip--unavailable">Analyse indisponible</span>
+      }
+      <svg
+        class="summary-chevron"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 15l6-6 6 6" />
+      </svg>
+    </button>
+  </h2>
+</ng-template>
+@if (summary() && !loading()) {
+  <section class="summary" aria-labelledby="summary-heading">
+    <ng-container *ngTemplateOutlet="cardHeader; context: { $implicit: false }" />
 
     <div id="summary-body" class="summary-body" [hidden]="!expanded()">
       @if (hasNoStanceArguments()) {
-        <!-- Bannière provisoire (synthèse sans argument pour ni contre) : à remplacer par <app-error-list [scope]> + errorService.report(NO_STANCE_MESSAGE, …) quand feat/error-service sera fusionnée. -->
-        <div #noStanceRegion class="error-region" role="alert" aria-live="assertive" tabindex="-1">
-          @if (!noStanceDismissed()) {
-            <div class="error-item">
-              <div class="error-message">
-                <p class="error-text"><strong class="error-label">Erreur :</strong> {{ noStanceMessage }}</p>
-              </div>
-              <span class="error-actions">
-                <button
-                  type="button"
-                  class="error-action"
-                  (click)="dismissNoStance()"
-                  [attr.aria-label]="'Fermer : ' + noStanceMessage"
-                >
-                  Fermer
-                </button>
-              </span>
-            </div>
-          }
-        </div>
+        <!-- Synthèse sans argument pour ni contre : message d'ErrorService (fermable), enregistré par la carte. -->
+        <app-error-list [scope]="summaryScope" />
       } @else if (parsed(); as debate) {
         <p class="summary-text">{{ debate.summary }}</p>
 
@@ -116,18 +103,29 @@
         <!-- La date vient du Markdown ; le nombre de commentaires et d'arguments fusionnés sont en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
         <footer class="summary-footer">
           <p class="summary-meta">
-            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> · à partir de 612 commentaires · 38 arguments fusionnés en 6
+            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> ·
+            à partir de 612 commentaires · 38 arguments fusionnés en 6
           </p>
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
       } @else {
-        <!-- Le parser a refusé le format : Markdown brut rendu tel quel, dans le cadre de la carte. -->
+        <!-- Le parser a refusé le format : message d'ErrorService (fermable), puis Markdown brut dans le cadre de la carte. -->
+        <app-error-list [scope]="summaryScope" />
         <markdown class="summary-markdown" [data]="rawMarkdown()"></markdown>
 
         <footer class="summary-footer">
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
       }
+    </div>
+  </section>
+} @else if (error() && !loading()) {
+  <!-- Pas de synthèse (échec du chargement ou réponse illisible) : même carte que le cas normal, avec le badge « Analyse indisponible » ; son corps ne contient que le message d'erreur, sans bouton de fermeture (la carte resterait vide, et l'erreur disparaît au chargement suivant). -->
+  <section class="summary" aria-labelledby="summary-heading">
+    <ng-container *ngTemplateOutlet="cardHeader; context: { $implicit: true }" />
+
+    <div id="summary-body" class="summary-body" [hidden]="!expanded()">
+      <app-error-list [scope]="summaryScope" [closable]="false" />
     </div>
   </section>
 }
