@@ -1,8 +1,6 @@
-@if (loading()) {
-  <p role="status" id="summary-status">Chargement de la synthèse…</p>
-} @else if (error(); as message) {
-  <p role="alert" id="summary-error">{{ message }}</p>
-} @else if (summary()) {
+<!-- Zone de statut toujours présente : un lecteur d'écran n'annonce un message que si la zone existait avant lui. -->
+<p role="status" id="summary-status">@if (loading()) {Chargement de la synthèse…}</p>
+@if (summary() && !loading()) {
   <section class="summary" aria-labelledby="summary-heading">
     <h2 class="summary-header" id="summary-heading">
       <button
@@ -44,26 +42,8 @@
 
     <div id="summary-body" class="summary-body" [hidden]="!expanded()">
       @if (hasNoStanceArguments()) {
-        <!-- Bannière provisoire (synthèse sans argument pour ni contre) : à remplacer par <app-error-list [scope]> + errorService.report(NO_STANCE_MESSAGE, …) quand feat/error-service sera fusionnée. -->
-        <div #noStanceRegion class="error-region" role="alert" aria-live="assertive" tabindex="-1">
-          @if (!noStanceDismissed()) {
-            <div class="error-item">
-              <div class="error-message">
-                <p class="error-text"><strong class="error-label">Erreur :</strong> {{ noStanceMessage }}</p>
-              </div>
-              <span class="error-actions">
-                <button
-                  type="button"
-                  class="error-action"
-                  (click)="dismissNoStance()"
-                  [attr.aria-label]="'Fermer : ' + noStanceMessage"
-                >
-                  Fermer
-                </button>
-              </span>
-            </div>
-          }
-        </div>
+        <!-- Synthèse sans argument pour ni contre : message d'ErrorService (fermable), enregistré par la carte. -->
+        <app-error-list [scope]="summaryScope" />
       } @else if (parsed(); as debate) {
         <p class="summary-text">{{ debate.summary }}</p>
 
@@ -121,7 +101,8 @@
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
       } @else {
-        <!-- Le parser a refusé le format : Markdown brut rendu tel quel, dans le cadre de la carte. -->
+        <!-- Le parser a refusé le format : message d'ErrorService (fermable), puis Markdown brut dans le cadre de la carte. -->
+        <app-error-list [scope]="summaryScope" />
         <markdown class="summary-markdown" [data]="rawMarkdown()"></markdown>
 
         <footer class="summary-footer">
@@ -130,4 +111,7 @@
       }
     </div>
   </section>
+} @else if (error() && !loading()) {
+  <!-- Pas de synthèse (échec du chargement ou réponse illisible) : seul le message d'erreur s'affiche, sans bouton de fermeture : la carte resterait vide, et l'erreur disparaît au chargement suivant. -->
+  <app-error-list [scope]="summaryScope" [closable]="false" />
 }

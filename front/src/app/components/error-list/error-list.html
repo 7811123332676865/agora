@@ -1,0 +1,26 @@
+<!-- Zone toujours présente : un lecteur d'écran annonce chaque erreur dès qu'elle y apparaît. -->
+<div #region class="error-region" role="alert" aria-live="assertive" tabindex="-1">
+  @if (current(); as error) {
+    <!-- Même bloc d'une erreur à la suivante : le focus reste sur « Fermer ». -->
+    <div class="error-item">
+      <div class="error-message">
+        <p class="error-text"><strong class="error-label">Erreur :</strong> {{ error.message }}</p>
+      </div>
+      <span class="error-actions">
+        @if (errors().length > 1) {
+          <span class="error-count">1 sur {{ errors().length }}</span>
+        }
+        @if (closable()) {
+          <button
+            type="button"
+            class="error-action"
+            (click)="dismiss(error.id)"
+            [attr.aria-label]="'Fermer : ' + error.message"
+          >
+            Fermer
+          </button>
+        }
+      </span>
+    </div>
+  }
+</div>

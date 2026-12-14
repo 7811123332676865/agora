@@ -1,17 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
-  ElementRef,
   computed,
   effect,
   inject,
   input,
   linkedSignal,
-  signal,
-  viewChild,
 } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
-import { SummaryService } from '../../services/summary.service';
+import { SUMMARY_SCOPE, SummaryService } from '../../services/summary.service';
+import { ErrorService } from '../../services/error.service';
+import { ErrorList } from '../error-list/error-list';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 import { Debate } from '../../models/debate.model';
@@ -20,8 +19,11 @@ const GENERATED_AT_FORMAT = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long'
 
 export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n'a pas pu être générée.";
 
+/** Message affiché au-dessus du Markdown brut quand le parser refuse le format. */
+export const FORMAT_NOTICE = "Mise en forme indisponible : la synthèse est affichée telle que l'IA l'a rédigée.";
+
 @Component({
-  imports: [MarkdownComponent, NgTemplateOutlet],
+  imports: [MarkdownComponent, NgTemplateOutlet, ErrorList],
   selector: 'app-summary-card',
   styleUrl: './summary-card.css',
   templateUrl: './summary-card.html',
@@ -29,12 +31,23 @@ export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n
 export class SummaryCard {
   readonly debateId = input.required<Debate['publicationId']>();
   private readonly summaryService = inject(SummaryService);
+  private readonly errorService = inject(ErrorService);
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
-  readonly error = this.summaryService.error;
+  readonly error = computed(() => this.errorService.messageFor(SUMMARY_SCOPE));
+  protected readonly summaryScope = SUMMARY_SCOPE;
 
   constructor() {
     effect(() => void this.summaryService.getSummary(this.debateId()));
+    // Synthèse reçue mais format refusé par le parser : message enregistré dans le scope de la carte.
+    // getSummary() vide ce scope à chaque chargement : le message n'est pas enregistré deux fois.
+    effect(() => {
+      if (this.summary() && this.parsed() === null) {
+        this.errorService.report(FORMAT_NOTICE, SUMMARY_SCOPE);
+      } else if (this.hasNoStanceArguments()) {
+        this.errorService.report(NO_STANCE_MESSAGE, SUMMARY_SCOPE);
+      }
+    });
   }
 
   readonly parsed = computed(() => {
@@ -63,8 +76,6 @@ export class SummaryCard {
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
 
-  readonly noStanceMessage = NO_STANCE_MESSAGE;
-
   /** Vrai si la synthèse est bien formée mais n'a aucun argument pour ni contre (seulement des neutres). */
   readonly hasNoStanceArguments = computed(
     () =>
@@ -74,20 +85,12 @@ export class SummaryCard {
   );
 
   /**
-   * Repliée par défaut, sauf si la synthèse n'a aucun argument pour ni contre : la bannière d'erreur
+   * Repliée par défaut, sauf si la synthèse n'a aucun argument pour ni contre : le message d'erreur
    * du corps doit alors être visible d'emblée. Le bouton de repli reste utilisable ensuite.
    */
   readonly expanded = linkedSignal(() => this.hasNoStanceArguments());
 
-  readonly noStanceDismissed = signal(false);
-  private readonly noStanceRegion = viewChild<ElementRef<HTMLElement>>('noStanceRegion');
-
   toggle(): void {
     this.expanded.update((open) => !open);
-  }
-
-  dismissNoStance(): void {
-    this.noStanceDismissed.set(true);
-    this.noStanceRegion()?.nativeElement.focus();
   }
 }

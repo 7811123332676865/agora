@@ -2,9 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideMarkdown } from 'ngx-markdown';
-import { NO_STANCE_MESSAGE, SummaryCard } from './summary-card';
+import { FORMAT_NOTICE, NO_STANCE_MESSAGE, SummaryCard } from './summary-card';
+import { ErrorService } from '../../services/error.service';
+import { SUMMARY_SCOPE } from '../../services/summary.service';
 
-const SUMMARY_URL = '/mock/ai-summary/answers/ai-response-debate-1.json';
+const SUMMARY_URL = '/mock/ai-response-debate-1.json';
 
 // Les fichiers de public/mock sont ignorés par Git : les Markdown de test sont donc écrits ici.
 const VALID_MARKDOWN = `## Synthèse du débat
@@ -78,7 +80,7 @@ describe('SummaryCard', () => {
 
     httpMock = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(SummaryCard);
-    fixture.componentRef.setInput('debateId', 1);
+    fixture.componentRef.setInput('debateId', '1');
     fixture.detectChanges();
     element = fixture.nativeElement;
   });
@@ -93,12 +95,24 @@ describe('SummaryCard', () => {
     fixture.detectChanges();
   }
 
+  it('announces the loading in a status region that stays in the page', async () => {
+    const status = element.querySelector('[role="status"]');
+    expect(status?.textContent).toBe('Chargement de la synthèse…');
+
+    await respondWith({ summary: VALID_MARKDOWN });
+
+    // Même nœud, vidé : la zone existait avant le message, il est donc annoncé.
+    expect(element.querySelector('[role="status"]')).toBe(status);
+    expect(status?.textContent).toBe('');
+  });
+
   it('shows the structured card when the parser accepts the Markdown', async () => {
     await respondWith({ summary: VALID_MARKDOWN });
 
     expect(fixture.componentInstance.parsed()).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).not.toBeNull();
     expect(element.querySelector('markdown')).toBeNull();
+    expect(element.querySelector('app-error-list')).toBeNull();
   });
 
   it('renders the neutral section full width after the columns when neutral arguments exist', async () => {
@@ -132,6 +146,10 @@ describe('SummaryCard', () => {
     expect(fixture.componentInstance.parsed()).toBeNull();
     expect(element.querySelector('.summary-title')?.textContent).toBe('Synthèse');
     expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
+    // Le message passe par ErrorService (scope de la carte) et s'affiche au-dessus du Markdown brut.
+    expect(TestBed.inject(ErrorService).forScope(SUMMARY_SCOPE).map((error) => error.message)).toEqual([FORMAT_NOTICE]);
+    expect(element.querySelector('#summary-body app-error-list .error-text')?.textContent).toBe(`Erreur : ${FORMAT_NOTICE}`);
+    expect(element.querySelectorAll('app-error-list').length).toBe(1);
     expect(element.querySelector('#summary-body markdown')).not.toBeNull();
     expect(element.querySelector('#summary-body .columns')).toBeNull();
     expect(element.querySelector('#summary-body .btn-outline')?.textContent).toBe('Signaler la synthèse');
@@ -145,6 +163,16 @@ describe('SummaryCard', () => {
       (heading) => `${heading.tagName} ${heading.textContent}`,
     );
     expect(headings).toEqual(['H3 Arguments pour', 'H3 Arguments Contre']);
+  });
+
+  it('keeps the raw Markdown when the parser message is closed', async () => {
+    await respondWith({ summary: INVALID_MARKDOWN });
+
+    element.querySelector<HTMLButtonElement>('app-error-list .error-action')?.click();
+    fixture.detectChanges();
+
+    expect(element.querySelector('#summary-body .error-message')).toBeNull();
+    expect(element.querySelector('#summary-body markdown')).not.toBeNull();
   });
 
   it('keeps the raw Markdown collapsed until the header is clicked', async () => {
@@ -171,9 +199,10 @@ describe('SummaryCard', () => {
   it('shows the no-stance banner open by default, without columns, Markdown or footer', async () => {
     await respondWith({ summary: NEUTRAL_ONLY_MARKDOWN });
 
-    const alert = element.querySelector('[role="alert"]');
-    expect(alert?.textContent).toContain('Erreur :');
-    expect(alert?.textContent).toContain(NO_STANCE_MESSAGE);
+    // Le message passe par ErrorService (scope de la carte) et s'affiche avec app-error-list.
+    expect(TestBed.inject(ErrorService).forScope(SUMMARY_SCOPE).map((error) => error.message)).toEqual([NO_STANCE_MESSAGE]);
+    expect(element.querySelector('#summary-body app-error-list .error-text')?.textContent).toBe(`Erreur : ${NO_STANCE_MESSAGE}`);
+    expect(element.querySelectorAll('app-error-list').length).toBe(1);
     expect(element.querySelector<HTMLElement>('#summary-body')?.hidden).toBe(false);
     expect(element.querySelector('.summary-toggle')?.getAttribute('aria-expanded')).toBe('true');
     expect(element.querySelector('.columns')).toBeNull();
@@ -198,7 +227,7 @@ describe('SummaryCard', () => {
     element.querySelector<HTMLButtonElement>('.error-action')?.click();
     fixture.detectChanges();
 
-    const region = element.querySelector<HTMLElement>('[role="alert"]');
+    const region = element.querySelector<HTMLElement>('app-error-list [role="alert"]');
     expect(element.querySelector('.error-item')).toBeNull();
     expect(region).not.toBeNull();
     expect(document.activeElement).toBe(region);
@@ -210,7 +239,9 @@ describe('SummaryCard', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(element.querySelector('#summary-error')?.textContent).toBe("La synthèse n'a pas pu être chargée.");
+    expect(element.querySelector('app-error-list .error-text')?.textContent).toBe(
+      "Erreur : La synthèse n'a pas pu être chargée.",
+    );
     expect(element.querySelector('section.summary')).toBeNull();
   });
 });
