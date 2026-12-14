@@ -1,9 +1,11 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { Comment as CommentModel } from '../../models/comment.model';
 import { MergedArgument } from '../../models/mergedArgument.model';
+import { Modal } from '../modal/modal';
+import { MergedComment } from './merged-comment/merged-comment';
 
 @Component({
-  imports: [],
+  imports: [Modal, MergedComment],
   selector: 'app-argument-card',
   styleUrl: './argument-card.css',
   templateUrl: './argument-card.html',
@@ -15,9 +17,5 @@ export class ArgumentCard {
 
   readonly mergedCount = computed(() => this.argument().publicationIds.length);
 
-  readonly expanded = signal(false);
-
-  toggle(): void {
-    this.expanded.update((value) => !value);
-  }
+  readonly open = signal(false);
 }

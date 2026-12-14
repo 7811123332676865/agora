@@ -3,6 +3,8 @@
 }
 
 .argument {
+  position: relative;
+  cursor: pointer;
   padding: 14px 16px;
   border: 1.5px solid var(--beige);
   border-radius: 8px;
@@ -69,7 +71,25 @@
   color: var(--mute);
 }
 
+.open-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.open-overlay:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 2px;
+}
+
 .footer button {
+  position: relative;
+  z-index: 1;
   min-width: 28px;
   height: 30px;
   border: 1px solid var(--line);
@@ -96,55 +116,75 @@
   white-space: nowrap;
 }
 
-.merged-toggle {
-  margin-top: 6px;
-  padding: 2px 0;
-  border: 0;
-  background: transparent;
-  color: var(--mute);
-  font-family: var(--font-body);
-  font-size: 13px;
-  cursor: pointer;
+.dialog-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--onnavy);
+  background: var(--beige);
+  border-radius: 4px;
+  padding: 2px 8px;
 }
 
-.merged-toggle:hover {
-  text-decoration: underline;
+.dialog-text {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sand2);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.merged-toggle:focus-visible {
-  outline: 2px solid var(--beige);
-  outline-offset: 2px;
+.dialog-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
-.merged {
+.dialog-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 8px 0 0 10px;
-  padding: 0 0 0 12px;
-  border-left: 2px solid var(--line);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.merged-comment {
+.dialog-foot {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
   font-size: 13px;
 }
 
-.merged-comment p {
+.dialog-foot p {
   margin: 0;
 }
 
-.merged-score {
-  margin-left: auto;
-  color: var(--beige);
+.report {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--danger);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--danger);
+  font-size: 13px;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.report:focus-visible {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
 }

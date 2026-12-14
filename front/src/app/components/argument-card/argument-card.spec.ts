@@ -2,6 +2,22 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ArgumentCard } from './argument-card';
 import { MergedArgument } from '../../models/mergedArgument.model';
 import { Comment as CommentModel } from '../../models/comment.model';
+import { User } from '../../models/user.model';
+import { UserApiService } from '../../services/user-api.service';
+
+const USER: User = {
+  debaterId: 'u1',
+  email: 'a@b.c',
+  username: 'alice',
+  bio: undefined,
+  country: undefined,
+  registeredAt: new Date(),
+  emailVerifiedAt: new Date(),
+  lastLoginAt: new Date(),
+  updatedAt: new Date(),
+  deletedAt: undefined,
+  profilePicture: undefined,
+};
 
 const ARG: MergedArgument = {
   argumentId: 'arg-1',
@@ -46,6 +62,7 @@ describe('ArgumentCard', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ArgumentCard],
+      providers: [{ provide: UserApiService, useValue: { getById: () => Promise.resolve(USER) } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ArgumentCard);
@@ -78,45 +95,59 @@ describe('ArgumentCard', () => {
     expect(fixture.nativeElement.querySelector('.score')?.textContent).toContain('7');
   });
 
-  describe('commentaires fusionnés', () => {
-    const toggleButton = (): HTMLButtonElement | null =>
-      fixture.nativeElement.querySelector('.merged-toggle');
-    const items = (): NodeListOf<HTMLElement> =>
-      fixture.nativeElement.querySelectorAll('.merged .merged-comment');
+  describe('pop-up des commentaires fusionnés', () => {
+    const overlay = (): HTMLButtonElement | null => fixture.nativeElement.querySelector('.open-overlay');
+    const dialog = (): HTMLDialogElement | null => fixture.nativeElement.querySelector('dialog');
 
-    it('n’affiche ni bouton ni liste sans commentaires fusionnés', () => {
-      expect(toggleButton()).toBeNull();
-      expect(fixture.nativeElement.querySelector('.merged')).toBeNull();
-    });
-
-    it('affiche un bouton replié quand des commentaires sont fournis', async () => {
+    beforeEach(async () => {
+      // happy-dom/jsdom n'implémentent pas showModal/close : on simule l'attribut open.
+      HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement): void {
+        this.open = true;
+      };
+      HTMLDialogElement.prototype.close = function (this: HTMLDialogElement): void {
+        this.open = false;
+        this.dispatchEvent(new Event('close'));
+      };
       fixture.componentRef.setInput('mergedComments', MERGED);
       await fixture.whenStable();
-
-      expect(toggleButton()?.textContent?.trim()).toBe('Voir les 3 commentaires fusionnés');
-      expect(toggleButton()?.getAttribute('aria-expanded')).toBe('false');
-      expect(items()).toHaveLength(0);
     });
 
-    it('déplie la liste au clic puis la masque au second clic', async () => {
-      fixture.componentRef.setInput('mergedComments', MERGED);
-      await fixture.whenStable();
+    it('est fermée au départ', () => {
+      expect(fixture.componentInstance.open()).toBe(false);
+      expect(dialog()?.open).toBe(false);
+    });
 
-      toggleButton()?.click();
+    it('s’ouvre au clic sur le bouton de la carte', async () => {
+      expect(overlay()?.getAttribute('aria-label')).toBe('Voir les 3 commentaires de cet argument');
+      overlay()?.click();
       await fixture.whenStable();
-      expect(items()).toHaveLength(3);
-      expect(Array.from(items()).map((li) => li.querySelector('p')?.textContent)).toEqual([
-        'Premier commentaire',
-        'Deuxième commentaire',
-        'Troisième commentaire',
-      ]);
-      expect(toggleButton()?.getAttribute('aria-expanded')).toBe('true');
-      expect(toggleButton()?.textContent?.trim()).toBe('Masquer les 3 commentaires fusionnés');
+      expect(fixture.componentInstance.open()).toBe(true);
+      expect(dialog()?.open).toBe(true);
+    });
 
-      toggleButton()?.click();
+    it('ne s’ouvre pas au clic sur ▲', async () => {
+      const up = fixture.nativeElement.querySelector('.footer button[aria-label="Voter pour"]');
+      up?.click();
       await fixture.whenStable();
-      expect(items()).toHaveLength(0);
-      expect(toggleButton()?.getAttribute('aria-expanded')).toBe('false');
+      expect(fixture.componentInstance.open()).toBe(false);
+    });
+
+    it('affiche badge, texte, titre et commentaires', async () => {
+      overlay()?.click();
+      await fixture.whenStable();
+      const d = dialog();
+      expect(d?.textContent).toContain('Fusion de 3 commentaires · score 12');
+      expect(d?.querySelector('.dialog-text')?.textContent).toContain(ARG.argumentText);
+      expect(d?.querySelector('h3')?.textContent?.trim()).toBe('Les 3 commentaires qui composent cet argument');
+      expect(d?.querySelectorAll('app-merged-comment')).toHaveLength(3);
+    });
+
+    it('repasse à open false à la fermeture', async () => {
+      overlay()?.click();
+      await fixture.whenStable();
+      dialog()?.close();
+      await fixture.whenStable();
+      expect(fixture.componentInstance.open()).toBe(false);
     });
   });
 });

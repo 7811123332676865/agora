@@ -1,4 +1,10 @@
 <article class="argument" [attr.aria-label]="'Argument : fusion de ' + mergedCount() + ' commentaires'">
+  <button
+    type="button"
+    class="open-overlay"
+    [attr.aria-label]="'Voir les ' + mergedCount() + ' commentaires de cet argument'"
+    (click)="open.set(true)"
+  ></button>
   <header class="head">
     <span class="label"><span aria-hidden="true">✦</span> Argument</span>
     <span class="badge">Fusion de {{ mergedCount() }} commentaires</span>
@@ -14,24 +20,30 @@
     <button type="button" class="reply">Répondre</button>
   </div>
 </article>
-@if (mergedComments().length > 0) {
-  <button
-    type="button"
-    class="merged-toggle"
-    [attr.aria-expanded]="expanded()"
-    [attr.aria-controls]="'merged-' + argument().argumentId"
-    (click)="toggle()"
-  >
-    {{ expanded() ? 'Masquer' : 'Voir' }} les {{ mergedComments().length }} commentaires fusionnés
-  </button>
-  @if (expanded()) {
-    <ul class="merged" [id]="'merged-' + argument().argumentId">
-      @for (comment of mergedComments(); track comment.publicationId) {
-        <li class="merged-comment">
-          <p>{{ comment.text }}</p>
-          <span class="merged-score" [attr.aria-label]="'Score ' + comment.relevanceScore">{{ comment.relevanceScore }}</span>
-        </li>
-      }
-    </ul>
-  }
-}
+<app-modal title="Argument" [open]="open()" (closed)="open.set(false)" [wide]="true">
+  <span modal-title-aside class="dialog-badge">
+    Fusion de {{ mergedCount() }} commentaires · score {{ argument().sharedRelevanceScore }}
+  </span>
+  <p class="dialog-text">{{ argument().argumentText }}</p>
+  <h3 class="dialog-title">
+    @if (mergedComments().length === 1) {
+      Le commentaire qui compose cet argument
+    } @else {
+      Les {{ mergedComments().length }} commentaires qui composent cet argument
+    }
+  </h3>
+  <ul class="dialog-list">
+    @for (c of mergedComments(); track c.publicationId) {
+      <li><app-merged-comment [comment]="c" /></li>
+    }
+  </ul>
+  <div class="dialog-foot">
+    <p>Un commentaire n'a pas sa place dans cet argument, ou le texte fusionné le déforme ?</p>
+    <button type="button" class="report">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+      </svg>
+      Signaler une erreur
+    </button>
+  </div>
+</app-modal>

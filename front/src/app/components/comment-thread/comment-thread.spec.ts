@@ -2,7 +2,8 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ARGUMENTS_REFRESH_MS, COMMENTS_SCOPE, CommentThread } from './comment-thread';
+import { ARGUMENTS_REFRESH_MS, CommentThread } from './comment-thread';
+import { COMMENTS_SCOPE } from '../../models/comment-scopes';
 import { ErrorService } from '../../services/error.service';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
 import { CommentApiService } from '../../services/comment-api.service';
@@ -130,7 +131,7 @@ describe('CommentThread', () => {
     expect(result[0].comments.map((c) => c.publicationId)).toEqual(['30203', '30201']);
 
     expect(fixture.nativeElement.querySelector('app-argument-card')?.textContent).toContain(
-      'Voir les 2 commentaires fusionnés',
+      'Les 2 commentaires qui composent cet argument',
     );
   });
 
