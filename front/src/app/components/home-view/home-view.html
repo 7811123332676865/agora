@@ -1,0 +1,48 @@
+<h1 class="tagline">
+  Construire ensemble des <strong>arguments</strong>, pas seulement des opinions
+</h1>
+
+<form class="start-debate" (submit)="launchDebate($event)">
+  <span class="start-avatar" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="9" r="3.6" />
+      <path d="M5 20C5.6 15.8 8.4 14.2 12 14.2s6.4 1.6 7 5.8" />
+    </svg>
+  </span>
+  <label for="new-debate" class="sr-only">Quelle question voulez-vous soumettre au débat ?</label>
+  <input id="new-debate" type="text" [formField]="newTopicForm"
+         placeholder="Quelle question voulez-vous soumettre au débat ?" />
+  <button type="submit" class="btn-primary">Lancer un débat</button>
+</form>
+
+<div class="tabs" role="group" aria-label="Trier les débats">
+  @for (tab of tabs; track tab.id) {
+    <button type="button" class="tab"
+            [attr.aria-pressed]="activeTab() === tab.id"
+            (click)="activeTab.set(tab.id)">
+      {{ tab.label }}
+    </button>
+  }
+</div>
+
+<section class="recent-searches" aria-labelledby="recent-searches-title">
+  <h2 id="recent-searches-title">D’après vos recherches récentes</h2>
+
+  <ul class="chips" aria-label="Filtrer par recherche récente">
+    @for (search of recentSearches; track search) {
+      <li><button type="button" class="chip">{{ search }}</button></li>
+    }
+  </ul>
+
+  <p>Ces recherches orientent les débats proposés dans votre fil « Pour vous ».</p>
+</section>
+
+<section aria-labelledby="featured-title">
+  <h2 id="featured-title" class="sr-only">Débats proposés</h2>
+
+  @for (d of featuredDebates(); track d.publicationId) {
+    <app-debate [debateId]="d.publicationId" [forumId]="d.forumId"/>
+  } @empty {
+    <p>Aucun débat à afficher pour le moment.</p>
+  }
+</section>

@@ -31,4 +31,13 @@ export class DebateApiService {
         const debates = await this.getAll();          // un seul chargement du fichier
         return debates.filter(d => ids.includes(d.publicationId));
     }
+
+    async getFeatured(count = 3): Promise<Debate[]>
+{
+    const debates = await this.getAll();
+    return debates
+        .filter(d => !d.deletedAt && !d.closedAt)                         // ni supprimés, ni fermés
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())  // du plus récent au plus ancien
+        .slice(0, count);                                               // on garde les N premiers
+}
 }
