@@ -1,44 +1,51 @@
 <!-- Zone de statut toujours présente : un lecteur d'écran n'annonce un message que si la zone existait avant lui. -->
 <p role="status" id="summary-status">@if (loading()) {Chargement de la synthèse…}</p>
+<!-- En-tête de la carte, partagé entre le cas normal et le cas d'échec : "unavailable" ajoute le badge « Analyse indisponible ». Un seul des deux cas est affiché : les ids restent uniques. -->
+<ng-template #cardHeader let-unavailable>
+  <h2 class="summary-header" id="summary-heading">
+    <button
+      type="button"
+      class="summary-toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="expanded()"
+      aria-controls="summary-body"
+    >
+      <svg
+        class="summary-star"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+      >
+        <use href="summary-star.svg#star" />
+      </svg>
+      <span class="summary-title">Synthèse</span>
+      <span class="chip">Générée par IA</span>
+      @if (unavailable) {
+        <span class="chip chip--unavailable">Analyse indisponible</span>
+      }
+      <svg
+        class="summary-chevron"
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 15l6-6 6 6" />
+      </svg>
+    </button>
+  </h2>
+</ng-template>
 @if (summary() && !loading()) {
   <section class="summary" aria-labelledby="summary-heading">
-    <h2 class="summary-header" id="summary-heading">
-      <button
-        type="button"
-        class="summary-toggle"
-        (click)="toggle()"
-        [attr.aria-expanded]="expanded()"
-        aria-controls="summary-body"
-      >
-        <svg
-          class="summary-star"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-        >
-          <use href="summary-star.svg#star" />
-        </svg>
-        <span class="summary-title">Synthèse</span>
-        <span class="chip">Générée par IA</span>
-        <svg
-          class="summary-chevron"
-          aria-hidden="true"
-          focusable="false"
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M6 15l6-6 6 6" />
-        </svg>
-      </button>
-    </h2>
+    <ng-container *ngTemplateOutlet="cardHeader; context: { $implicit: false }" />
 
     <div id="summary-body" class="summary-body" [hidden]="!expanded()">
       @if (hasNoStanceArguments()) {
@@ -96,7 +103,8 @@
         <!-- La date vient du Markdown ; le nombre de commentaires et d'arguments fusionnés sont en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
         <footer class="summary-footer">
           <p class="summary-meta">
-            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> · à partir de 612 commentaires · 38 arguments fusionnés en 6
+            Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> ·
+            à partir de 612 commentaires · 38 arguments fusionnés en 6
           </p>
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>
@@ -112,6 +120,12 @@
     </div>
   </section>
 } @else if (error() && !loading()) {
-  <!-- Pas de synthèse (échec du chargement ou réponse illisible) : seul le message d'erreur s'affiche, sans bouton de fermeture : la carte resterait vide, et l'erreur disparaît au chargement suivant. -->
-  <app-error-list [scope]="summaryScope" [closable]="false" />
+  <!-- Pas de synthèse (échec du chargement ou réponse illisible) : même carte que le cas normal, avec le badge « Analyse indisponible » ; son corps ne contient que le message d'erreur, sans bouton de fermeture (la carte resterait vide, et l'erreur disparaît au chargement suivant). -->
+  <section class="summary" aria-labelledby="summary-heading">
+    <ng-container *ngTemplateOutlet="cardHeader; context: { $implicit: true }" />
+
+    <div id="summary-body" class="summary-body" [hidden]="!expanded()">
+      <app-error-list [scope]="summaryScope" [closable]="false" />
+    </div>
+  </section>
 }
