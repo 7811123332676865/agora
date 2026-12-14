@@ -11,17 +11,18 @@
                         <div class="actions-menu">
                             <button
                                 type="button"
+                                class="debate-action debate-more"
                                 aria-label="Plus d'actions sur le débat"
                                 [attr.aria-expanded]="menuOpen()"
                                 (click)="menuOpen.update(o => !o)"
-                            >...</button>
+                            >⋯</button>
                             @if (menuOpen()) {
                                 <ul class="actions-menu-list">
                                     <li><button type="button" (click)="reportDebate(d)">Signaler</button></li>
                                 </ul>
                             }
                         </div>
-                        <button>Partager</button>
+                        <button type="button" class="debate-action debate-share">Partager</button>
                     </div>
                 </div>
                 @if(debateAuthor(); as a)
@@ -46,7 +47,24 @@
             }
         </div>
         <section id="forum-info-container">
-            <!-- ...ton bloc commenté, inchangé... -->
+            <!-- @if(debate(); as d)
+            {
+                <div>
+                    <h4>Forum</h4>
+                    <h2> {{ d.forum.title }} </h2>
+                    <a href="forum/{{d.forum.forumId}}">{{d.forum.title}}</a>
+                </div>
+                <hr>
+                <div>
+                    <h3>Règles de modération</h3>
+                    <ul>
+                        @for(rule of d.forum.moderationRules; track ???)
+                        {
+                            <li>rule</li>
+                        }
+                    </ul>
+                </div>
+            } -->
         </section>
     </article>
     @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" [debateId]="d.publicationId"/>}

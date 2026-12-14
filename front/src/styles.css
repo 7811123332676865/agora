@@ -222,3 +222,32 @@ button
 {
     cursor: pointer;
 }
+
+/* Menu « ⋯ » (débat et commentaires) : la liste flotte sous le bouton, alignée à droite */
+.actions-menu
+{
+    position: relative;
+}
+
+.actions-menu-list
+{
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    min-width: 160px;
+    margin: 4px 0 0;
+    padding: 4px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.actions-menu-list button
+{
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    text-align: left;
+}
