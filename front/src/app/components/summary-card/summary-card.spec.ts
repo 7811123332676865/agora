@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideMarkdown } from 'ngx-markdown';
 import { FORMAT_NOTICE, NO_STANCE_MESSAGE, SummaryCard } from './summary-card';
 import { ErrorService } from '../../services/error.service';
-import { SUMMARY_SCOPE } from '../../services/summary.service';
+import { SUMMARY_SCOPE } from '../../services/summary-api.service';
 
 const SUMMARY_URL = '/mock/ai-response-debate-1.json';
 

@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ArgumentList } from './argument-list';
-import { SummaryArgument } from '../../../models/debate-summary';
+import { SummaryArgument } from '../../../models/debateSummary.model';
 
 const argumentOf = (title: string, contributionCount: number): SummaryArgument => ({
   stance: 'FOR',

@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+
+.argument {
+  padding: 14px 16px;
+  border: 1.5px solid var(--beige);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--beige) 8%, transparent), transparent 60%),
+    var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.label {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--beige);
+  /* « ✦ Argument » reste sur une ligne et garde toujours sa largeur */
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--onnavy);
+  background: var(--beige);
+  border-radius: 4px;
+  padding: 2px 8px;
+  /* Sur une ligne ; si la carte est trop étroite, le texte est coupé avec « … » (le nombre reste lu via l'aria-label de la carte) */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.text {
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer,
+.votes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.votes {
+  margin-right: auto;
+}
+
+.score {
+  color: var(--mute);
+}
+
+.footer button {
+  min-width: 28px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--beige);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.footer button:hover {
+  border-color: var(--beige);
+}
+
+.footer button:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 2px;
+}
+
+.footer .reply {
+  padding: 0 10px;
+  border-color: var(--beige);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.merged-toggle {
+  margin-top: 6px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.merged-toggle:hover {
+  text-decoration: underline;
+}
+
+.merged-toggle:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 2px;
+}
+
+.merged {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0 10px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.merged-comment {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.merged-comment p {
+  margin: 0;
+}
+
+.merged-score {
+  margin-left: auto;
+  color: var(--beige);
+  font-weight: 700;
+}

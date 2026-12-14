@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { SUMMARY_SCOPE, SummaryService } from './summary.service';
+import { SUMMARY_SCOPE, SummaryApiService } from './summary-api.service';
 import { ErrorService } from './error.service';
 
 const ERROR_MESSAGE = "La synthèse n'a pas pu être chargée.";
 const INVALID_MESSAGE = 'La synthèse reçue est illisible.';
 
-describe('SummaryService', () => {
-  let service: SummaryService;
+describe('SummaryApiService', () => {
+  let service: SummaryApiService;
   let errorService: ErrorService;
   let httpMock: HttpTestingController;
 
@@ -16,7 +16,7 @@ describe('SummaryService', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
-    service = TestBed.inject(SummaryService);
+    service = TestBed.inject(SummaryApiService);
     errorService = TestBed.inject(ErrorService);
     httpMock = TestBed.inject(HttpTestingController);
     // report() écrit l'erreur technique dans la console : silencieux pendant les tests.

@@ -7,7 +7,7 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { MarkdownComponent } from 'ngx-markdown';
-import { SUMMARY_SCOPE, SummaryService } from '../../services/summary.service';
+import { SUMMARY_SCOPE, SummaryApiService } from '../../services/summary-api.service';
 import { ErrorService } from '../../services/error.service';
 import { ErrorList } from '../error-list/error-list';
 import { ArgumentList } from './argument-list/argument-list';
@@ -30,7 +30,7 @@ export const FORMAT_NOTICE = "Mise en forme indisponible : la synthèse est affi
 })
 export class SummaryCard {
   readonly debateId = input.required<Debate['publicationId']>();
-  private readonly summaryService = inject(SummaryService);
+  private readonly summaryService = inject(SummaryApiService);
   private readonly errorService = inject(ErrorService);
   readonly summary = this.summaryService.summary;
   readonly loading = this.summaryService.loading;
