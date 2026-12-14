@@ -20,8 +20,8 @@
     <button type="button" class="reply">Répondre</button>
   </div>
 </article>
-<app-modal title="Argument" [open]="open()" (closed)="open.set(false)" [wide]="true">
-  <span modal-title-aside class="dialog-badge">
+<app-modal class="argument-modal" title="Argument" [open]="open()" (closed)="open.set(false)">
+  <span class="dialog-badge">
     Fusion de {{ mergedCount() }} commentaires · score {{ argument().sharedRelevanceScore }}
   </span>
   <p class="dialog-text">{{ argument().argumentText }}</p>

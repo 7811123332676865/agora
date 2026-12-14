@@ -9,7 +9,6 @@ let nextId = 0;
 export class Modal {
   readonly title = input.required<string>();
   readonly open = input(false);
-  readonly wide = input(false);
   readonly closed = output();
 
   protected readonly titleId = `modal-title-${nextId++}`;

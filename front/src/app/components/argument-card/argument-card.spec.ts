@@ -136,7 +136,8 @@ describe('ArgumentCard', () => {
       overlay()?.click();
       await fixture.whenStable();
       const d = dialog();
-      expect(d?.textContent).toContain('Fusion de 3 commentaires · score 12');
+      expect(d?.querySelector('.dialog-badge')?.textContent).toContain('Fusion de 3 commentaires · score 12');
+      expect(fixture.nativeElement.querySelector('app-modal')?.classList.contains('argument-modal')).toBe(true);
       expect(d?.querySelector('.dialog-text')?.textContent).toContain(ARG.argumentText);
       expect(d?.querySelector('h3')?.textContent?.trim()).toBe('Les 3 commentaires qui composent cet argument');
       expect(d?.querySelectorAll('app-merged-comment')).toHaveLength(3);

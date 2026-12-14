@@ -222,3 +222,40 @@ button
 {
     cursor: pointer;
 }
+
+/*
+ * Pop-up d'un argument fusionné (app-modal.argument-modal)
+ * Règles globales (le <dialog> est dans le template de app-modal, hors portée des styles du composant).
+ * Non couchées (hors @layer) : elles l'emportent sur les utilitaires Tailwind de modal.html
+ * (max-w-[520px], border-line, text-mute) sans !important. Tout est préfixé par .argument-modal.
+ */
+.argument-modal dialog
+{
+    max-width: 600px;
+    border: 2px solid var(--beige);
+}
+
+.argument-modal header button
+{
+    border: 1px solid var(--beige);
+    border-radius: 8px;
+    color: var(--beige);
+}
+
+.argument-modal header button:hover
+{
+    background: color-mix(in srgb, var(--beige) 15%, transparent);
+}
+
+.argument-modal h2::before
+{
+    /* Même étoile fine que la carte Synthèse (public/summary-star.svg), colorée par le masque. Décorative. */
+    content: "" / "";
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    background: var(--beige);
+    mask: url("/summary-star.svg") center / contain no-repeat;
+}
