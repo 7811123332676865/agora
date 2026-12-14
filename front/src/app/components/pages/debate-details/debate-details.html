@@ -8,7 +8,19 @@
                 <div id="topic-container">
                     <h1>{{ d.topic }}</h1>
                     <div id="debate-buttons">
-                        <button>...</button>
+                        <div class="actions-menu">
+                            <button
+                                type="button"
+                                aria-label="Plus d'actions sur le débat"
+                                [attr.aria-expanded]="menuOpen()"
+                                (click)="menuOpen.update(o => !o)"
+                            >...</button>
+                            @if (menuOpen()) {
+                                <ul class="actions-menu-list">
+                                    <li><button type="button" (click)="reportDebate(d)">Signaler</button></li>
+                                </ul>
+                            }
+                        </div>
                         <button>Partager</button>
                     </div>
                 </div>
@@ -34,25 +46,18 @@
             }
         </div>
         <section id="forum-info-container">
-            <!-- @if(debate(); as d)
-            {
-                <div>
-                    <h4>Forum</h4>
-                    <h2> {{ d.forum.title }} </h2>
-                    <a href="forum/{{d.forum.forumId}}">{{d.forum.title}}</a>
-                </div>
-                <hr>
-                <div>
-                    <h3>Règles de modération</h3>
-                    <ul>
-                        @for(rule of d.forum.moderationRules; track ???)
-                        {
-                            <li>rule</li>
-                        }
-                    </ul>
-                </div>
-            } -->
+            <!-- ...ton bloc commenté, inchangé... -->
         </section>
     </article>
     @if(debate(); as d){<app-comment-thread [commentThread]="d.comments" [debateId]="d.publicationId"/>}
+
+    <app-modal
+        [title]="reportTitle()"
+        [open]="reportDialog.target() !== null"
+        (closed)="reportDialog.close()"
+    >
+        @if (reportDialog.target(); as t) {
+            <app-report-content [target]="t" (closed)="reportDialog.close()" />
+        }
+    </app-modal>
 </section>

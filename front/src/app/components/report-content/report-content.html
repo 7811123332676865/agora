@@ -1,0 +1,46 @@
+<form class="flex flex-col gap-5" [formRoot]="reportForm">
+  <p class="text-[15px]">
+    Pourquoi signalez-vous {{ targetText() }} <strong>{{ target().label }}</strong> ?
+    Votre signalement reste anonyme.
+  </p>
+
+  <fieldset
+    class="flex min-w-0 flex-col gap-1"
+    [attr.aria-describedby]="'report-reason-error-' + uid"
+  >
+    <legend class="mb-1 text-sm font-semibold">
+      Raisons<span class="text-danger" aria-hidden="true">*</span>
+    </legend>
+    <div class="grid gap-x-4 desk:grid-cols-2">
+      @for (reason of reasons; track reason.value) {
+        <label class="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px]">
+          <input
+            class="size-5 flex-none accent-accent"
+            type="checkbox"
+            [formField]="reportForm.reasons[reason.value]"
+          />
+          {{ reason.label }}
+        </label>
+      }
+    </div>
+    <app-field-error [attr.id]="'report-reason-error-' + uid" [field]="reportForm.reasons" />
+  </fieldset>
+
+  <div class="flex flex-wrap justify-end gap-x-3 gap-y-2.5 border-t border-line pt-4">
+    <!-- type="button" : sinon ce bouton soumettrait le formulaire -->
+    <button
+      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-accent bg-surface px-[22px] text-[15px] font-semibold text-accent hover:bg-sand2"
+      type="button"
+      (click)="closed.emit()"
+    >
+      Annuler
+    </button>
+    <!-- type="submit" : déclenche la validation puis submission.action (vide pour l'instant) -->
+    <button
+      class="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-ocher bg-ocher px-[22px] text-[15px] font-semibold text-onaccent hover:bg-gold-hover"
+      type="submit"
+    >
+      Valider
+    </button>
+  </div>
+</form>
