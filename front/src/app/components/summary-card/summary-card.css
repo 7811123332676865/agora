@@ -148,41 +148,6 @@
   color: var(--mute);
 }
 
-.column ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.column li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 12px 0;
-}
-
-.column li + li {
-  border-top: 1px solid var(--line);
-}
-
-.argument-title {
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.argument-text {
-  margin: 0;
-  color: var(--text-long);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.argument-count {
-  color: var(--mute);
-  font-size: 13px;
-}
-
 .consensus {
   margin: 0;
   padding: 12px 16px;

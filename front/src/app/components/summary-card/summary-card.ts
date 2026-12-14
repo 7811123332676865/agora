@@ -1,4 +1,3 @@
-import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   computed,
@@ -11,6 +10,7 @@ import { MarkdownComponent } from 'ngx-markdown';
 import { SUMMARY_SCOPE, SummaryService } from '../../services/summary.service';
 import { ErrorService } from '../../services/error.service';
 import { ErrorList } from '../error-list/error-list';
+import { ArgumentList } from './argument-list/argument-list';
 import { parseDebateSummary } from '../../utils/parse-debate-summary';
 import { fitRawMarkdown } from '../../utils/fit-raw-markdown';
 import { Debate } from '../../models/debate.model';
@@ -23,7 +23,7 @@ export const NO_STANCE_MESSAGE = "Aucun argument pour ou contre : la synthèse n
 export const FORMAT_NOTICE = "Mise en forme indisponible : la synthèse est affichée telle que l'IA l'a rédigée.";
 
 @Component({
-  imports: [MarkdownComponent, NgTemplateOutlet, ErrorList],
+  imports: [MarkdownComponent, ErrorList, ArgumentList],
   selector: 'app-summary-card',
   styleUrl: './summary-card.css',
   templateUrl: './summary-card.html',
