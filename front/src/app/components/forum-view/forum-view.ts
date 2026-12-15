@@ -1,7 +1,6 @@
 import { Component, inject, input, computed, signal, OnInit } from '@angular/core';
 import { ForumApiService } from '../../services/forum-api.service';
 import { Forum } from '../../models/forum.model';
-import { RouterLink } from '@angular/router';
 import { FormField, form } from '@angular/forms/signals';
 import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
 import { DebateCard } from '../debate/debate';
@@ -10,7 +9,7 @@ import { LastForumService } from '../../services/last-forum.service';
 
 
 @Component({
-  imports: [DebateCard, FormField, RouterLink, ForumRightBar],
+  imports: [DebateCard, FormField, ForumRightBar],
   selector: 'app-forum-view',
   styleUrl: './forum-view.css',
   templateUrl: './forum-view.html',
