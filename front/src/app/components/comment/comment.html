@@ -1,5 +1,5 @@
 <div>
-    @if (comment(); as c) 
+    @if (comment(); as c)
     {
         <div class="comment-header">
             @if(user(); as u) {
@@ -32,7 +32,16 @@
                     }
                 </div>
             }
-            <button>Répondre</button>
+            <button (click)="showReply.set(true)" >Répondre</button>
         </div>
     }
 </div>
+
+@if(showReply()){
+  <app-modal title="Répondre" [open]="showReply()">
+    @if (comment(); as c)
+    {
+      <app-reply-block [commentId]="c.publicationId" (replyClosed)="showReply.set(false)"></app-reply-block>
+    }
+  </app-modal>
+}

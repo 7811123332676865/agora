@@ -1,8 +1,8 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
-import { Comment } from "../../models/comment.model";
-import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
-import { CommentApiService } from '../../services/comment-api.service';
-import { CommentNode } from '../../models/commentNode.model';
+import {Component, computed, inject, input, signal} from '@angular/core';
+import {Comment} from "../../models/comment.model";
+import {CommentNode as CommentNodeComponent} from '../comment-node/comment-node';
+import {CommentApiService} from '../../services/comment-api.service';
+import {CommentNode} from '../../models/commentNode.model';
 
 @Component({
   imports: [ CommentNodeComponent],
@@ -56,7 +56,6 @@ export class CommentThread {
         const newComment = await this.commentApi.getById(commentId);
         this.comments.update( (value) => ([...value, newComment]));
       }
-      console.log(this.commentTree());
     } catch (error) {
       console.error(error);
     } finally

@@ -1,11 +1,16 @@
-import { Component, inject, input, signal } from '@angular/core';
-import { Comment as CommentModel } from "../../models/comment.model";
-import { User } from '../../models/user.model';
-import { UserApiService } from '../../services/user-api.service';
-import { ReportDialogService } from '../../services/report-dialog.service';
+import {Component, inject, input, signal} from '@angular/core';
+import {Comment as CommentModel} from "../../models/comment.model";
+import {User} from '../../models/user.model';
+import {UserApiService} from '../../services/user-api.service';
+import {ReportDialogService} from '../../services/report-dialog.service';
+import {Modal} from '../modal/modal';
+import {ReplyBlock} from '../reply-block/reply-block';
 
 @Component({
-  imports: [],
+  imports: [
+    Modal,
+    ReplyBlock
+  ],
   selector: 'app-comment',
   styleUrl: './comment.css',
   templateUrl: './comment.html',
@@ -15,8 +20,8 @@ export class Comment {
   private readonly reportDialog = inject(ReportDialogService);
 
   comment = input.required<CommentModel>();
-  // Affiche le menu « ... ». Mis à false dans les aperçus (cartes de débat)
   showActions = input(true);
+  showReply = signal<boolean>(false);
 
   user = signal<User | undefined>(undefined);
   protected readonly menuOpen = signal(false);
