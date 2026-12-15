@@ -1,6 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LastForumService } from '../../services/last-forum.service';
 
 @Component({
   imports: [RouterLink],
@@ -10,7 +9,6 @@ import { LastForumService } from '../../services/last-forum.service';
   host: { '[class.collapsed]': 'collapsed()' },
 })
 export class SideNavbar {
-  readonly lastForumLink = inject(LastForumService).link;
   readonly collapsed = signal(false);
 
   toggle(): void {
