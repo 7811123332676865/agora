@@ -1,0 +1,24 @@
+<section>
+  <div id="original-comment">
+    @if (comment(); as c)
+    {
+      <div class="comment-header">
+        @if(commentAuthor(); as u) {
+          @if(u.profilePicture){<img [src]="u.profilePicture.source">}
+          @else {<img src="users/default-avatar.svg">}
+          <p>{{ u.username }}</p>
+          @if(c.createdAt.toDateString()  === c.updatedAt.toDateString()){<p>Écrit le {{ c.createdAt.getDate() }}/{{ c.createdAt.getMonth() }}</p>}
+          @else {<p>Modifié le {{ c.updatedAt }}</p>}
+        }
+      </div>
+      <p id="comment-text">{{ c.text }}</p>
+    }
+  </div>
+  <div id="reply">
+    <form id="reply-form">
+      <input id="reply-text" type="text" placeholder="Votre réponse…">
+      <button type="button" class="btn-outline" (click)="closeModal()">Annuler</button>
+      <button type="submit" class="btn-primary" (click)="submitReply()">Répondre</button>
+    </form>
+  </div>
+</section>
