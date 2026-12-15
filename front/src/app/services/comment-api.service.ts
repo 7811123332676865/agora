@@ -4,6 +4,9 @@ import { firstValueFrom } from 'rxjs';
 import { Comment } from '../models/comment.model';
 import { Serialized, reviveDates } from '../utils/revive-dates';
 
+/** Scope des erreurs de chargement des commentaires du fil dans ErrorService. */
+export const COMMENTS_SCOPE = 'comments';
+
 @Service()
 export class CommentApiService {
     private readonly http = inject(HttpClient);

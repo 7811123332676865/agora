@@ -1,9 +1,8 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Comment } from '../../models/comment.model';
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
-import { CommentApiService } from '../../services/comment-api.service';
+import { COMMENTS_SCOPE, CommentApiService } from '../../services/comment-api.service';
 import { CommentNode } from '../../models/commentNode.model';
-import { COMMENTS_SCOPE } from '../../models/comment-scopes';
 import { ErrorService } from '../../services/error.service';
 import { ErrorList } from '../error-list/error-list';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';

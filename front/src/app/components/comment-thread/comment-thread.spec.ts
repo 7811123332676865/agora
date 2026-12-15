@@ -3,10 +3,9 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { CommentThread } from './comment-thread';
-import { COMMENTS_SCOPE } from '../../models/comment-scopes';
 import { ErrorService } from '../../services/error.service';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
-import { CommentApiService } from '../../services/comment-api.service';
+import { COMMENTS_SCOPE, CommentApiService } from '../../services/comment-api.service';
 import { MergedArgument, SerializedMergedArgument } from '../../models/mergedArgument.model';
 import { Comment } from '../../models/comment.model';
 

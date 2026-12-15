@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MergedComment } from './merged-comment';
 import { Comment } from '../../../models/comment.model';
-import { COMMENTS_SCOPE } from '../../../models/comment-scopes';
+import { COMMENTS_SCOPE } from '../../../services/comment-api.service';
 import { User } from '../../../models/user.model';
 import { ErrorService } from '../../../services/error.service';
 import { UserApiService } from '../../../services/user-api.service';
