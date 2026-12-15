@@ -1,4 +1,4 @@
-import { Injectable, Service, inject } from '@angular/core';
+import { Service, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Comment } from '../models/comment.model';
