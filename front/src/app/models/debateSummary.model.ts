@@ -23,7 +23,7 @@ export type SummaryArgument = {
   contributionCount: number;
 };
 
-export type DebateSummary = {
+export type DebateSummaryModel = {
   /** Date de génération, ISO AAAA-MM-JJ (recopiée par l'IA depuis le message du back). */
   generatedAt: string;
   summary: string;

@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { SummaryArgument } from '../../../models/debate-summary';
+import { SummaryArgument } from '../../../models/debateSummary.model';
 
 /** Liste d'arguments d'une colonne de la synthèse (pour, contre ou neutre). */
 @Component({

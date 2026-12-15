@@ -1,0 +1,16 @@
+<article class="merged-comment">
+  <header class="head">
+    <span class="initial" aria-hidden="true">{{ initial() }}</span>
+    <strong class="pseudo">{{ pseudo() }}</strong>
+    <time class="date" [attr.datetime]="comment().createdAt.toISOString()">{{ age() }}</time>
+  </header>
+  <p class="text">{{ comment().text }}</p>
+  <div class="footer">
+    <div class="votes">
+      <button type="button" aria-label="Voter pour">▲</button>
+      <button type="button" aria-label="Voter contre">▼</button>
+      <span class="score">{{ comment().relevanceScore }}</span>
+    </div>
+    <button type="button" class="more" aria-label="Plus d'actions">···</button>
+  </div>
+</article>

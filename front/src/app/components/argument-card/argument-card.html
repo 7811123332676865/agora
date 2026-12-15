@@ -1,0 +1,49 @@
+<article class="argument" [attr.aria-label]="'Argument : fusion de ' + mergedCount() + ' commentaires'">
+  <button
+    type="button"
+    class="open-overlay"
+    [attr.aria-label]="'Voir les ' + mergedCount() + ' commentaires de cet argument'"
+    (click)="open.set(true)"
+  ></button>
+  <header class="head">
+    <span class="label"><span aria-hidden="true">✦</span> Argument</span>
+    <span class="badge">Fusion de {{ mergedCount() }} commentaires</span>
+  </header>
+  <p class="text">{{ argument().argumentText }}</p>
+  <div class="footer">
+    <div class="votes">
+      <button type="button" aria-label="Voter pour">▲</button>
+      <button type="button" aria-label="Voter contre">▼</button>
+      <span class="score">{{ argument().sharedRelevanceScore }}</span>
+    </div>
+    <button type="button" class="more" aria-label="Plus d'actions">···</button>
+    <button type="button" class="reply">Répondre</button>
+  </div>
+</article>
+<app-modal class="argument-modal" title="Argument" [open]="open()" (closed)="open.set(false)">
+  <span class="dialog-badge">
+    Fusion de {{ mergedCount() }} commentaires · score {{ argument().sharedRelevanceScore }}
+  </span>
+  <p class="dialog-text">{{ argument().argumentText }}</p>
+  <h3 class="dialog-title">
+    @if (mergedComments().length === 1) {
+      Le commentaire qui compose cet argument
+    } @else {
+      Les {{ mergedComments().length }} commentaires qui composent cet argument
+    }
+  </h3>
+  <ul class="dialog-list">
+    @for (c of mergedComments(); track c.publicationId) {
+      <li><app-merged-comment [comment]="c" /></li>
+    }
+  </ul>
+  <div class="dialog-foot">
+    <p>Un commentaire n'a pas sa place dans cet argument, ou le texte fusionné le déforme ?</p>
+    <button type="button" class="report">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+      </svg>
+      Signaler une erreur
+    </button>
+  </div>
+</app-modal>
