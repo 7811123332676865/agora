@@ -8,7 +8,7 @@
     </button>
     @if (!collapsed()) {
         <hr>
-        <a [routerLink]="lastForumLink()">
+        <a routerLink="/">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
             </svg>
@@ -32,6 +32,13 @@
             </svg>
             Mes débats
         </button>
+        <a routerLink="/forum/create">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v8M8 12h8" />
+            </svg>
+            Créer un forum
+        </a>
         <div>
             <h4>Mes forums épinglés</h4>
             <!-- Boucle sur la Liste des forums épinglés -->

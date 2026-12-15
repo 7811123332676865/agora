@@ -156,7 +156,12 @@ body {
 }
 
 /* Bouton « or » (section 7.3) : déclaré une seule fois ici, utilisable dans tous les composants */
+/* Bouton « or » (section 7.3) : déclaré une seule fois ici, utilisable dans tous les composants.
+   Fonctionne sur un <button> comme sur un lien <a> */
 .btn-primary {
+  display: inline-flex;       /* le lien devient un conteneur flex… */
+  align-items: center;        /* …qui centre son texte verticalement… */
+  justify-content: center;    /* …et horizontalement */
   min-height: 44px;
   padding: 0 22px;
   border: 1px solid var(--ocher);
@@ -164,9 +169,11 @@ body {
   background: var(--ocher);
   color: var(--onnavy);
   font: 600 15px/1 var(--font-body);
+  text-decoration: none;      /* pas de soulignement quand c'est un lien */
   cursor: pointer;
   white-space: nowrap;
 }
+
 .btn-primary:hover {
   background: #F0DC9A;
   border-color: #F0DC9A;
@@ -258,4 +265,33 @@ button
     vertical-align: -2px;
     background: var(--beige);
     mask: url("/summary-star.svg") center / contain no-repeat;
+}
+
+/* Menu « ⋯ » (débat et commentaires) : la liste flotte sous le bouton, alignée à droite */
+.actions-menu
+{
+    position: relative;
+}
+
+.actions-menu-list
+{
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    min-width: 160px;
+    margin: 4px 0 0;
+    padding: 4px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.actions-menu-list button
+{
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    text-align: left;
 }

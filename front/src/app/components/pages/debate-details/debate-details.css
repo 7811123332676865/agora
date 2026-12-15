@@ -42,29 +42,43 @@ h1
     letter-spacing: .05em;
 }
 
+/* Grille de 2 colonnes égales : Partager occupe les deux, le menu ⋯ la seconde */
 #debate-buttons
 {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 0;   /* sinon le ⋯ ferait un peu moins de la moitié */
+    row-gap: 10px;
     margin-top: 10px;
 }
 
-#debate-buttons > button
+/* Style commun aux deux boutons : ne dépend plus de leur place dans le HTML */
+.debate-action
 {
     height: 44px;
-    padding: 0 22px;
     border: 1px solid var(--gold);
     border-radius: 6px;
     font-weight: 600;
     color: var(--gold-2);
 }
 
-#debate-buttons > button:first-child
+.debate-share
 {
-    width: 44px;
-    padding: 0;
+    grid-column: 1 / -1;   /* de la première à la dernière ligne de grille */
+    padding: 0 22px;
+}
+
+#debate-buttons .actions-menu
+{
+    grid-column: 2;
+}
+
+.debate-more
+{
+    width: 100%;     /* remplit sa colonne… */
+    padding: 0;      /* …sans l'élargir */
+    font-size: 24px;
+    line-height: 1;
 }
 
 #debate-metadata
