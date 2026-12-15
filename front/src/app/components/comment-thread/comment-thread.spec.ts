@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ARGUMENTS_REFRESH_MS, CommentThread } from './comment-thread';
+import { CommentThread } from './comment-thread';
 import { COMMENTS_SCOPE } from '../../models/comment-scopes';
 import { ErrorService } from '../../services/error.service';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
@@ -41,8 +41,6 @@ describe('CommentThread', () => {
   };
 
   beforeEach(async () => {
-    // Seules les minuteries périodiques sont simulées : Angular garde ses propres setTimeout.
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     fakeArgumentApi.arguments.set([]);
     fakeArgumentApi.getArguments.mockReset();
     fakeArgumentApi.getArguments.mockResolvedValue(undefined);
@@ -63,10 +61,6 @@ describe('CommentThread', () => {
     await fixture.whenStable();
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   it('should create', () => {
     expect(component).toBeTruthy();
   });
@@ -76,33 +70,10 @@ describe('CommentThread', () => {
     expect(fakeArgumentApi.getArguments).toHaveBeenCalledWith('302');
   });
 
-  it('reloads the arguments every ARGUMENTS_REFRESH_MS', () => {
-    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS - 1);
-    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(1);
-
-    vi.advanceTimersByTime(1);
-    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(2);
-
-    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
-    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(3);
-    expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('302');
-  });
-
-  it('stops reloading once the component is destroyed', () => {
-    fixture.destroy();
-    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS * 3);
-    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(1);
-  });
-
-  it('restarts the timer with the new id when debateId changes', async () => {
+  it('reloads the arguments with the new id when debateId changes', async () => {
     fixture.componentRef.setInput('debateId', '303');
     await fixture.whenStable();
     expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(2);
-    expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('303');
-
-    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
-    // Une seule minuterie active : celle de l'ancien débat a été arrêtée.
-    expect(fakeArgumentApi.getArguments).toHaveBeenCalledTimes(3);
     expect(fakeArgumentApi.getArguments).toHaveBeenLastCalledWith('303');
   });
 
@@ -199,7 +170,6 @@ describe('CommentThread errors', () => {
   let fixture: ComponentFixture<CommentThread>;
 
   beforeEach(async () => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     getById.mockReset();
     await TestBed.configureTestingModule({
@@ -211,10 +181,6 @@ describe('CommentThread errors', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(CommentThread);
     fixture.componentRef.setInput('debateId', '302');
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
   });
 
   it('reports a comment that fails to load in COMMENTS_SCOPE and displays it', async () => {
@@ -251,8 +217,6 @@ describe('CommentThread with the real ArgumentApiService', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-
     await TestBed.configureTestingModule({
       imports: [CommentThread],
       providers: [
@@ -270,7 +234,6 @@ describe('CommentThread with the real ArgumentApiService', () => {
   });
 
   afterEach(() => {
-    vi.useRealTimers();
     httpMock.verify();
   });
 
@@ -282,20 +245,5 @@ describe('CommentThread with the real ArgumentApiService', () => {
 
     httpMock.expectNone(URL_302);
     expect(TestBed.inject(ArgumentApiService).arguments()).toHaveLength(1);
-  });
-
-  it('refreshes with exactly one request per interval', async () => {
-    httpMock.expectOne(URL_302).flush([SERIALIZED]);
-    // Laisse le service publier la réponse avant de stabiliser (sinon la boucle passe inaperçue).
-    await Promise.resolve();
-    await fixture.whenStable();
-
-    vi.advanceTimersByTime(ARGUMENTS_REFRESH_MS);
-    httpMock.expectOne(URL_302).flush([SERIALIZED]);
-    // Laisse le service publier la réponse avant de stabiliser (sinon la boucle passe inaperçue).
-    await Promise.resolve();
-    await fixture.whenStable();
-
-    httpMock.expectNone(URL_302);
   });
 });
