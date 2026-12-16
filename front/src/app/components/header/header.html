@@ -1,7 +1,10 @@
 <section>
     <img alt="agora-logo" src="logo-sagesse-chouette-x2_75-details-bruns.svg"/>
     <h1>AGORA</h1>
-    <input type="text">
+    <form role="search" (submit)="launchSearch($event)">
+        <input type="search" aria-label="Rechercher sur Agora" placeholder="Rechercher sur Agora"
+               [formField]="searchForm">
+    </form>
     <a id="login-button" routerLink="/login">Connexion</a>
     <a id="signup-button" routerLink="/register">Inscription</a>
 </section>

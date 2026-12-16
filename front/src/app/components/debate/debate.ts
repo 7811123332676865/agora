@@ -1,4 +1,5 @@
 import { Component, input, inject, signal, OnInit } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Debate } from '../../models/debate.model';
 import { Comment } from '../../models/comment.model';
 import { Comment as CommentComponent } from '../comment/comment';
@@ -8,7 +9,7 @@ import { CommentApiService } from '../../services/comment-api.service';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [CommentComponent, RouterLink],
+  imports: [CommentComponent, DatePipe, RouterLink],
   selector: 'app-debate',
   styleUrl: './debate.css',
   templateUrl: './debate.html',
@@ -25,9 +26,6 @@ export class DebateCard implements OnInit {
   author = signal<string | undefined>(undefined);
   firstComments = signal<Comment[]>([]);
 
-
-
-
   async ngOnInit(): Promise<void> {
     try {
       const debate = await this.debateApi.getById(this.debateId());
@@ -35,15 +33,13 @@ export class DebateCard implements OnInit {
 
       const user = await this.userApi.getById(debate.createdBy);
       this.author.set(user.username);
-      for(let i = 0; i < 2; i++) {
-        const firstComment = await this.commentApi.getById(debate.comments[i]);
+      // Au plus 2 commentaires : slice ne plante pas s'il y en a moins
+      for (let commentId of debate.comments.slice(0, 2)) {
+        const firstComment = await this.commentApi.getById(commentId);
         this.firstComments.update((comments) => [...comments, firstComment]);
       }
     } catch (error: unknown) {
       console.error(error);
     }
   }
-
-
-
 }

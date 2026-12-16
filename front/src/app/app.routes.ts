@@ -4,6 +4,7 @@ import { MainLayout } from './components/main-layout/main-layout';
 import { DebateDetails } from './components/pages/debate-details/debate-details';
 import { ForumView } from './components/forum-view/forum-view';
 import { HomeView } from './components/home-view/home-view';
+import { SearchView } from './components/search-view/search-view';
 
 export const routes: Routes = [
   // Pages d'authentification : plein écran, sans header ni side-navbar
@@ -29,7 +30,8 @@ export const routes: Routes = [
     path: '',
     component: MainLayout,
     children: [
-      { path: '', pathMatch: 'full', title: 'Accueil – Agora', component: HomeView },
+      { path: '',component: HomeView, pathMatch: 'full', title: 'Accueil – Agora' },
+      { path: 'search', component: SearchView, title: 'Recherche – Agora' },
       { path: 'forum/create', component: CreateForum },
       { path: 'forum/:forumId', component: ForumView },
       { path: 'forum/:forumId/:debateId', component: DebateDetails },

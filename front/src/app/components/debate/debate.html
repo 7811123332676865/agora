@@ -1,7 +1,7 @@
 @if(debate(); as d){
 <article class="card">
   <h3 class="title"><a [routerLink]="['/forum', forumId(), d.publicationId]">{{ d.topic }}</a></h3>
-    <p class="summary">{{ d.description }}</p>
+  <p class="summary">{{ d.description }}</p>
 
   @if (firstComments().length > 0) {
     <div class="comments">
@@ -16,12 +16,12 @@
 <!--      <span class="avatar" aria-hidden="true">{{ d.createdBy }}</span>-->
       <span>{{ author() }}</span>
       <span aria-hidden="true">·</span>
-      <span>{{ d.createdAt }}</span>
+      <span>{{ d.createdAt | date: 'longDate' }}</span>
       <span aria-hidden="true">·</span>
       <span>{{ d.comments.length }} commentaires</span>
     </p>
 
-    <a type="button" class="btn-primary"
+    <a class="btn-primary"
             [attr.aria-label]="'Participer au débat : ' + d.topic"
             [routerLink]="['/forum', forumId(), d.publicationId]">
       Participer au débat
@@ -29,5 +29,3 @@
   </footer>
 </article>
 }
-
-

@@ -63,3 +63,12 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
+
+/* Mot recherché, surligné dans le titre */
+mark {
+  padding: 0 4px;
+  border-bottom: 2px solid var(--ocher);
+  border-radius: 4px;
+  background: var(--sand2);
+  color: inherit;
+}

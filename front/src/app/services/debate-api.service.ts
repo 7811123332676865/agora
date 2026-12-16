@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Debate } from '../models/debate.model';
 import { Serialized, reviveDates } from '../utils/revive-dates';
+import { SearchResult } from '../models/search.model';
+import { searchDebates } from '../utils/search-debates';
 
 @Service()
 export class DebateApiService {
@@ -18,7 +20,7 @@ export class DebateApiService {
         return debate;
     }
 
-    async getAll(): Promise<Debate[]>
+    private async getAll(): Promise<Debate[]>
     {
         const raw = await firstValueFrom(
             this.http.get<Serialized<Debate>[]>('/mock/debates.json')
@@ -31,6 +33,13 @@ export class DebateApiService {
         const debates = await this.getAll();          // un seul chargement du fichier
         return debates.filter(d => ids.includes(d.publicationId));
     }
+
+        /** Débats qui correspondent à la recherche. Avec le back : un appel du type GET /debates?q=… */
+    async search(query: string): Promise<SearchResult[]>
+    {
+        return searchDebates(query, await this.getAll());
+    }
+
 
     async getFeatured(count = 3): Promise<Debate[]>
 {

@@ -14,42 +14,44 @@ img {
   max-width: 100%;
 }
 
-/* Deux moitiés égales ; chaque bloc est centré dans la sienne */
+p {
+  margin: 0;
+}
+
+/* Deux moitiés égales, deux lignes : les titres, puis les cartes */
 .layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
   justify-items: center;
-  align-items: start;
-  column-gap: 24px;
-  row-gap: 40px;
+  gap: 20px 24px;
+}
+
+/* Les deux blocs : même largeur, et les mêmes lignes que .layout (subgrid).
+   Les deux cartes ont donc toujours la même hauteur, la même proportion et le même milieu. */
+.create,
+.preview {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  width: min(100%, 560px);
 }
 
 /* ========== Moitié gauche : création ========== */
 
-.create {
-  width: min(100%, 560px);
-}
-
 /* Titre de page : Cinzel 28 px / 1.2 / 600 / +0,03 em (section 4.2) */
 h1 {
-  max-width: 640px;
-  margin: 0 auto 20px;
+  margin: 0;
   font: 600 28px/1.2 var(--font-heading);
   letter-spacing: 0.03em;
   color: var(--ink);
-}
-
-:host {
-  display: block;
-  padding: 56px 32px 72px;
 }
 
 form {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  max-width: 640px;
-  margin: 0 auto;
+  min-width: 0;
   padding: 32px 36px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -79,14 +81,6 @@ textarea {
   background: var(--sand);
   color: var(--ink);
   font: 400 16px/1.55 var(--font-body);
-}
-
-/* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
-.actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 4px;
 }
 
 input[type='text'] {
@@ -125,16 +119,12 @@ input[type='file']::file-selector-button:hover {
   background: var(--sand2);
 }
 
-/* Boutons d'action : sur une ligne, alignés à droite, 12 px d'écart */
+/* Boutons d'action : sur une ligne, alignés à droite, en bas de la carte */
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 4px;
-}
-
-p {
-  margin: 0;
+  margin-top: auto;
 }
 
 /* Message d'erreur sous un champ (sections 3.6 et 9.2) */
@@ -147,24 +137,14 @@ p {
 }
 
 .error::before {
-  content: "Erreur : ";
+  content: 'Erreur : ';
   color: var(--navy);
 }
 
 /* ========== Moitié droite : aperçu (carte de forum, section 7.12) ========== */
 
-.preview {
-  justify-self: start;
-  position: sticky;
-  top: 24px;
-  width: min(100%, 640px);
-  margin-top: 54px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .preview-title {
+  align-self: end;   /* posé juste au-dessus de la carte */
   margin: 0;
   font: 600 13px/1.2 var(--font-body);
   letter-spacing: 0.08em;
@@ -173,8 +153,8 @@ p {
 }
 
 .preview-card {
-  overflow: hidden;
-  /* la bannière suit l'arrondi de la carte */
+  min-width: 0;
+  overflow: hidden;   /* la bannière suit l'arrondi de la carte */
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -195,13 +175,6 @@ p {
   padding: 0 32px 32px;
 }
 
-.preview-name {
-  font: 600 28px/1.2 var(--font-heading);
-  letter-spacing: 0.03em;
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
 /* Pastille : taille FIXE, l'image est recadrée dedans */
 .preview-picture {
   position: relative;
@@ -216,7 +189,19 @@ p {
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
 }
 
+.preview-name {
+  font: 600 28px/1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* 5 lignes au plus : une longue description n'agrandit pas les deux cartes */
 .preview-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
   font: 400 16px/1.55 var(--font-body);
   color: var(--ink-long);
   white-space: pre-line;
@@ -232,51 +217,11 @@ p {
 
 @container (max-width: 1000px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
-}
 
-.preview {
-  position: static;
-  margin-top: 0;
-}
-
-/* 1er <p> : image du forum, cercle de 104 px (section 7.12) */
-p:nth-of-type(1) img {
-  width: 104px;
-  height: 104px;
-  object-fit: cover;
-  border: 4px solid var(--surface);
-  border-radius: 50%;
-  background: var(--beige);
-  outline: 1px solid var(--line);
-}
-
-/* 2e <p> : bannière, pleine largeur, 200 px de haut (section 7.12) */
-p:nth-of-type(2) img {
-  display: block;
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-button[type='submit'] {
-  align-self: flex-end;
-  margin-top: 4px;
-}
-
-/* Message d'erreur sous un champ (sections 3.6 et 9.2) */
-.error {
-  margin-top: -14px;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-.error::before {
-  content: 'Erreur : ';
-  color: var(--navy);
+  .preview {
+    margin-top: 20px;
+  }
 }

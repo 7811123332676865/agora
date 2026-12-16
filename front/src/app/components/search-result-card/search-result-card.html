@@ -1,0 +1,39 @@
+<article class="card">
+  <p class="meta">
+    @if (forumTitle(); as title) {
+      <span class="chip">{{ title }}</span>
+    }
+    <span>{{ matchLabels[result().foundIn] }}</span>
+  </p>
+
+  <!-- Garder {{ part.text }} collé à ses balises : un retour à la ligne à cet endroit ajouterait des espaces -->
+  <h2 class="title">
+    <a [routerLink]="['/forum', debate().forumId, debate().publicationId]">
+      @for (part of titleParts(); track $index) {
+        @if (part.match) {
+          <mark>{{ part.text }}</mark>
+        } @else {
+          <ng-container>{{ part.text }}</ng-container>
+        }
+      }
+    </a>
+  </h2>
+
+  @if (showDescription()) {
+    <p class="description">
+      @for (part of descriptionParts(); track $index) {
+        @if (part.match) {
+          <mark>{{ part.text }}</mark>
+        } @else {
+          <ng-container>{{ part.text }}</ng-container>
+        }
+      }
+    </p>
+  }
+
+  <p class="meta">
+    <span>{{ debate().createdAt | date: 'longDate' }}</span>
+    <span aria-hidden="true">·</span>
+    <span>{{ debate().comments.length }} {{ debate().comments.length > 1 ? 'commentaires' : 'commentaire' }}</span>
+  </p>
+</article>

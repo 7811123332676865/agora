@@ -1,0 +1,84 @@
+<header class="search-header">
+  @if (query()) {
+    <h1>Résultats pour « <span class="query">{{ query() }}</span> »</h1>
+  } @else {
+    <h1>Recherche</h1>
+  }
+  <p class="count" role="status">
+    @if (status() === 'resolved'){
+      {{ results().length }} {{ results().length > 1 ? 'débats trouvés' : 'débat trouvé' }}
+    }
+  </p>
+</header>
+
+<div class="layout">
+  <form class="filters" aria-labelledby="filters-title" (submit)="$event.preventDefault()">
+    <div class="filters-header">
+      <h2 id="filters-title">Filtres</h2>
+      <button type="button" class="reset" (click)="resetFilters()">Réinitialiser</button>
+    </div>
+
+    <fieldset>
+      <legend>Trier par</legend>
+      @for (sort of sorts; track sort.value) {
+        <label class="radio">
+          <input type="radio" [value]="sort.value" [formField]="filtersForm.sort" />
+          {{ sort.label }}
+        </label>
+      }
+    </fieldset>
+
+    <div class="field">
+      <label for="search-period">Période</label>
+      <select id="search-period" [formField]="filtersForm.period">
+        @for (period of periods; track period.value) {
+          <option [value]="period.value">{{ period.label }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="search-min-comments">Commentaires minimum</label>
+      <input id="search-min-comments" type="number" [formField]="filtersForm.minComments" />
+    </div>
+  </form>
+
+  <section class="results" aria-label="Résultats de la recherche">
+    @if (activeFilters().length > 0) {
+      <div class="active-filters">
+        <span id="active-filters-label">Filtres actifs</span>
+        <ul aria-labelledby="active-filters-label">
+          @for (label of activeFilters(); track label) {
+            <li class="chip">{{ label }}</li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (status() === 'error') {
+      <app-error-list [scope]="searchScope" [closable]="false" />
+    } @else if (status() === 'loading') {
+      <p class="message">Recherche en cours…</p>
+    } @else {
+      @for (result of visibleResults(); track result.debate.publicationId) {
+        <app-search-result-card
+          [result]="result"
+          [forumTitle]="forumTitles().get(result.debate.forumId)"
+          [terms]="terms()"
+        />
+      } @empty {
+        <p class="message">
+          {{ query()
+            ? 'Aucun débat ne correspond à votre recherche. Essayez d’autres mots ou réinitialisez les filtres.'
+            : 'Saisissez un ou plusieurs mots dans la barre de recherche.' }}
+        </p>
+      }
+
+      @if (hasMore()) {
+        <button type="button" class="btn-outline more" (click)="showMore()">
+          Afficher plus de résultats
+        </button>
+      }
+    }
+  </section>
+</div>
