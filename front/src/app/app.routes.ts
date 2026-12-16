@@ -1,10 +1,11 @@
-import { Routes } from '@angular/router';
-import { CreateForum } from './components/create-forum/create-forum';
-import { MainLayout } from './components/main-layout/main-layout';
-import { DebateDetails } from './components/pages/debate-details/debate-details';
-import { ForumView } from './components/forum-view/forum-view';
-import { HomeView } from './components/home-view/home-view';
-import { SearchView } from './components/search-view/search-view';
+import {Routes} from '@angular/router';
+import {CreateForum} from './components/create-forum/create-forum';
+import {MainLayout} from './components/main-layout/main-layout';
+import {DebateDetails} from './components/pages/debate-details/debate-details';
+import {ForumView} from './components/forum-view/forum-view';
+import {HomeView} from './components/home-view/home-view';
+import {CreateDebate} from './components/create-debate/create-debate';
+import {SearchView} from './components/search-view/search-view';
 
 export const routes: Routes = [
   // Pages d'authentification : plein écran, sans header ni side-navbar
@@ -31,6 +32,7 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: '',component: HomeView, pathMatch: 'full', title: 'Accueil – Agora' },
+      { path: 'debate/create', component: CreateDebate },
       { path: 'search', component: SearchView, title: 'Recherche – Agora' },
       { path: 'forum/create', component: CreateForum },
       { path: 'forum/:forumId', component: ForumView },

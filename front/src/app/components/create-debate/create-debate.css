@@ -1,0 +1,200 @@
+/* ========== Page ========== */
+
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 56px 32px 72px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Une seule colonne (pas d'aperçu), centrée */
+.layout {
+  display: grid;
+  justify-items: center;
+}
+
+.create {
+  width: min(100%, 640px);
+}
+
+/* Titre de page : Cinzel 28 px / 1.2 / 600 / +0,03 em */
+h1 {
+  margin: 0 0 20px;
+  font: 600 28px/1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+/* ========== Formulaire ========== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Rapproche le champ de son label (annule le gap du formulaire) */
+label[for] + input,
+label[for] + textarea {
+  margin-top: -14px;
+}
+
+input[type='text'],
+textarea {
+  width: 100%;
+  padding: 0 14px;
+  border: 1px solid var(--ctl);
+  border-radius: 10px;
+  background: var(--sand);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-body);
+}
+
+input[type='text'] {
+  height: 46px;
+}
+
+textarea {
+  min-height: 140px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--placeholder);
+}
+
+p {
+  margin: 0;
+}
+
+/* ========== Liste déroulante des forums trouvés ========== */
+
+/* Ancre sans hauteur, juste sous le champ : la liste ne pousse pas le formulaire */
+#matching-forums {
+  position: relative;
+  margin-top: -20px; /* annule le gap du formulaire */
+}
+
+#matching-forums ul {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+/* Aucun résultat : pas de cadre vide */
+#matching-forums ul:empty {
+  display: none;
+}
+
+.matching-forum {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.matching-forum:hover {
+  background: var(--sand);
+}
+
+.matching-forum img,
+#current-forum img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--ocher);
+}
+
+/* ========== Forum sélectionné ========== */
+
+#current-forum {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 4px 10px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+#current-forum a {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#current-forum button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--mute);
+}
+
+#current-forum button:hover {
+  background: var(--sand2);
+  color: var(--ink);
+}
+
+/* Message d'erreur sous un champ */
+.error {
+  margin-top: -14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.error::before {
+  content: 'Erreur : ';
+  color: var(--navy);
+}
+
+/* Boutons d'action : sur une ligne, alignés à droite */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}

@@ -1,6 +1,6 @@
-import { Component, signal, computed } from '@angular/core';
-import { FormRoot, FormField, form, minLength, required } from '@angular/forms/signals';
-import { RouterLink } from '@angular/router';
+import {Component, computed, signal} from '@angular/core';
+import {form, FormField, FormRoot, minLength, required} from '@angular/forms/signals';
+import {RouterLink} from '@angular/router';
 
 type forumCreate = {
   title: string;
@@ -48,14 +48,14 @@ export class CreateForum {
       return;
     }
     const input = event.target;
-    const fichier = input.files?.[0];
+    const file = input.files?.[0];
 
-    const ancienneAdresse = this.forumPicture();
-    if (ancienneAdresse) {
-      URL.revokeObjectURL(ancienneAdresse);
+    const formerLocation = this.forumPicture();
+    if (formerLocation) {
+      URL.revokeObjectURL(formerLocation);
     }
 
-    if (!fichier) {
+    if (!file) {
       this.forumPicture.set(undefined);
       return;
     }
@@ -63,7 +63,7 @@ export class CreateForum {
     // TODO : vérifier format et taille (règles à fixer par l'équipe)
     //        en cas de refus : message d'erreur, forumPicture.set(undefined), return
 
-    this.forumPicture.set(URL.createObjectURL(fichier));
+    this.forumPicture.set(URL.createObjectURL(file));
   }
 
   chooseBanner(event: Event): void {
@@ -71,14 +71,14 @@ export class CreateForum {
       return;
     }
     const input = event.target;
-    const fichier = input.files?.[0];
+    const file = input.files?.[0];
 
-    const ancienneAdresse = this.forumBanner();
-    if (ancienneAdresse) {
-      URL.revokeObjectURL(ancienneAdresse);
+    const formerLocation = this.forumBanner();
+    if (formerLocation) {
+      URL.revokeObjectURL(formerLocation);
     }
 
-    if (!fichier) {
+    if (!file) {
       this.forumBanner.set(undefined);
       return;
     }
@@ -86,6 +86,6 @@ export class CreateForum {
     // TODO : vérifier format et taille (règles à fixer par l'équipe)
     //        en cas de refus : message d'erreur, forumPicture.set(undefined), return
 
-    this.forumBanner.set(URL.createObjectURL(fichier));
+    this.forumBanner.set(URL.createObjectURL(file));
   }
 }

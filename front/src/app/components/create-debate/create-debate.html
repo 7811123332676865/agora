@@ -1,0 +1,62 @@
+<div class="layout">
+
+  <section class="create">
+    <h1>Création d'un débat</h1>
+
+    <form [formRoot]="debateForm">
+
+      <label for="debate-forum">Forum</label>
+      <input id="debate-forum" type="text" placeholder="Forum" [formField]="debateForm.searchedForumId" />
+      @if (debateForm.searchedForumId().touched() && debateForm.searchedForumId().invalid()) {
+        @for (error of debateForm.searchedForumId().errors(); track error.kind) {
+          <p class="error" role="alert">{{ error.message }}</p>
+        }
+      } @else {
+        <div id="matching-forums">
+          <ul>
+            @for(f of matchingForums(); track f.forumId)
+            {
+              <li>
+                <button type="button" class="matching-forum" (click)="updateCurrentForum(f.forumId)">
+                  <img [src]="f.forumPicture ? f.forumPicture.source : '/forums/default-forum-picture.svg'" alt="matching-forum-{{ f.forumId }}">
+                  <p> {{ f.title }}</p>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+      @if(currentForum(); as cf)
+      {
+        <div id="current-forum">
+          <img [src]="cf.forumPicture ? cf.forumPicture.source : '/forums/default-forum-picture.svg'" [alt]="cf.forumPicture ? cf.forumPicture.alt : 'pastille forum {{ cf.forumId }}'">
+          <a [routerLink]="['/forum', cf.forumId]"> {{ cf.title }}</a>
+          <button type="button" (click)="clearCurrentForum()">X</button>
+        </div>
+      }
+
+      <label for="debate-title">Nom du débat</label>
+      <input id="debate-title" type="text" placeholder="Nom du débat" [formField]="debateForm.title" />
+      @if (debateForm.title().touched() && debateForm.title().invalid()) {
+        @for (error of debateForm.title().errors(); track error.kind) {
+          <p class="error" role="alert">{{ error.message }}</p>
+        }
+      }
+
+      <label for="debate-description">Description</label>
+      <textarea id="debate-description" placeholder="Description" [formField]="debateForm.description"></textarea>
+      @if (debateForm.description().touched() && debateForm.description().invalid()) {
+        @for (error of debateForm.description().errors(); track error.kind) {
+          <p class="error" role="alert">{{ error.message }}</p>
+        }
+      }
+
+      <!--      <label>Image <input type="file" accept="image/*" (change)="chooseImage($event)"></label>-->
+
+      <div class="actions">
+        <a [routerLink]="backLink()" class="btn-outline">Annuler</a>
+        <button type="submit" class="btn-primary">Créer le debate</button>
+      </div>
+    </form>
+  </section>
+</div>

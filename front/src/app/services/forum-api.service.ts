@@ -1,8 +1,8 @@
-import { inject, Service } from '@angular/core';
-import { Forum } from '../models/forum.model';
-import { HttpClient } from '@angular/common/http';
-import { firstValueFrom } from 'rxjs';
-import { Serialized, reviveDates } from '../utils/revive-dates';
+import {inject, Service} from '@angular/core';
+import {Forum} from '../models/forum.model';
+import {HttpClient} from '@angular/common/http';
+import {firstValueFrom} from 'rxjs';
+import {reviveDates, Serialized} from '../utils/revive-dates';
 
 @Service()
 export class ForumApiService {
@@ -29,6 +29,12 @@ export class ForumApiService {
     {
         const forums = await this.getAll();
         return forums.filter(f => f.members.includes(id));
+    }
+
+    async getAllStartingWith(partialId: Forum['forumId']): Promise<Forum[]>
+    {
+        const forums = await this.getAll();
+        return forums.filter((e) => e.forumId.startsWith(partialId));
     }
 
     private async getAll(): Promise<Forum[]>
