@@ -1,3 +1,4 @@
+import {DatePipe} from '@angular/common';
 import {Component, inject, input, output, signal} from '@angular/core';
 import {Comment} from '../../models/comment.model';
 import {User} from '../../models/user.model';
@@ -5,7 +6,7 @@ import {CommentApiService} from '../../services/comment-api.service';
 import {UserApiService} from '../../services/user-api.service';
 
 @Component({
-  imports: [],
+  imports: [DatePipe],
   selector: 'app-reply-block',
   styleUrl: './reply-block.css',
   templateUrl: './reply-block.html',

@@ -1,5 +1,6 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
+import { Router } from '@angular/router';
 import { Debate } from '../../models/debate.model';
 import { DebateApiService } from '../../services/debate-api.service';
 import { DebateCard } from '../debate/debate';
@@ -14,6 +15,7 @@ type FeedTab = 'for-you' | 'trending' | 'recent';
 })
 export class HomeView implements OnInit {
   private readonly debateApi = inject(DebateApiService);
+  private readonly router = inject(Router);
 
   readonly featuredDebates = signal<Debate[]>([]);
 
@@ -21,13 +23,33 @@ export class HomeView implements OnInit {
   readonly newTopic = signal('');
   readonly newTopicForm = form(this.newTopic);
 
-  /** Onglets du fil : seul l'état visuel change, aucun tri n'est branché. */
+  readonly tab = input<string>();
+
   readonly tabs: { id: FeedTab; label: string }[] = [
     { id: 'for-you', label: 'Pour vous' },
     { id: 'trending', label: 'Tendances' },
     { id: 'recent', label: 'Récents' },
   ];
-  readonly activeTab = signal<FeedTab>('for-you');
+  readonly activeTab = linkedSignal<FeedTab>(() =>
+    this.tabs.some((t) => t.id === this.tab()) ? (this.tab() as FeedTab) : 'for-you',
+  );
+
+  readonly sortedDebates = computed(() => {
+    const debates = [...this.featuredDebates()];
+    switch (this.activeTab()) {
+      case 'trending':
+        return debates.sort((a, b) => b.comments.length - a.comments.length);
+      case 'recent':
+        return debates.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+      default:
+        return debates;
+    }
+  });
+
+  selectTab(id: FeedTab): void {
+    this.activeTab.set(id);
+    this.router.navigate([], { queryParams: { tab: id === 'for-you' ? null : id } });
+  }
 
   /** Données fictives en attendant un vrai historique de recherche. */
   readonly recentSearches = ['société', 'châteaux de la Loire', 'patrimoine régional', 'démocratie'];

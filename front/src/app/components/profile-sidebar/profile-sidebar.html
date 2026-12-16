@@ -1,0 +1,106 @@
+<section
+  class="flex flex-col gap-3.5 rounded-[14px] border border-line bg-surface px-5 py-[18px]"
+  aria-labelledby="activity-title"
+>
+  <h2 id="activity-title" class="font-display text-[17px] font-semibold tracking-[0.03em]">
+    Activité
+  </h2>
+  <dl class="grid grid-cols-2 gap-x-4 gap-y-3.5">
+    <div class="flex flex-col gap-0.5">
+      <dt class="text-sm text-mute">Débats publiés</dt>
+      <dd class="text-[26px] leading-tight font-bold">{{ debatesCount() }}</dd>
+    </div>
+    <div class="flex flex-col gap-0.5">
+      <dt class="text-sm text-mute">Commentaires</dt>
+      <dd class="text-[26px] leading-tight font-bold">{{ commentsCount() }}</dd>
+    </div>
+    <div class="col-span-full flex flex-col gap-0.5 border-t border-line pt-3">
+      <dt class="text-sm text-mute">Ancienneté</dt>
+      <dd class="text-xl leading-tight font-bold">{{ seniority() }}</dd>
+      <dd class="text-sm text-mute">
+        Inscrit depuis le
+        <time [attr.datetime]="registeredAt() | date: 'yyyy-MM-dd'">{{
+          registeredAt() | date: 'd MMMM y'
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section
+  class="flex flex-col gap-3.5 rounded-[14px] border border-line bg-surface px-5 py-[18px]"
+  aria-labelledby="forums-title"
+>
+  <h2
+    id="forums-title"
+    class="flex items-baseline justify-between gap-2 font-display text-[17px] font-semibold tracking-[0.03em]"
+  >
+    Forums rejoints
+    <span class="font-sans text-sm font-semibold text-mute">{{ forums().length }}</span>
+  </h2>
+  <ul class="flex flex-col gap-0.5">
+    @for (forum of forums(); track forum.forumId) {
+      <li>
+        <a
+          class="flex min-h-11 items-center gap-3 rounded-lg px-1 text-[15px] font-medium hover:bg-sand"
+          [routerLink]="['/forum', forum.forumId]"
+        >
+          @if (forum.forumPicture; as picture) {
+            <img class="size-[22px] flex-none rounded-md" [src]="picture.source" alt="" />
+          } @else {
+            <span class="size-[22px] flex-none rounded-md bg-ocher" aria-hidden="true"></span>
+          }
+          {{ forum.title }}
+        </a>
+      </li>
+    } @empty {
+      <li class="text-[15px] text-mute">Aucun forum rejoint pour l’instant.</li>
+    }
+  </ul>
+</section>
+
+<section
+  class="flex flex-col gap-3.5 rounded-[14px] border border-line bg-surface px-5 py-[18px]"
+  aria-labelledby="top-comments-title"
+>
+  <h2 id="top-comments-title" class="font-display text-[17px] font-semibold tracking-[0.03em]">
+    Commentaires les plus pertinents
+  </h2>
+  <ol class="flex flex-col gap-3">
+    @for (item of topComments(); track item.comment.publicationId) {
+      <li class="flex flex-col gap-1 border-t border-line pt-3 first:border-t-0 first:pt-0">
+        <span
+          class="inline-flex items-center gap-2 text-sm text-mute"
+          [attr.aria-label]="'Score de pertinence : ' + item.comment.relevanceScore"
+        >
+          <svg
+            class="text-ocher"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 3 L14.6 9 L21 9.6 L16.2 13.8 L17.7 20.2 L12 16.8 L6.3 20.2 L7.8 13.8 L3 9.6 L9.4 9 Z"
+            />
+          </svg>
+          <span aria-hidden="true">Pertinence</span>
+          <b class="text-[17px] text-ink" aria-hidden="true">{{ item.comment.relevanceScore }}</b>
+        </span>
+        <p class="line-clamp-3 text-[15px] leading-snug">{{ item.comment.text }}</p>
+        <a
+          class="text-sm font-semibold text-accent underline underline-offset-[3px]"
+          [routerLink]="['/forum', item.debate.forumId, item.debate.publicationId]"
+          >{{ item.debate.topic }}</a
+        >
+      </li>
+    } @empty {
+      <li class="text-[15px] text-mute">Aucun commentaire pour l’instant.</li>
+    }
+  </ol>
+</section>

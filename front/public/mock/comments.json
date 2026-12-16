@@ -309,5 +309,50 @@
     "createdAt": "2026-12-09T08:30:00.000Z",
     "updatedAt": "2026-12-09T08:30:00.000Z",
     "createdBy": "12"
+  },
+  {
+    "publicationId": "1286",
+    "text": "Un budget participatif donnerait enfin aux habitants un vrai levier sur les choix du quartier.",
+    "relevanceScore": 21,
+    "parentId": "57",
+    "createdAt": "2026-11-21T09:30:00Z",
+    "updatedAt": "2026-11-21T09:30:00Z",
+    "createdBy": "2"
+  },
+  {
+    "publicationId": "1287",
+    "text": "D'accord sur le principe, mais il faut un plafond par projet pour éviter qu'un seul dossier capte tout.",
+    "relevanceScore": 14,
+    "parentId": "57",
+    "createdAt": "2026-11-22T18:05:00Z",
+    "updatedAt": "2026-11-22T18:05:00Z",
+    "createdBy": "3"
+  },
+  {
+    "publicationId": "1288",
+    "text": "Une rue piétonne, oui, à condition de prévoir des créneaux de livraison le matin pour les commerçants.",
+    "relevanceScore": 32,
+    "parentId": "54",
+    "createdAt": "2026-11-05T08:15:00Z",
+    "updatedAt": "2026-11-05T08:15:00Z",
+    "createdBy": "100"
+  },
+  {
+    "publicationId": "1289",
+    "text": "Limiter les visiteurs protège les châteaux, mais une réservation en ligne suffirait à lisser l'affluence.",
+    "relevanceScore": 18,
+    "parentId": "56",
+    "createdAt": "2026-11-28T16:40:00Z",
+    "updatedAt": "2026-11-28T16:40:00Z",
+    "createdBy": "100"
+  },
+  {
+    "publicationId": "1290",
+    "text": "Je vote pour la choucroute au barbecue. Le meilleur des deux mondes.",
+    "relevanceScore": 9,
+    "parentId": "1",
+    "createdAt": "2026-12-04T12:00:00Z",
+    "updatedAt": "2026-12-04T12:00:00Z",
+    "createdBy": "100"
   }
 ]

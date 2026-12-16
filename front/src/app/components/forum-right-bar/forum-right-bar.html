@@ -26,15 +26,6 @@
 </section>
 
 <section class="rb-section">
-  <h2 class="rb-title">Liens</h2>
-  <ul class="rb-links">
-    <li><a routerLink="">Site officiel</a></li>
-    <li><a routerLink="">Wiki du forum</a></li>
-    <li><a routerLink="">Charte de bienveillance</a></li>
-  </ul>
-</section>
-
-<section class="rb-section">
   <h2 class="rb-title">Règles de modération</h2>
   <ol class="rb-rules">
     <li>Soyez respectueux envers les autres membres.</li>
@@ -45,24 +36,20 @@
 </section>
 
 <section class="rb-section">
-  <h2 class="rb-title">Informations importantes</h2>
-  <p class="rb-notice">Ici seront affichées les informations importantes sur le forum.</p>
-</section>
-
-<section class="rb-section">
   <h2 class="rb-title">Forums liés</h2>
-  <!-- TODO : liste des forums liés -->
   <p class="rb-empty">Aucun forum lié pour le moment.</p>
 </section>
 
 <section class="rb-section">
-  <h2 class="rb-title">Modérateurs</h2>
-  <!-- TODO : remplacer par les vrais modérateurs -->
+  <h2 class="rb-title">Modération</h2>
   <ul class="rb-moderators">
-    <li><span class="rb-avatar" aria-hidden="true">N</span><span>Nicolas</span><span class="rb-role">Admin</span></li>
-    <li><span class="rb-avatar" aria-hidden="true">N</span><span>Noë</span><span class="rb-role">Modérateur</span></li>
-    <li><span class="rb-avatar" aria-hidden="true">B</span><span>Benjamin</span><span class="rb-role">Modérateur</span></li>
-    <li><span class="rb-avatar" aria-hidden="true">L</span><span>Lukas</span><span class="rb-role">Modérateur</span></li>
+    @if (author(); as a) {
+      <li>
+        <span class="rb-avatar" aria-hidden="true">{{ a.username[0] }}</span>
+        <span>{{ a.username }}</span>
+        <span class="rb-role">Créateur</span>
+      </li>
+    }
   </ul>
 </section>
 

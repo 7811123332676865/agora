@@ -5,12 +5,12 @@ section
     gap: 16px;
 }
 
-#original-comment
+.original-comment
 {
     padding: 14px 16px;
     border: 1px solid var(--line);
     border-radius: 8px;
-    background-color: var(--card);
+    background-color: var(--surface);
 }
 
 .comment-header
@@ -36,16 +36,16 @@ img
     margin-left: auto;
     font-size: 12px;
     font-weight: 400;
-    color: var(--muted);
+    color: var(--mute);
 }
 
-#comment-text
+.comment-text
 {
     margin: 12px 0 0;
     font-size: 14px;
 }
 
-#reply-form
+.reply-form
 {
     display: flex;
     flex-wrap: wrap;
@@ -55,6 +55,7 @@ img
 
 #reply-text
 {
+    resize: vertical;
     flex: 0 0 100%;
     min-height: 96px;
     padding: 12px 14px;
@@ -73,5 +74,5 @@ img
 #reply-text:focus
 {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--ocher);
 }

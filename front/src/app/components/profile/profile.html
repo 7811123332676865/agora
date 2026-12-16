@@ -118,9 +118,9 @@
     </div>
   </section>
 
-  <div class="grid items-start gap-6 desk:grid-cols-3">
+  <div class="grid items-start gap-6 desk:grid-cols-[minmax(0,1fr)_340px]">
     <section
-      class="flex min-w-0 flex-col gap-4 desk:col-span-2"
+      class="flex min-w-0 flex-col gap-4"
       aria-label="Activité de l'utilisateur"
     >
       <div class="flex flex-wrap gap-2" role="tablist" aria-label="Contenus du profil">
@@ -135,24 +135,72 @@
             (click)="tab.set(item.id)"
           >
             {{ item.label }}
+            <span class="ml-2 font-semibold opacity-85">{{
+              item.id === 'debates' ? debates().length : comments().length
+            }}</span>
           </button>
         }
       </div>
-      @for (item of tabs; track item.id) {
-        <div
-          class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
-          role="tabpanel"
-          [id]="'panel-' + item.id"
-          [attr.aria-labelledby]="'tab-' + item.id"
-          [hidden]="tab() !== item.id"
-        ></div>
-      }
+      <div
+        class="flex flex-col gap-4"
+        role="tabpanel"
+        id="panel-debates"
+        aria-labelledby="tab-debates"
+        [hidden]="tab() !== 'debates'"
+      >
+        @for (debate of debates(); track debate.publicationId) {
+          <app-debate [debateId]="debate.publicationId" [forumId]="debate.forumId" />
+        } @empty {
+          <p class="rounded-[14px] border border-line bg-surface p-5 text-[15px] text-mute">
+            Aucun débat publié pour l’instant.
+          </p>
+        }
+      </div>
+
+      <div
+        class="flex flex-col gap-4"
+        role="tabpanel"
+        id="panel-comments"
+        aria-labelledby="tab-comments"
+        [hidden]="tab() !== 'comments'"
+      >
+        @for (item of comments(); track item.comment.publicationId) {
+          <article
+            class="flex flex-col gap-3 rounded-[14px] border border-line bg-surface px-5 py-[18px]"
+          >
+            @if (item.forum; as forum) {
+              <span
+                class="self-start rounded-md bg-sand2 px-3 py-0.5 text-[13px] font-bold text-accent"
+                >{{ forum.title }}</span
+              >
+            }
+            <p class="text-sm text-mute">
+              Dans le débat
+              <a
+                class="font-semibold text-ink underline underline-offset-[3px]"
+                [routerLink]="['/forum', item.debate.forumId, item.debate.publicationId]"
+                >{{ item.debate.topic }}</a
+              >
+            </p>
+            <app-comment [comment]="item.comment" />
+          </article>
+        } @empty {
+          <p class="rounded-[14px] border border-line bg-surface p-5 text-[15px] text-mute">
+            Aucun commentaire publié pour l’instant.
+          </p>
+        }
+      </div>
     </section>
 
-    <aside
-      class="min-h-40 rounded-[14px] border border-line bg-surface p-5"
-      aria-label="Informations complémentaires"
-    ></aside>
+    <aside aria-label="Statistiques d'activité">
+      <app-profile-sidebar
+        [debatesCount]="debates().length"
+        [commentsCount]="comments().length"
+        [registeredAt]="user.registeredAt"
+        [forums]="forums()"
+        [comments]="comments()"
+      />
+    </aside>
   </div>
 </main>
 

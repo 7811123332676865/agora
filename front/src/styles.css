@@ -28,6 +28,7 @@
 
 @custom-variant compact (@media (min-width: 900px) and (max-height: 960px));
 @custom-variant fit (@media (min-width: 900px) and (min-height: 600px));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
 
 /* États (erreur / succès) absents de la charte sombre : valeurs lisibles sur --bg et --surface */
 :root {
@@ -200,29 +201,42 @@ body {
 
 
 
-/* Palette du thème sombre, utilisable dans tous les composants */
-:root
-{
-    --bg: #0f1a2c;
-    --bg-hero: #1a2944;
-    --card: #17253f;
-    --field: #1d2d4b;
-    --line: #2b3c5c;
-    --line-strong: #7f8aa0;
-    --text: #e8ebf1;
-    --muted: #a2adc0;
-    --gold: #caa24a;
-    --gold-2: #e7bf63;
-    --serif: Cinzel, Georgia, "Times New Roman", serif;
-    color-scheme: dark;
+:root[data-theme='light'] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sand: #FBF8EF;
+  --sand2: #F4ECD3;
+  --line: #E6E0CF;
+  --ctl: #8C8577;
+  --ink: #111317;
+  --ink-long: #2A2D33;
+  --text-long: #2A2D33;
+  --mute: #555A63;
+  --placeholder: #6B7079;
+  --navy: #0F1B2D;
+  --onnavy: #0F1B2D;
+  --navy-hover: #E3C77A;
+  --brown: #9A7426;
+  --ocher: #C9A24A;
+  --beige: #E3C77A;
+  --danger: #B3261E;
+  --danger-soft: #FBEAE8;
+  --success: #1E7B45;
+  color-scheme: light;
 }
 
-body
+:root
 {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: "Source Sans 3", system-ui, "Segoe UI", Arial, sans-serif;
-    font-size: 15px;
+    --bg-hero: var(--sand);
+    --card: var(--surface);
+    --field: var(--sand);
+    --line-strong: var(--ctl);
+    --text: var(--ink);
+    --muted: var(--mute);
+    --gold: var(--ocher);
+    --gold-2: var(--navy);
+    --serif: var(--font-heading);
+    color-scheme: dark;
 }
 
 button

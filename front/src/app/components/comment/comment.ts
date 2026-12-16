@@ -1,3 +1,4 @@
+import {DatePipe} from '@angular/common';
 import {Component, inject, input, signal} from '@angular/core';
 import {Comment as CommentModel} from "../../models/comment.model";
 import {User} from '../../models/user.model';
@@ -8,6 +9,7 @@ import {ReplyBlock} from '../reply-block/reply-block';
 
 @Component({
   imports: [
+    DatePipe,
     Modal,
     ReplyBlock
   ],

@@ -19,4 +19,14 @@ export class CommentApiService {
         }
         return reviveDates<Comment>(comment);
     }
+
+    async getByAuthor(id: Comment['createdBy']): Promise<Comment[]>
+    {
+        const raw = await firstValueFrom(
+            this.http.get<Serialized<Comment>[]>('/mock/comments.json')
+        );
+        return raw
+            .filter(c => c.createdBy === id)
+            .map(c => reviveDates<Comment>(c));
+    }
 }

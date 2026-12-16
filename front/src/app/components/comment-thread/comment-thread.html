@@ -1,9 +1,10 @@
 <section>
     @if(comments().length > 0){<p>{{ comments().length }} commentaires. Faites défiler vers la droite pour parcourir les fils.</p>}
     @else {<p>Ouvrez le débat !</p>}
-    <form>
-        <input id="input-comment" placeholder="Écrire un commentaire...">
-        <button>Répondre</button>
+    <form (submit)="$event.preventDefault()">
+        <label for="input-comment" class="sr-only">Écrire un commentaire</label>
+        <input id="input-comment" type="text" placeholder="Écrire un commentaire…">
+        <button type="submit">Publier</button>
     </form>
     @for (c of commentTree().filter( (value) => value.depth === 0); track $index)
     {

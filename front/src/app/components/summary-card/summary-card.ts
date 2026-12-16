@@ -30,6 +30,7 @@ export const FORMAT_NOTICE = "Mise en forme indisponible : la synthèse est affi
 })
 export class SummaryCard {
   readonly debateId = input.required<Debate['publicationId']>();
+  readonly commentsCount = input.required<number>();
   private readonly summaryService = inject(SummaryService);
   private readonly errorService = inject(ErrorService);
   readonly summary = this.summaryService.summary;
@@ -75,6 +76,8 @@ export class SummaryCard {
   readonly argumentsAgainst = computed(
     () => this.parsed()?.arguments.filter((argument) => argument.stance === 'AGAINST') ?? [],
   );
+
+  readonly argumentsCount = computed(() => this.parsed()?.arguments.length ?? 0);
 
   /** Vrai si la synthèse est bien formée mais n'a aucun argument pour ni contre (seulement des neutres). */
   readonly hasNoStanceArguments = computed(
