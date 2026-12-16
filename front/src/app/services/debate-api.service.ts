@@ -34,6 +34,18 @@ export class DebateApiService {
         return debates.filter(d => ids.includes(d.publicationId));
     }
 
+    async getByAuthor(id: Debate['createdBy']): Promise<Debate[]>
+    {
+        const debates = await this.getAll();
+        return debates.filter(d => d.createdBy === id);
+    }
+
+    async getByComments(commentIds: Debate['comments']): Promise<Debate[]>
+    {
+        const debates = await this.getAll();
+        return debates.filter(d => d.comments.some(id => commentIds.includes(id)));
+    }
+
         /** Débats qui correspondent à la recherche. Avec le back : un appel du type GET /debates?q=… */
     async search(query: string): Promise<SearchResult[]>
     {
