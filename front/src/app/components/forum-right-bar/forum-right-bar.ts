@@ -1,6 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Forum } from '../../models/forum.model';
+import { User } from '../../models/user.model';
+import { UserApiService } from '../../services/user-api.service';
 
 @Component({
   imports: [DatePipe],
@@ -11,6 +13,20 @@ import { Forum } from '../../models/forum.model';
 export class ForumRightBar {
   readonly forum = input.required<Forum>();
   readonly messagesCount = input.required<number>();
+
+  private readonly userApi = inject(UserApiService);
+  protected readonly author = signal<User | undefined>(undefined);
+
+  constructor() {
+    effect(async () => {
+      const authorId = this.forum().author;
+      try {
+        this.author.set(await this.userApi.getById(authorId));
+      } catch {
+        this.author.set(undefined);
+      }
+    });
+  }
 }
 
 

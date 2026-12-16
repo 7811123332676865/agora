@@ -19,7 +19,7 @@
   @for (tab of tabs; track tab.id) {
     <button type="button" class="tab"
             [attr.aria-pressed]="activeTab() === tab.id"
-            (click)="activeTab.set(tab.id)">
+            (click)="selectTab(tab.id)">
       {{ tab.label }}
     </button>
   }
@@ -40,7 +40,7 @@
 <section aria-labelledby="featured-title">
   <h2 id="featured-title" class="sr-only">Débats proposés</h2>
 
-  @for (d of featuredDebates(); track d.publicationId) {
+  @for (d of sortedDebates(); track d.publicationId) {
     <app-debate [debateId]="d.publicationId" [forumId]="d.forumId"/>
   } @empty {
     <p>Aucun débat à afficher pour le moment.</p>
