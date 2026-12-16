@@ -30,6 +30,11 @@ export const routes: Routes = [
     component: MainLayout,
     children: [
       { path: '', pathMatch: 'full', title: 'Accueil – Agora', component: HomeView },
+      {
+        path: 'search',
+        title: 'Recherche – Agora',
+        loadComponent: () => import('./components/search-view/search-view').then((m) => m.SearchView),
+      },
       { path: 'forum/create', component: CreateForum },
       { path: 'forum/:forumId', component: ForumView },
       { path: 'forum/:forumId/:debateId', component: DebateDetails },

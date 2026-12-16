@@ -8,6 +8,14 @@ import { Serialized, reviveDates } from '../utils/revive-dates';
 export class CommentApiService {
     private readonly http = inject(HttpClient);
 
+    async getAll(): Promise<Comment[]>
+    {
+        const raw = await firstValueFrom(
+            this.http.get<Serialized<Comment>[]>('/mock/comments.json')
+        );
+        return raw.map(c => reviveDates<Comment>(c));
+    }
+
     async getById(id: Comment['publicationId']): Promise<Comment>
     {
         const raw = await firstValueFrom(
