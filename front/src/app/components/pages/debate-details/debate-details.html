@@ -2,7 +2,7 @@
     <article>
         <!-- TODO Insérer ici les flairs du débat (penser aussi à ajouter les flairs à la BDD) -->
         <div>
-            @if (forum(); as f){<a [routerLink]="['/forum', f.forumId]">◀︎ {{ f.title }}</a>}
+            @if (forum(); as f){<a class="back-link" [routerLink]="['/forum', f.forumId]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>{{ f.title }}</a>}
             @if(debate(); as d)
             {
                 <div id="topic-container">
@@ -27,7 +27,7 @@
                 </div>
                 @if(debateAuthor(); as a)
                 {
-                    <p id="debate-metadata">Posté par {{ a.username }} · {{ d.createdAt.getDate() }}/{{ d.createdAt.getMonth() }} · {{ d.comments.length }} commentaires  · {{ d.shareCount }} partages </p>
+                    <p id="debate-metadata">Posté par {{ a.username }} · <time [attr.datetime]="d.createdAt | date: 'yyyy-MM-dd'">{{ d.createdAt | date: 'd MMMM y' }}</time> · {{ d.comments.length }} commentaires  · {{ d.shareCount }} partages </p>
                 }
                 <p id="debate-description"> {{ d.description }} </p>
                 @if(d.pictures.length > 0)
@@ -43,7 +43,7 @@
                         </div>
                     }
                 }
-                @if(d.publicationId){<app-summary-card [debateId]="d.publicationId"/>}
+                @if(d.publicationId){<app-summary-card [debateId]="d.publicationId" [commentsCount]="d.comments.length"/>}
             }
         </div>
         <section id="forum-info-container">
