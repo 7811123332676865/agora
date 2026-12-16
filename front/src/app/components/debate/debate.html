@@ -1,10 +1,7 @@
 @if(debate(); as d){
 <article class="card">
-  <!-- Contenu facultatif fourni par la page (recherche : forum + « Trouvé dans… ») -->
-  <ng-content />
-  <!-- Titre à garder sur une seule ligne : un retour à la ligne ajouterait des espaces -->
-  <h3 class="title"><a [routerLink]="['/forum', forumId(), d.publicationId]">@for (part of titleParts(); track $index) {@if (part.match) {<mark>{{ part.text }}</mark>} @else {<ng-container>{{ part.text }}</ng-container>}}</a></h3>
-    <p class="summary">{{ d.description }}</p>
+  <h3 class="title"><a [routerLink]="['/forum', forumId(), d.publicationId]">{{ d.topic }}</a></h3>
+  <p class="summary">{{ d.description }}</p>
 
   @if (firstComments().length > 0) {
     <div class="comments">

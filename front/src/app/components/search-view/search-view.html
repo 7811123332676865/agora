@@ -5,7 +5,7 @@
     <h1>Recherche</h1>
   }
   <p class="count" role="status">
-    @if (status() === 'ready' && query()) {
+    @if (status() === 'resolved'){
       {{ results().length }} {{ results().length > 1 ? 'débats trouvés' : 'débat trouvé' }}
     }
   </p>
@@ -61,18 +61,11 @@
       <p class="message">Recherche en cours…</p>
     } @else {
       @for (result of visibleResults(); track result.debate.publicationId) {
-        <app-debate
-          [debateId]="result.debate.publicationId"
-          [forumId]="result.debate.forumId"
-          [highlight]="terms()"
-        >
-          <p class="result-meta">
-            @if (result.forumTitle) {
-              <span class="chip">{{ result.forumTitle }}</span>
-            }
-            <span>{{ matchLabels[result.foundIn] }}</span>
-          </p>
-        </app-debate>
+        <app-search-result-card
+          [result]="result"
+          [forumTitle]="forumTitles().get(result.debate.forumId)"
+          [terms]="terms()"
+        />
       } @empty {
         <p class="message">
           {{ query()

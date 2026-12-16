@@ -29,7 +29,7 @@ export const routes: Routes = [
     path: '',
     component: MainLayout,
     children: [
-      { path: '', pathMatch: 'full', title: 'Accueil – Agora', component: HomeView },
+      { path: '',component: HomeView, pathMatch: 'full', title: 'Accueil – Agora' },
       {
         path: 'search',
         title: 'Recherche – Agora',

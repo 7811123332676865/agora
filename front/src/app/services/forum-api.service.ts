@@ -19,7 +19,13 @@ export class ForumApiService {
         return forum;
     }
 
-    async getAll(): Promise<Forum[]>
+    async getByIds(ids: Forum['forumId'][]): Promise<Forum[]>
+    {
+        const forums = await this.getAll();           // un seul chargement du fichier
+        return forums.filter(f => ids.includes(f.forumId));
+    }
+
+    private async getAll(): Promise<Forum[]>
     {
         const raw = await firstValueFrom(
             this.http.get<Serialized<Forum>[]>('/mock/forums.json')

@@ -1,4 +1,4 @@
-import { Component, computed, input, inject, signal, OnInit } from '@angular/core';
+import { Component, input, inject, signal, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Debate } from '../../models/debate.model';
 import { Comment } from '../../models/comment.model';
@@ -7,7 +7,6 @@ import { DebateApiService } from '../../services/debate-api.service';
 import { UserApiService } from '../../services/user-api.service';
 import { CommentApiService } from '../../services/comment-api.service';
 import { RouterLink } from '@angular/router';
-import { splitByTerms } from '../../utils/search-text';
 
 @Component({
   imports: [CommentComponent, DatePipe, RouterLink],
@@ -19,8 +18,6 @@ import { splitByTerms } from '../../utils/search-text';
 export class DebateCard implements OnInit {
   debateId = input.required<string>();
   forumId = input.required<string>();
-  /** Mots à surligner dans le titre (page de recherche) ; vide ailleurs. */
-  highlight = input<string[]>([]);
   debateApi = inject(DebateApiService);
   userApi = inject(UserApiService);
   commentApi = inject(CommentApiService);
@@ -28,8 +25,6 @@ export class DebateCard implements OnInit {
   debate = signal<Debate | undefined>(undefined);
   author = signal<string | undefined>(undefined);
   firstComments = signal<Comment[]>([]);
-  /** Titre découpé en morceaux, surlignés ou non. */
-  titleParts = computed(() => splitByTerms(this.debate()?.topic ?? '', this.highlight()));
 
   async ngOnInit(): Promise<void> {
     try {

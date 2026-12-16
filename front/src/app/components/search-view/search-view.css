@@ -86,8 +86,7 @@ legend,
 
 .results { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .active-filters,
-.active-filters ul,
-.result-meta {
+.active-filters ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
