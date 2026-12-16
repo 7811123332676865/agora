@@ -74,11 +74,11 @@
 
         <p class="consensus"><strong>Point de consensus</strong> · {{ debate.consensus }}</p>
 
-        <!-- La date vient du Markdown ; le nombre de commentaires et d'arguments fusionnés sont en dur en attendant les métadonnées de l'API ; bouton Signaler sans action pour l'instant. -->
         <footer class="summary-footer">
           <p class="summary-meta">
             Générée le <time [attr.datetime]="debate.generatedAt">{{ generatedAtLabel() }}</time> ·
-            à partir de 612 commentaires · 38 arguments fusionnés en 6
+            à partir de {{ commentsCount() }} {{ commentsCount() > 1 ? 'commentaires' : 'commentaire' }} ·
+            {{ argumentsCount() }} {{ argumentsCount() > 1 ? 'arguments' : 'argument' }}
           </p>
           <button type="button" class="btn-outline">Signaler la synthèse</button>
         </footer>

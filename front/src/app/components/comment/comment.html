@@ -3,19 +3,25 @@
     {
         <div class="comment-header">
             @if(user(); as u) {
-                @if(u.profilePicture){<img [src]="u.profilePicture.source">}
-                @else {<img src="users/default-avatar.svg">}
+                <img [src]="u.profilePicture?.source ?? 'users/default-avatar.svg'" alt="">
                 <p>{{ u.username }}</p>
-                @if(c.createdAt.toDateString()  === c.updatedAt.toDateString()){<p>Écrit le {{ c.createdAt.getDate() }}/{{ c.createdAt.getMonth() }}</p>}
-                @else {<p>Modifié le {{ c.updatedAt }}</p>}
-        }
+                @if(c.createdAt.toDateString() === c.updatedAt.toDateString()) {
+                    <p>Écrit le <time [attr.datetime]="c.createdAt | date: 'yyyy-MM-dd'">{{ c.createdAt | date: 'd MMM' }}</time></p>
+                } @else {
+                    <p>Modifié le <time [attr.datetime]="c.updatedAt | date: 'yyyy-MM-dd'">{{ c.updatedAt | date: 'd MMM' }}</time></p>
+                }
+            }
         </div>
-        <p id="comment-text">{{ c.text }}</p>
-        <div id="comment-footer">
-            <div id="comment-relevance-buttons">
-                <button id="comment-upvote-button">⇑</button>
-                <button id="comment-downvote-button">⇓</button>
-                <p id="comment-relevance-score">{{ c.relevanceScore }}</p>
+        <p class="comment-text">{{ c.text }}</p>
+        <div class="comment-footer">
+            <div class="comment-relevance" role="group" aria-label="Pertinence du commentaire">
+                <button type="button" aria-label="Commentaire pertinent">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l8 12H4z" /></svg>
+                </button>
+                <button type="button" aria-label="Commentaire peu pertinent">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L4 7h16z" /></svg>
+                </button>
+                <p class="comment-score" [attr.aria-label]="'Score de pertinence : ' + c.relevanceScore">{{ c.relevanceScore }}</p>
             </div>
             @if (showActions()) {
                 <div class="actions-menu">
@@ -24,7 +30,7 @@
                         aria-label="Plus d'actions sur le commentaire"
                         [attr.aria-expanded]="menuOpen()"
                         (click)="menuOpen.update(o => !o)"
-                    >...</button>
+                    >⋯</button>
                     @if (menuOpen()) {
                         <ul class="actions-menu-list">
                             <li><button type="button" (click)="report(c)">Signaler</button></li>
@@ -32,13 +38,13 @@
                     }
                 </div>
             }
-            <button (click)="showReply.set(true)" >Répondre</button>
+            <button type="button" class="reply-button" (click)="showReply.set(true)">Répondre</button>
         </div>
     }
 </div>
 
 @if(showReply()){
-  <app-modal title="Répondre" [open]="showReply()">
+  <app-modal title="Répondre" [open]="showReply()" (closed)="showReply.set(false)">
     @if (comment(); as c)
     {
       <app-reply-block [commentId]="c.publicationId" (replyClosed)="showReply.set(false)"></app-reply-block>

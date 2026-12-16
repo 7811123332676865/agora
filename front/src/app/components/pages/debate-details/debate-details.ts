@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, OnDestroy, signal } from '@angular/core';
 import { CommentThread } from '../../comment-thread/comment-thread';
 import { Debate } from '../../../models/debate.model';
@@ -14,7 +15,7 @@ import { ReportContent } from '../../report-content/report-content';
 import { ReportDialogService } from '../../../services/report-dialog.service';
 
 @Component({
-  imports: [CommentThread, SummaryCard, RouterLink, Modal, ReportContent],
+  imports: [CommentThread, DatePipe, SummaryCard, RouterLink, Modal, ReportContent],
   selector: 'app-debate-details',
   styleUrl: './debate-details.css',
   templateUrl: './debate-details.html',

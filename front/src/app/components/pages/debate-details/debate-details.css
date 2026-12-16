@@ -21,7 +21,18 @@ article
     gap: 40px;
     padding: 36px 48px 28px;
     border-bottom: 1px solid var(--line);
-    background-color: var(--bg-hero);
+    background-color: var(--sand);
+}
+
+.back-link
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
 }
 
 #topic-container
@@ -34,7 +45,7 @@ article
 
 h1
 {
-    font-family: var(--serif);
+    font-family: var(--font-heading);
     font-variant: small-caps;
     font-size: 34px;
     font-weight: 600;
@@ -56,10 +67,10 @@ h1
 .debate-action
 {
     height: 44px;
-    border: 1px solid var(--gold);
+    border: 1px solid var(--ocher);
     border-radius: 6px;
     font-weight: 600;
-    color: var(--gold-2);
+    color: var(--navy);
 }
 
 .debate-share
@@ -85,7 +96,7 @@ h1
 {
     margin: 18px 0 12px;
     font-size: 14px;
-    color: var(--muted);
+    color: var(--mute);
 }
 
 #debate-description
@@ -93,7 +104,7 @@ h1
     margin-bottom: 20px;
     font-size: 17px;
     line-height: 1.7;
-    background-color: #0f1a2c;
+    background-color: var(--bg);
     border-radius: 10px;
     padding-left: 1vw;
     padding-right: 1vw;
@@ -125,7 +136,7 @@ h1
     object-fit: cover;
     border: 1px solid var(--line);
     border-radius: 6px;
-    background-color: var(--field);
+    background-color: var(--sand);
 }
 
 #forum-info-container
@@ -134,7 +145,7 @@ h1
     padding: 20px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background-color: var(--card);
+    background-color: var(--surface);
 }
 
 /* Tant que la carte n'a pas de contenu, on la masque */
@@ -146,7 +157,7 @@ h1
 #forum-info-container h2,
 #forum-info-container h3
 {
-    font-family: var(--serif);
+    font-family: var(--font-heading);
     font-variant: small-caps;
     font-size: 20px;
     font-weight: 600;
