@@ -42,6 +42,19 @@
     @for (item of bottomItems; track item.label) {
         <ng-container *ngTemplateOutlet="navLink; context: { $implicit: item }" />
     }
+
+    @let themeLabel = themeService.theme() === 'light' ? 'Thème sombre' : 'Thème clair';
+    <button
+        type="button"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="collapsed() ? 'Passer au ' + themeLabel.toLowerCase() : null"
+        [attr.title]="collapsed() ? themeLabel : null">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" class="half" />
+        </svg>
+        @if (!collapsed()) { <span>{{ themeLabel }}</span> }
+    </button>
 </nav>
 
 <ng-template #navLink let-item>

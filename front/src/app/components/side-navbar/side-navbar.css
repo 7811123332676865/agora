@@ -35,6 +35,11 @@ svg
     stroke-linejoin: round;
 }
 
+svg .half
+{
+    fill: var(--navy);
+}
+
 svg.flipped
 {
     transform: rotate(180deg);

@@ -28,6 +28,7 @@
 
 @custom-variant compact (@media (min-width: 900px) and (max-height: 960px));
 @custom-variant fit (@media (min-width: 900px) and (min-height: 600px));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
 
 /* États (erreur / succès) absents de la charte sombre : valeurs lisibles sur --bg et --surface */
 :root {
@@ -199,6 +200,30 @@ body {
 }
 
 
+
+:root[data-theme='light'] {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --sand: #FBF8EF;
+  --sand2: #F4ECD3;
+  --line: #E6E0CF;
+  --ctl: #8C8577;
+  --ink: #111317;
+  --ink-long: #2A2D33;
+  --text-long: #2A2D33;
+  --mute: #555A63;
+  --placeholder: #6B7079;
+  --navy: #0F1B2D;
+  --onnavy: #0F1B2D;
+  --navy-hover: #E3C77A;
+  --brown: #9A7426;
+  --ocher: #C9A24A;
+  --beige: #E3C77A;
+  --danger: #B3261E;
+  --danger-soft: #FBEAE8;
+  --success: #1E7B45;
+  color-scheme: light;
+}
 
 :root
 {
