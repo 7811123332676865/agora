@@ -1,18 +1,19 @@
-section
+footer
 {
     display: flex;
     flex-wrap: wrap;
-    gap: 28px;
-    padding: 22px 40px;
+    align-items: center;
+    gap: 8px 28px;
+    padding: 20px 40px;
     border-top: 1px solid var(--line);
     background-color: var(--bg);
-    font-size: 13px;
-    color: var(--muted);
+    font-size: 14px;
+    color: var(--mute);
 }
 
-a
+ul
 {
-    color: var(--text);
-    text-decoration: underline;
-    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
 }
