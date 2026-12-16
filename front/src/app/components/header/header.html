@@ -1,10 +1,18 @@
 <section>
-    <img alt="agora-logo" src="logo-sagesse-chouette-x2_75-details-bruns.svg"/>
-    <h1>AGORA</h1>
+    <a class="brand" routerLink="/" aria-label="Agora — accueil">
+        <img alt="" src="logo-sagesse-chouette-x2_75-details-bruns.svg"/>
+        <span class="site">AGORA</span>
+    </a>
     <form role="search" (submit)="launchSearch($event)">
         <input type="search" aria-label="Rechercher sur Agora" placeholder="Rechercher sur Agora"
                [formField]="searchForm">
     </form>
     <a id="login-button" routerLink="/login">Connexion</a>
     <a id="signup-button" routerLink="/register">Inscription</a>
+    <a class="profile" routerLink="/profile" aria-label="Mon profil" routerLinkActive ariaCurrentWhenActive="page">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="9" r="3.6"/>
+            <path d="M5 20C5.6 15.8 8.4 14.2 12 14.2s6.4 1.6 7 5.8"/>
+        </svg>
+    </a>
 </section>

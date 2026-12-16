@@ -1,62 +1,59 @@
-<section>
+<nav aria-label="Navigation principale">
     <button
         type="button"
+        class="toggle"
         (click)="toggle()"
         [attr.aria-expanded]="!collapsed()"
         [attr.aria-label]="collapsed() ? 'Déplier le menu' : 'Replier le menu'">
-        {{ collapsed() ? '▶︎' : '◀︎ Replier' }}
+        <svg viewBox="0 0 24 24" aria-hidden="true" [class.flipped]="collapsed()">
+            <path d="M15 5l-7 7 7 7" />
+        </svg>
+        @if (!collapsed()) { <span>Replier</span> }
     </button>
-    @if (!collapsed()) {
-        <hr>
-        <a routerLink="/">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5" />
-            </svg>
-            Accueil
-        </a>
-        <button>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
-            </svg>
-            Populaire
-        </button>
-        <button>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" />
-            </svg>
-            Actualité
-        </button>
-        <button>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 4h13v10H8l-5 4zM19 9h2v12l-4-3h-7v-1" />
-            </svg>
-            Mes débats
-        </button>
-        <a routerLink="/forum/create">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 8v8M8 12h8" />
-            </svg>
-            Créer un forum
-        </a>
-        <div>
-            <h4>Mes forums épinglés</h4>
-            <!-- Boucle sur la Liste des forums épinglés -->
-        </div>
-        <hr>
-        <button>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M10 2h4l.5 3 2 1.2 2.9-1.1 2 3.500-2.4 2v2.800l2.4 2-2 3.500-2.900-1.100-2 1.200-.5 3h-4l-.5-3-2-1.200-2.900 1.100-2-3.500 2.400-2v-2.800l-2.4-2 2-3.500 2.900 1.100 2-1.200z" />
-            </svg>
-            Paramètres
-        </button>
-        <button>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 3a9 9 0 0 1 0 18z" style="fill: currentColor" />
-            </svg>
-            Thème clair
-        </button>
+
+    <hr>
+
+    @for (item of mainItems; track item.label) {
+        <ng-container *ngTemplateOutlet="navLink; context: { $implicit: item }" />
     }
-</section>
+
+    @if (!collapsed()) {
+        <h2 id="pinned-title">Mes forums épinglés</h2>
+        <ul aria-labelledby="pinned-title">
+            @for (forum of pinnedForums(); track forum.forumId) {
+                <li>
+                    <a [routerLink]="['/forum', forum.forumId]" routerLinkActive ariaCurrentWhenActive="page">
+                        @if (forum.forumPicture; as picture) {
+                            <img class="forum-pastille" [src]="picture.source" alt="">
+                        } @else {
+                            <span class="forum-pastille" aria-hidden="true"></span>
+                        }
+                        <span>{{ forum.title }}</span>
+                    </a>
+                </li>
+            } @empty {
+                <li class="empty">Aucun forum rejoint.</li>
+            }
+        </ul>
+    }
+
+    <hr>
+
+    @for (item of bottomItems; track item.label) {
+        <ng-container *ngTemplateOutlet="navLink; context: { $implicit: item }" />
+    }
+</nav>
+
+<ng-template #navLink let-item>
+    <a
+        [routerLink]="item.link"
+        [queryParams]="item.queryParams"
+        routerLinkActive
+        ariaCurrentWhenActive="page"
+        [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'exact', fragment: 'ignored', matrixParams: 'ignored' }"
+        [attr.aria-label]="collapsed() ? item.label : null"
+        [attr.title]="collapsed() ? item.label : null">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
+        @if (!collapsed()) { <span>{{ item.label }}</span> }
+    </a>
+</ng-template>
