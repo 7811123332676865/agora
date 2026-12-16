@@ -23,7 +23,7 @@ li + li {
 
 .argument-text {
   margin: 0;
-  color: var(--text-long);
+  color: var(--ink-long);
   font-size: 15px;
   line-height: 1.5;
 }
