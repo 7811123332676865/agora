@@ -3,6 +3,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Forum } from '../../models/forum.model';
 import { ForumApiService } from '../../services/forum-api.service';
+import { ThemeService } from '../../services/theme.service';
 import { UserApiService } from '../../services/user-api.service';
 
 type NavItem = {
@@ -22,6 +23,7 @@ type NavItem = {
 export class SideNavbar implements OnInit {
   private readonly forumApi = inject(ForumApiService);
   private readonly userApi = inject(UserApiService);
+  protected readonly themeService = inject(ThemeService);
 
   readonly collapsed = signal(false);
   protected readonly pinnedForums = signal<Forum[]>([]);
