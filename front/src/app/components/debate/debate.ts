@@ -34,7 +34,7 @@ export class DebateCard implements OnInit {
       const user = await this.userApi.getById(debate.createdBy);
       this.author.set(user.username);
       // Au plus 2 commentaires : slice ne plante pas s'il y en a moins
-      for (const commentId of debate.comments.slice(0, 2)) {
+      for (let commentId of debate.comments.slice(0, 2)) {
         const firstComment = await this.commentApi.getById(commentId);
         this.firstComments.update((comments) => [...comments, firstComment]);
       }
