@@ -30,7 +30,8 @@
       "1282",
       "1283",
       "1284",
-      "1285"
+      "1285",
+      "1290"
     ],
     "pictures": [
       {
@@ -79,7 +80,8 @@
     "comments": [
       "3",
       "4",
-      "5"
+      "5",
+      "1288"
     ],
     "pictures": [],
     "createdAt": "2026-11-03T14:20:00Z",
@@ -109,11 +111,27 @@
     "shareCount": 7,
     "comments": [
       "9",
-      "10"
+      "10",
+      "1289"
     ],
     "pictures": [],
     "createdAt": "2026-11-07T09:30:00Z",
     "updatedAt": "2026-11-07T09:30:00Z",
     "createdBy": "5"
+  },
+  {
+    "publicationId": "57",
+    "forumId": "1",
+    "topic": "Faut-il créer un budget participatif pour le centre-ville ?",
+    "description": "Une part du budget de rénovation pourrait être confiée aux habitants, qui proposeraient et voteraient leurs propres projets.",
+    "shareCount": 4,
+    "comments": [
+      "1286",
+      "1287"
+    ],
+    "pictures": [],
+    "createdAt": "2026-11-20T10:00:00Z",
+    "updatedAt": "2026-11-20T10:00:00Z",
+    "createdBy": "100"
   }
 ]

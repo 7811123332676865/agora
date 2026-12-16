@@ -25,6 +25,12 @@ export class ForumApiService {
         return forums.filter(f => ids.includes(f.forumId));
     }
 
+    async getByMember(id: Forum['members'][number]): Promise<Forum[]>
+    {
+        const forums = await this.getAll();
+        return forums.filter(f => f.members.includes(id));
+    }
+
     private async getAll(): Promise<Forum[]>
     {
         const raw = await firstValueFrom(
