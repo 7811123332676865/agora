@@ -115,7 +115,7 @@
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 50%;
-  background: var(--avatar, #3a5072);
+  background: var(--avatar, var(--sand2));
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -139,8 +139,8 @@
   cursor: pointer;
 }
 .rb-contact:hover {
-  background: var(--navy);
-  color: var(--onnavy);
+  background: var(--sand2);
+  color: var(--navy);
 }
 
 .rb-links a:focus-visible,
