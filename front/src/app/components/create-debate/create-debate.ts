@@ -113,5 +113,7 @@ export class CreateDebate {
     {
       this.debate.update((value) => ({...value, title: debateTitle}));
     }
+    localStorage.removeItem("newDebateForumId");
+    localStorage.removeItem("newDebateTitle");
   }
 }
