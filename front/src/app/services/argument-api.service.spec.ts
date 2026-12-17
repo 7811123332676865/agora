@@ -9,7 +9,7 @@ import {
   toMergedArgument,
 } from '../models/mergedArgument.model';
 
-const URL_302 = '/mock/comments-fusion/api/arguments-debate-302.json';
+const URL_302 = '/mock/arguments-debate-302.json';
 const UNREADABLE_MESSAGE = 'Les arguments reçus sont illisibles.';
 const ERROR_MESSAGE = "Les arguments n'ont pas pu être chargés.";
 
@@ -178,7 +178,7 @@ describe('ArgumentApiService', () => {
     expect(service.arguments()).toEqual([]);
     expect(service.loading()).toBe(true);
     httpMock
-      .expectOne('/mock/comments-fusion/api/arguments-debate-303.json')
+      .expectOne('/mock/arguments-debate-303.json')
       .flush('Not found', { status: 404, statusText: 'Not Found' });
     await other;
 

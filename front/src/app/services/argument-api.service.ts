@@ -9,7 +9,7 @@ export const ARGUMENTS_SCOPE = 'arguments';
 
 /** Mock local (réponses simulées du back, ignorées par Git) en attendant l'API : `${API_URL}/debates/${debateId}/arguments`. */
 function argumentsUrl(debateId: string): string {
-  return `/mock/comments-fusion/api/arguments-debate-${debateId}.json`;
+  return `/mock/arguments-debate-${debateId}.json`;
 }
 
 @Service()

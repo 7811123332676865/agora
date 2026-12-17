@@ -319,7 +319,7 @@ describe('CommentThread errors', () => {
 });
 
 describe('CommentThread with the real ArgumentApiService', () => {
-  const URL_302 = '/mock/comments-fusion/api/arguments-debate-302.json';
+  const URL_302 = '/mock/arguments-debate-302.json';
   const SERIALIZED: SerializedMergedArgument = {
     argumentId: '302-1',
     argumentText: "Rendre le vote obligatoire ne réglerait pas le désintérêt politique.",
