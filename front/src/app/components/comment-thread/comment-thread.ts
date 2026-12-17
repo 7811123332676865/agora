@@ -8,7 +8,7 @@ import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api
 import { buildThreadTree } from '../../utils/build-thread-tree';
 
 export const REJECTED_ARGUMENTS_MESSAGE =
-  'Un argument reçu regroupe des commentaires de fils différents ou déjà fusionnés : il n\'est pas affiché.';
+  "Un argument reçu regroupe des commentaires de fils différents ou déjà fusionnés : il n'est pas affiché.";
 
 /** Mêmes identifiants dans le même ordre (l'ordre de `rejected` suit celui des arguments : déterministe). */
 function sameIds(a: readonly string[], b: readonly string[]): boolean {
@@ -32,7 +32,9 @@ export class CommentThread {
   comments = signal<Comment[]>([]);
   readonly arguments = this.argumentApi.arguments;
 
-  private readonly tree = computed(() => buildThreadTree(this.comments(), this.arguments(), this.debateId()));
+  private readonly tree = computed(() =>
+    buildThreadTree(this.comments(), this.arguments(), this.debateId()),
+  );
   readonly threads = computed(() => this.tree().roots);
   // Arguments écartés par la validation (signalés par l'effect du constructeur).
   // Égalité par contenu : tree est recalculé à chaque commentaire chargé et produit un nouveau tableau ;
