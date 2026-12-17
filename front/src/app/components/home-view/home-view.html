@@ -2,7 +2,7 @@
   Construire ensemble des <strong>arguments</strong>, pas seulement des opinions
 </h1>
 
-<form class="start-debate" (submit)="launchDebate($event)">
+<form class="start-debate" [formField]="newTopicForm" (submit)="launchDebate($event)">
   <span class="start-avatar" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
       <circle cx="12" cy="9" r="3.6" />

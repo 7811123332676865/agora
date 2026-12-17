@@ -19,7 +19,7 @@
     <form class="start-debate" (submit)="launchDebate($event)">
       <img id="start-debate-profile-picture" src="users/default-avatar.svg" alt="">  <!--TODO : Make this picture be the current user's profile picture-->
       <label for="new-debate" class="sr-only">Lancer un débat</label>
-      <input id="new-debate" type="text" [formField]="formNewTopic" placeholder="Lancer un débat dans ce forum"/>
+      <input id="new-debate" type="text" [formField]="newTopicForm" placeholder="Lancer un débat dans ce forum"/>
       <button type="submit" class="btn-primary">Lancer un débat</button>
     </form>
 

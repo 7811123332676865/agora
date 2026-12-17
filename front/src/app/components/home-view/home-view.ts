@@ -1,9 +1,9 @@
-import { Component, OnInit, computed, inject, input, linkedSignal, signal } from '@angular/core';
-import { FormField, form } from '@angular/forms/signals';
-import { Router } from '@angular/router';
-import { Debate } from '../../models/debate.model';
-import { DebateApiService } from '../../services/debate-api.service';
-import { DebateCard } from '../debate/debate';
+import {Component, computed, inject, input, linkedSignal, OnInit, signal} from '@angular/core';
+import {form, FormField} from '@angular/forms/signals';
+import {Router} from '@angular/router';
+import {Debate} from '../../models/debate.model';
+import {DebateApiService} from '../../services/debate-api.service';
+import {DebateCard} from '../debate/debate';
 
 type FeedTab = 'for-you' | 'trending' | 'recent';
 
@@ -63,6 +63,8 @@ export class HomeView implements OnInit {
   }
 
   launchDebate(event: SubmitEvent): void {
-    event.preventDefault(); // empêche le rechargement de la page ; envoi à brancher plus tard
+    event.preventDefault();
+    if(this.newTopicForm().value()) localStorage.setItem("newDebateTitle", this.newTopicForm().value());
+    this.router.navigateByUrl('/debate/create');
   }
 }
