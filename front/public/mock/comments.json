@@ -309,5 +309,266 @@
     "createdAt": "2026-12-09T08:30:00.000Z",
     "updatedAt": "2026-12-09T08:30:00.000Z",
     "createdBy": "12"
+  },
+  {
+    "publicationId": "31201",
+    "text": "Un revenu universel supprimerait la pauvreté extrême en garantissant à chacun un minimum vital.",
+    "relevanceScore": 185,
+    "parentId": "312",
+    "createdAt": "2026-11-20T10:46:00.000Z",
+    "updatedAt": "2026-11-20T10:46:00.000Z",
+    "createdBy": "6"
+  },
+  {
+    "publicationId": "31202",
+    "text": "Avec un revenu de base, plus personne ne serait obligé de dormir dans la rue ni de renoncer à se nourrir.",
+    "relevanceScore": 322,
+    "parentId": "312",
+    "createdAt": "2026-11-20T11:39:00.000Z",
+    "updatedAt": "2026-11-20T11:39:00.000Z",
+    "createdBy": "11"
+  },
+  {
+    "publicationId": "31203",
+    "text": "Ça coûterait des centaines de milliards d'euros : impossible à financer sans augmenter fortement les impôts.",
+    "relevanceScore": 58,
+    "parentId": "312",
+    "createdAt": "2026-11-20T12:32:00.000Z",
+    "updatedAt": "2026-11-20T12:32:00.000Z",
+    "createdBy": "4"
+  },
+  {
+    "publicationId": "31204",
+    "text": "Le financement est irréaliste : il faudrait taxer lourdement les classes moyennes pour distribuer à tout le monde.",
+    "relevanceScore": 195,
+    "parentId": "312",
+    "createdAt": "2026-11-20T13:25:00.000Z",
+    "updatedAt": "2026-11-20T13:25:00.000Z",
+    "createdBy": "9"
+  },
+  {
+    "publicationId": "31205",
+    "text": "Ça découragerait le travail : pourquoi se lever le matin si on touche de l'argent sans rien faire ?",
+    "relevanceScore": 332,
+    "parentId": "312",
+    "createdAt": "2026-11-20T14:18:00.000Z",
+    "updatedAt": "2026-11-20T14:18:00.000Z",
+    "createdBy": "2"
+  },
+  {
+    "publicationId": "31206",
+    "text": "Ça permettrait au contraire de choisir un travail qui a du sens ou de se former, sans être obligé d'accepter n'importe quoi.",
+    "relevanceScore": 68,
+    "parentId": "312",
+    "createdAt": "2026-11-20T15:11:00.000Z",
+    "updatedAt": "2026-11-20T15:11:00.000Z",
+    "createdBy": "7"
+  },
+  {
+    "publicationId": "31207",
+    "text": "Les expérimentations en Finlande ont montré un léger mieux-être des bénéficiaires.",
+    "relevanceScore": 205,
+    "parentId": "312",
+    "createdAt": "2026-11-20T16:04:00.000Z",
+    "updatedAt": "2026-11-20T16:04:00.000Z",
+    "createdBy": "12"
+  },
+  {
+    "publicationId": "31208",
+    "text": "Sauf que 600 euros par mois ne suffisent pas à vivre dans les grandes villes.",
+    "relevanceScore": 342,
+    "parentId": "31201",
+    "createdAt": "2026-11-20T16:57:00.000Z",
+    "updatedAt": "2026-11-20T16:57:00.000Z",
+    "createdBy": "5"
+  },
+  {
+    "publicationId": "31209",
+    "text": "La pauvreté ne se résume pas à l'argent : il y a aussi l'accompagnement social, le logement, la santé.",
+    "relevanceScore": 78,
+    "parentId": "31201",
+    "createdAt": "2026-11-20T17:50:00.000Z",
+    "updatedAt": "2026-11-20T17:50:00.000Z",
+    "createdBy": "10"
+  },
+  {
+    "publicationId": "31210",
+    "text": "On pourrait le financer en supprimant les aides sociales actuelles, qui seraient remplacées.",
+    "relevanceScore": 215,
+    "parentId": "31203",
+    "createdAt": "2026-11-20T18:43:00.000Z",
+    "updatedAt": "2026-11-20T18:43:00.000Z",
+    "createdBy": "3"
+  },
+  {
+    "publicationId": "31211",
+    "text": "Remplacer les aides existantes pénaliserait les personnes handicapées, qui ont des besoins spécifiques.",
+    "relevanceScore": 352,
+    "parentId": "31203",
+    "createdAt": "2026-11-20T19:36:00.000Z",
+    "updatedAt": "2026-11-20T19:36:00.000Z",
+    "createdBy": "8"
+  },
+  {
+    "publicationId": "31212",
+    "text": "Ce serait au détriment des handicapés, dont les aides couvrent des besoins qu'un montant uniforme ne couvrira jamais.",
+    "relevanceScore": 88,
+    "parentId": "31203",
+    "createdAt": "2026-11-20T20:29:00.000Z",
+    "updatedAt": "2026-11-20T20:29:00.000Z",
+    "createdBy": "1"
+  },
+  {
+    "publicationId": "31213",
+    "text": "Les études sur les allocations chômage montrent que la plupart des gens cherchent quand même du travail.",
+    "relevanceScore": 225,
+    "parentId": "31205",
+    "createdAt": "2026-11-20T21:22:00.000Z",
+    "updatedAt": "2026-11-20T21:22:00.000Z",
+    "createdBy": "6"
+  },
+  {
+    "publicationId": "31214",
+    "text": "Il y a un risque d'inflation des loyers : les propriétaires augmenteraient leurs prix en voyant les gens avec plus d'argent.",
+    "relevanceScore": 362,
+    "parentId": "31207",
+    "createdAt": "2026-11-20T22:15:00.000Z",
+    "updatedAt": "2026-11-20T22:15:00.000Z",
+    "createdBy": "11"
+  },
+  {
+    "publicationId": "31215",
+    "text": "Cela reconnaîtrait enfin le travail gratuit des aidants familiaux, des bénévoles, des parents au foyer.",
+    "relevanceScore": 98,
+    "parentId": "31206",
+    "createdAt": "2026-11-20T23:08:00.000Z",
+    "updatedAt": "2026-11-20T23:08:00.000Z",
+    "createdBy": "4"
+  },
+  {
+    "publicationId": "31216",
+    "text": "Les personnes qui s'occupent d'un proche malade ou dépendant sans être payées auraient enfin une reconnaissance financière.",
+    "relevanceScore": 235,
+    "parentId": "31206",
+    "createdAt": "2026-11-21T00:01:00.000Z",
+    "updatedAt": "2026-11-21T00:01:00.000Z",
+    "createdBy": "9"
+  },
+  {
+    "publicationId": "31217",
+    "text": "Dans une ville moyenne, cette somme couvrirait les besoins de base, c'est surtout un problème parisien.",
+    "relevanceScore": 372,
+    "parentId": "31208",
+    "createdAt": "2026-11-21T00:54:00.000Z",
+    "updatedAt": "2026-11-21T00:54:00.000Z",
+    "createdBy": "2"
+  },
+  {
+    "publicationId": "31218",
+    "text": "Un montant de 600 euros n'a de sens que si les loyers sont encadrés en parallèle.",
+    "relevanceScore": 108,
+    "parentId": "31208",
+    "createdAt": "2026-11-21T01:47:00.000Z",
+    "updatedAt": "2026-11-21T01:47:00.000Z",
+    "createdBy": "7"
+  },
+  {
+    "publicationId": "31219",
+    "text": "Les loyers parisiens absorbent déjà tout : il faudrait un montant indexé sur la région.",
+    "relevanceScore": 245,
+    "parentId": "31208",
+    "createdAt": "2026-11-21T02:40:00.000Z",
+    "updatedAt": "2026-11-21T02:40:00.000Z",
+    "createdBy": "12"
+  },
+  {
+    "publicationId": "31220",
+    "text": "Impossible : des aides comme l'AAH ne sont pas comparables à un montant forfaitaire, les besoins des handicapés sont bien plus lourds.",
+    "relevanceScore": 382,
+    "parentId": "31210",
+    "createdAt": "2026-11-21T03:33:00.000Z",
+    "updatedAt": "2026-11-21T03:33:00.000Z",
+    "createdBy": "5"
+  },
+  {
+    "publicationId": "31221",
+    "text": "L'administration serait allégée : moins de dossiers, moins de contrôles, moins de fonctionnaires nécessaires.",
+    "relevanceScore": 118,
+    "parentId": "31210",
+    "createdAt": "2026-11-21T04:26:00.000Z",
+    "updatedAt": "2026-11-21T04:26:00.000Z",
+    "createdBy": "10"
+  },
+  {
+    "publicationId": "31222",
+    "text": "On économiserait énormément en frais de gestion en supprimant les guichets et les contrôles des aides actuelles.",
+    "relevanceScore": 255,
+    "parentId": "31210",
+    "createdAt": "2026-11-21T05:19:00.000Z",
+    "updatedAt": "2026-11-21T05:19:00.000Z",
+    "createdBy": "3"
+  },
+  {
+    "publicationId": "31223",
+    "text": "Cette expérience n'a duré que deux ans et ne concernait que des chômeurs, difficile de la généraliser.",
+    "relevanceScore": 392,
+    "parentId": "31207",
+    "createdAt": "2026-11-21T06:12:00.000Z",
+    "updatedAt": "2026-11-21T06:12:00.000Z",
+    "createdBy": "8"
+  },
+  {
+    "publicationId": "31224",
+    "text": "Oui, mais cela concerne le chômage indemnisé, pas un revenu inconditionnel : la comparaison est fragile.",
+    "relevanceScore": 128,
+    "parentId": "31213",
+    "createdAt": "2026-11-21T07:05:00.000Z",
+    "updatedAt": "2026-11-21T07:05:00.000Z",
+    "createdBy": "1"
+  },
+  {
+    "publicationId": "31225",
+    "text": "Il faudrait d'abord réformer le système de retraites avant d'ouvrir un nouveau chantier de ce genre.",
+    "relevanceScore": 265,
+    "parentId": "312",
+    "createdAt": "2026-11-21T07:58:00.000Z",
+    "updatedAt": "2026-11-21T07:58:00.000Z",
+    "createdBy": "6"
+  },
+  {
+    "publicationId": "31226",
+    "text": "Les deux sujets ne sont pas liés, on peut avancer sur les deux.",
+    "relevanceScore": 1,
+    "parentId": "31225",
+    "createdAt": "2026-11-21T08:51:00.000Z",
+    "updatedAt": "2026-11-21T08:51:00.000Z",
+    "createdBy": "11"
+  },
+  {
+    "publicationId": "31227",
+    "text": "Un revenu universel serait une aubaine pour les ultra-riches, qui le toucheraient aussi alors qu'ils n'en ont pas besoin.",
+    "relevanceScore": 138,
+    "parentId": "312",
+    "createdAt": "2026-11-21T09:44:00.000Z",
+    "updatedAt": "2026-11-21T09:44:00.000Z",
+    "createdBy": "4"
+  },
+  {
+    "publicationId": "31228",
+    "text": "Ils le rendraient en impôts si on le conçoit comme un impôt négatif.",
+    "relevanceScore": 275,
+    "parentId": "31227",
+    "createdAt": "2026-11-21T10:37:00.000Z",
+    "updatedAt": "2026-11-21T10:37:00.000Z",
+    "createdBy": "9"
+  },
+  {
+    "publicationId": "31229",
+    "text": "Il faut les deux : un revenu et un accompagnement.",
+    "relevanceScore": 11,
+    "parentId": "31209",
+    "createdAt": "2026-11-21T11:30:00.000Z",
+    "updatedAt": "2026-11-21T11:30:00.000Z",
+    "createdBy": "2"
   }
 ]

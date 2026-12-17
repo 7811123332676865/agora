@@ -24,7 +24,7 @@ export class ArgumentApiService {
   private loadedDebateId: string | null = null;
 
   /**
-   * Le back renvoie au plus un argument par fil de commentaires. Appelée périodiquement :
+   * Le back renvoie un argument par groupe de commentaires frères fusionnés, à n'importe quel niveau du fil ; le front vérifie qu'ils ont le même parent (voir buildThreadTree). Appelée à l'affichage du fil et à chaque changement de débat :
    * - loading n'est vrai que tant qu'il n'y a rien à afficher (pas de clignotement aux rafraîchissements) ;
    * - en cas d'échec, les arguments déjà affichés pour ce débat sont gardés ; seule l'erreur est signalée dans ErrorService (ARGUMENTS_SCOPE) ;
    * - l'erreur n'est effacée qu'au changement de débat et après un succès, pour ne pas clignoter pendant le rafraîchissement.

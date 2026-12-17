@@ -1,20 +1,19 @@
 import { Component, input } from '@angular/core';
 import { Comment } from '../comment/comment';
-import { CommentNode as CommentNodeModel } from '../../models/commentNode.model';
+import { ArgumentCard } from '../argument-card/argument-card';
+import { ThreadNode } from '../../models/threadNode.model';
 
 @Component({
-  imports: [Comment],
+  imports: [Comment, ArgumentCard],
   selector: 'app-comment-node',
   styleUrl: './comment-node.css',
   templateUrl: './comment-node.html',
+  // Profondeur exposée au CSS (data-depth et variable --depth).
+  host: {
+    '[attr.data-depth]': 'node().depth',
+    '[style.--depth]': 'node().depth',
+  },
 })
 export class CommentNode {
-  commentNode = input.required<CommentNodeModel>();
-  depth = input.required<number>();
-  tree = input.required<CommentNodeModel[]>();
-  
-  async ngOnInit(): Promise<void>
-  {
-    console.log(`${this.commentNode().comment} : ${this.commentNode().depth} (${this.commentNode().children})`);
-  }
+  node = input.required<ThreadNode>();
 }

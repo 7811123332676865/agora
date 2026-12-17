@@ -2,10 +2,14 @@ app-comment-node
 {
     display: inline-block;
     vertical-align: top;
-    width: max(340px, 100%);
+    box-sizing: border-box;
+    /* Largeur du parent moins les marges horizontales (4px + 2px), pour ne jamais déborder */
+    width: calc(100% - 6px);
     white-space: normal;
-    padding-left: 1vw;
-    margin-left: 4px;
+    /* Indentation plafonnée : --depth (posée sur l'hôte) de 1 à 4 -> indentation pleine,
+       5 et plus -> aucune indentation supplémentaire, pour que les fils profonds restent lisibles. */
+    padding-left: calc(1vw * clamp(0, 5 - var(--depth, 1), 1));
+    margin-left: calc(4px * clamp(0, 5 - var(--depth, 1), 1));
     margin-right: 2px;
     margin-top: 8px;
     margin-bottom: 8px;

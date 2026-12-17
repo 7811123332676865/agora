@@ -1,9 +1,13 @@
-<app-comment [comment]="commentNode().comment"/>
-@if(commentNode().children.length > 0)
-{
-    @for(child of commentNode().children; track $index)
-    {
-        <app-comment-node [commentNode]="child" [depth]="depth()+1" [tree]="tree()"/>
+@if (node(); as n) {
+  @switch (n.kind) {
+    @case ('argument') {
+      <app-argument-card [argument]="n.argument" [mergedComments]="n.comments" />
     }
+    @case ('comment') {
+      <app-comment [comment]="n.comment" />
+    }
+  }
+  @for (child of n.children; track child.key) {
+    <app-comment-node [node]="child" />
+  }
 }
-

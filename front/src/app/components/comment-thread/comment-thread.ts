@@ -2,22 +2,21 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { Comment } from '../../models/comment.model';
 import { CommentNode as CommentNodeComponent } from '../comment-node/comment-node';
 import { COMMENTS_SCOPE, CommentApiService } from '../../services/comment-api.service';
-import { CommentNode } from '../../models/commentNode.model';
 import { ErrorService } from '../../services/error.service';
 import { ErrorList } from '../error-list/error-list';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
-import { ArgumentCard } from '../argument-card/argument-card';
-import { MergedArgument } from '../../models/mergedArgument.model';
+import { buildThreadTree } from '../../utils/build-thread-tree';
 
-type ArgumentWithComments = { argument: MergedArgument; comments: Comment[] };
+export const REJECTED_ARGUMENTS_MESSAGE =
+  'Un argument reçu regroupe des commentaires de fils différents ou déjà fusionnés : il n\'est pas affiché.';
 
-/** Une colonne du fil : soit un argument fusionné (avec les réponses à ses commentaires), soit un commentaire racine. */
-type Thread =
-  | { kind: 'argument'; key: string; item: ArgumentWithComments; replies: CommentNode[] }
-  | { kind: 'comment'; key: string; node: CommentNode };
+/** Mêmes identifiants dans le même ordre (l'ordre de `rejected` suit celui des arguments : déterministe). */
+function sameIds(a: readonly string[], b: readonly string[]): boolean {
+  return a.length === b.length && a.every((id, index) => id === b[index]);
+}
 
 @Component({
-  imports: [CommentNodeComponent, ArgumentCard, ErrorList],
+  imports: [CommentNodeComponent, ErrorList],
   selector: 'app-comment-thread',
   styleUrl: './comment-thread.css',
   templateUrl: './comment-thread.html',
@@ -33,53 +32,12 @@ export class CommentThread {
   comments = signal<Comment[]>([]);
   readonly arguments = this.argumentApi.arguments;
 
-  readonly argumentsWithComments = computed<ArgumentWithComments[]>(() => {
-    const byId = new Map<Comment['publicationId'], Comment>();
-    for (const comment of this.comments()) {
-      byId.set(comment.publicationId, comment);
-    }
-    return this.arguments().map((argument) => ({
-      argument,
-      comments: argument.publicationIds
-        .map((id) => byId.get(id))
-        .filter((c): c is Comment => c !== undefined),
-    }));
-  });
-
-  readonly threads = computed<Thread[]>(() => {
-    const tree = this.commentTree();
-    const roots = tree.filter((node) => node.depth === 0);
-
-    // Index des nœuds par id, pour retrouver les réponses d'un commentaire fusionné.
-    const nodeById = new Map<Comment['publicationId'], CommentNode>();
-    for (const node of tree) {
-      nodeById.set(node.comment.publicationId, node);
-    }
-
-    // Commentaire chargé -> argument qui l'a fusionné.
-    const argumentByCommentId = new Map<Comment['publicationId'], ArgumentWithComments>();
-    for (const item of this.argumentsWithComments()) {
-      for (const comment of item.comments) {
-        argumentByCommentId.set(comment.publicationId, item);
-      }
-    }
-
-    const threads: Thread[] = [];
-    const emitted = new Set<ArgumentWithComments>();
-    for (const root of roots) {
-      const item = argumentByCommentId.get(root.comment.publicationId);
-      if (!item) {
-        threads.push({ kind: 'comment', key: root.comment.publicationId, node: root });
-        continue;
-      }
-      // L'argument prend la place de la première racine fusionnée ; les suivantes sont sautées.
-      if (emitted.has(item)) continue;
-      emitted.add(item);
-      const replies = item.comments.flatMap((c) => nodeById.get(c.publicationId)?.children ?? []);
-      threads.push({ kind: 'argument', key: item.argument.argumentId, item, replies });
-    }
-    return threads;
-  });
+  private readonly tree = computed(() => buildThreadTree(this.comments(), this.arguments(), this.debateId()));
+  readonly threads = computed(() => this.tree().roots);
+  // Arguments écartés par la validation (signalés par l'effect du constructeur).
+  // Égalité par contenu : tree est recalculé à chaque commentaire chargé et produit un nouveau tableau ;
+  // sans elle, l'effect re-signalerait (et re-logguerait) les mêmes arguments à chaque chargement progressif.
+  protected readonly rejectedArguments = computed(() => this.tree().rejected, { equal: sameIds });
 
   constructor() {
     // Charge les arguments du débat à l'affichage et à chaque changement de debateId.
@@ -89,30 +47,22 @@ export class CommentThread {
       // (sinon boucle de requêtes).
       untracked(() => void this.argumentApi.getArguments(debateId));
     });
+    // Signale les arguments écartés par la validation. Le message est identique pour tous : ErrorService
+    // les regroupe en une seule entrée (scope + message) et accumule les argumentId dans les détails
+    // (un même détail n'est jamais ajouté deux fois). Le service d'arguments vide le scope à chaque succès,
+    // donc l'erreur disparaît dès qu'un rechargement ne rejette plus rien.
+    effect(() => {
+      const rejected = this.rejectedArguments();
+      // untracked : report() écrit dans le signal d'ErrorService ; l'effect ne dépend que de rejectedArguments.
+      untracked(() => {
+        for (const argumentId of rejected) {
+          this.errors.report(argumentId, ARGUMENTS_SCOPE, REJECTED_ARGUMENTS_MESSAGE);
+        }
+      });
+    });
   }
 
   loading = signal(true);
-
-  commentTree = computed<CommentNode[]>(() => {
-    const tree: CommentNode[] = [];
-    for (let c of this.comments()) {
-      const newNode: CommentNode = { comment: c, children: [], depth: undefined };
-      if (c.parentId === this.debateId()) newNode.depth = 0;
-      tree.push(newNode);
-    }
-
-    for (let c of this.comments()) {
-      const currentNode = tree.find((value) => value.comment.publicationId === c.publicationId);
-      const parentNode = tree.find((value) => value.comment.publicationId === c.parentId);
-      if (currentNode) {
-        if (parentNode) {
-          // currentNode.depth = parentNode.depth +1;
-          parentNode.children.push(currentNode);
-        }
-      }
-    }
-    return tree;
-  });
 
   //currentCommentPage = signal<Number>(0);
   //currentlyShownComments = signal<Number>(0);

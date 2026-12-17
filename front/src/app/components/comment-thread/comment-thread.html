@@ -10,16 +10,7 @@
     <input id="input-comment" placeholder="Écrire un commentaire...">
     <button>Répondre</button>
   </form>
-  @for (thread of threads(); track thread.key) {
-    @if (thread.kind === 'argument') {
-      <div class="argument-thread">
-        <app-argument-card [argument]="thread.item.argument" [mergedComments]="thread.item.comments" />
-        @for (reply of thread.replies; track reply.comment.publicationId) {
-          <app-comment-node [commentNode]="reply" [depth]="1" [tree]="commentTree()" />
-        }
-      </div>
-    } @else {
-      <app-comment-node [commentNode]="thread.node" [depth]="0" [tree]="commentTree()" />
-    }
+  @for (root of threads(); track root.key) {
+    <app-comment-node [node]="root" />
   }
 </section>

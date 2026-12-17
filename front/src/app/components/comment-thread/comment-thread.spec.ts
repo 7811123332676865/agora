@@ -2,7 +2,7 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { CommentThread } from './comment-thread';
+import { CommentThread, REJECTED_ARGUMENTS_MESSAGE } from './comment-thread';
 import { ErrorService } from '../../services/error.service';
 import { ARGUMENTS_SCOPE, ArgumentApiService } from '../../services/argument-api.service';
 import { COMMENTS_SCOPE, CommentApiService } from '../../services/comment-api.service';
@@ -96,9 +96,8 @@ describe('CommentThread', () => {
     fakeArgumentApi.arguments.set([{ ...ARGUMENT, publicationIds: ['30203', 'inconnu', '30201'] }]);
     await fixture.whenStable();
 
-    const result = component.argumentsWithComments();
-    expect(result).toHaveLength(1);
-    expect(result[0].comments.map((c) => c.publicationId)).toEqual(['30203', '30201']);
+    const node = component.threads().find((t) => t.kind === 'argument');
+    expect(node?.kind === 'argument' ? node.comments.map((c) => c.publicationId) : []).toEqual(['30201', '30203']);
 
     expect(fixture.nativeElement.querySelector('app-argument-card')?.textContent).toContain(
       'Les 2 commentaires qui composent cet argument',
@@ -117,20 +116,20 @@ describe('CommentThread', () => {
     it('returns one comment entry per root, in order, when there is no argument', () => {
       component.comments.set([A, B, C]);
       expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'comment', 'comment']);
-      expect(component.threads().map((t) => t.key)).toEqual(['A', 'B', 'C']);
+      expect(component.threads().map((t) => t.key)).toEqual(['c:A', 'c:B', 'c:C']);
     });
 
     it('puts the argument in place of the first merged root (B + C)', () => {
       component.comments.set([A, B, C]);
       fakeArgumentApi.arguments.set([mergeOf('B', 'C')]);
-      expect(component.threads().map((t) => t.key)).toEqual(['A', '302-1']);
+      expect(component.threads().map((t) => t.key)).toEqual(['c:A', 'a:302-1']);
       expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'argument']);
     });
 
     it('puts the argument in place of the first merged root (A + C)', () => {
       component.comments.set([A, B, C]);
       fakeArgumentApi.arguments.set([mergeOf('A', 'C')]);
-      expect(component.threads().map((t) => t.key)).toEqual(['302-1', 'B']);
+      expect(component.threads().map((t) => t.key)).toEqual(['a:302-1', 'c:B']);
       expect(component.threads().map((t) => t.kind)).toEqual(['argument', 'comment']);
     });
 
@@ -141,14 +140,14 @@ describe('CommentThread', () => {
       fakeArgumentApi.arguments.set([mergeOf('B', 'C')]);
 
       const argumentThread = component.threads().find((t) => t.kind === 'argument');
-      expect(argumentThread?.kind === 'argument' ? argumentThread.replies.map((r) => r.comment.publicationId) : []).toEqual(['R1', 'R2']);
+      expect(argumentThread?.children.map((r) => r.key)).toEqual(['c:R1', 'c:R2']);
     });
 
     it('ignores an argument whose comments are not loaded', () => {
       component.comments.set([A, B]);
       fakeArgumentApi.arguments.set([mergeOf('X', 'Y')]);
       expect(component.threads().map((t) => t.kind)).toEqual(['comment', 'comment']);
-      expect(component.threads().map((t) => t.key)).toEqual(['A', 'B']);
+      expect(component.threads().map((t) => t.key)).toEqual(['c:A', 'c:B']);
     });
 
     it('renders the argument as one column and no longer renders merged roots as columns', async () => {
@@ -157,9 +156,125 @@ describe('CommentThread', () => {
       await fixture.whenStable();
 
       const host: HTMLElement = fixture.nativeElement;
-      expect(host.querySelectorAll('.argument-thread')).toHaveLength(1);
       expect(host.querySelectorAll('app-argument-card')).toHaveLength(1);
-      expect(host.querySelectorAll('section > app-comment-node')).toHaveLength(1);
+      // Colonnes racines : A et l'argument (B + C).
+      expect(host.querySelectorAll('section > app-comment-node')).toHaveLength(2);
+      expect(host.querySelectorAll('section > app-comment-node > app-argument-card')).toHaveLength(1);
+    });
+  });
+
+  describe('rejected arguments', () => {
+    // Deux commentaires de parents différents : l'argument est rejeté.
+    const P1 = makeComment('P1', '302');
+    const P2 = makeComment('P2', 'P1');
+    const INVALID: MergedArgument = { ...ARGUMENT, argumentId: '302-9', publicationIds: ['P1', 'P2'] };
+
+    beforeEach(() => {
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    });
+
+    it('reports the rejected argument and still renders its comments as plain comments', async () => {
+      component.comments.set([P1, P2]);
+      fakeArgumentApi.arguments.set([INVALID]);
+      await fixture.whenStable();
+
+      const host: HTMLElement = fixture.nativeElement;
+      expect(host.querySelectorAll('app-error-list')[0].textContent).toContain(REJECTED_ARGUMENTS_MESSAGE);
+      expect(host.querySelectorAll('app-argument-card')).toHaveLength(0);
+      expect(host.querySelectorAll('app-comment')).toHaveLength(2);
+      expect(TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE)[0].details).toEqual(['302-9']);
+    });
+
+    it('reports nothing for a valid argument', async () => {
+      component.comments.set([makeComment('30201'), makeComment('30203')]);
+      fakeArgumentApi.arguments.set([{ ...ARGUMENT, publicationIds: ['30201', '30203'] }]);
+      await fixture.whenStable();
+
+      expect(TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE)).toHaveLength(0);
+      expect(fixture.nativeElement.querySelectorAll('app-error-list')[0].textContent).not.toContain(
+        REJECTED_ARGUMENTS_MESSAGE,
+      );
+    });
+
+    it('reports the message only once despite several recomputes', async () => {
+      component.comments.set([P1, P2]);
+      fakeArgumentApi.arguments.set([INVALID]);
+      await fixture.whenStable();
+      component.comments.set([P1, P2, makeComment('P3')]);
+      await fixture.whenStable();
+      fakeArgumentApi.arguments.set([{ ...INVALID }]);
+      await fixture.whenStable();
+
+      const reported = TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE);
+      expect(reported).toHaveLength(1);
+      expect(reported[0].details).toEqual(['302-9']);
+    });
+  });
+
+  describe('rejected arguments, progressive load', () => {
+    it('calls ErrorService.report once per rejected argument while comments load one by one', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      const report = vi.spyOn(TestBed.inject(ErrorService), 'report');
+      const P1 = makeComment('P1', '302');
+      const P2 = makeComment('P2', 'P1');
+      fakeArgumentApi.arguments.set([{ ...ARGUMENT, argumentId: '302-9', publicationIds: ['P1', 'P2'] }]);
+      await fixture.whenStable();
+
+      for (const comment of [P1, P2, makeComment('P3'), makeComment('P4'), makeComment('P5')]) {
+        component.comments.update((value) => [...value, comment]);
+        await fixture.whenStable();
+      }
+
+      const calls = report.mock.calls.filter(([, scope]) => scope === ARGUMENTS_SCOPE);
+      expect(calls).toHaveLength(1);
+      expect(calls[0][0]).toBe('302-9');
+    });
+  });
+
+  describe('nested rendering', () => {
+    it('renders the argument card inside the node of its parent comment (debate 303)', async () => {
+      fixture.componentRef.setInput('debateId', '303');
+      component.comments.set([
+        makeComment('30301', '303'),
+        makeComment('30302', '30301'),
+        makeComment('30303', '30301'),
+        makeComment('30304', '30301'),
+        makeComment('30305', '303'),
+      ]);
+      fakeArgumentApi.arguments.set([{ ...ARGUMENT, argumentId: '303-1', publicationIds: ['30302', '30303'] }]);
+      await fixture.whenStable();
+
+      const host: HTMLElement = fixture.nativeElement;
+      expect(host.querySelectorAll('app-argument-card')).toHaveLength(1);
+      // Pas d'argument à la racine : il est imbriqué sous 30301.
+      expect(host.querySelectorAll('section > app-comment-node > app-argument-card')).toHaveLength(0);
+      const firstRoot = host.querySelector('section > app-comment-node');
+      expect(firstRoot?.querySelectorAll('app-comment-node > app-argument-card')).toHaveLength(1);
+      expect(firstRoot?.querySelector('app-comment-node[data-depth="1"] > app-argument-card')).not.toBeNull();
+    });
+
+    it('renders the 5 argument cards of debate 312', async () => {
+      fixture.componentRef.setInput('debateId', '312');
+      const links: [string, string][] = [
+        ['31201', '312'], ['31202', '312'], ['31203', '312'], ['31204', '312'], ['31205', '312'],
+        ['31206', '312'], ['31207', '312'], ['31208', '31201'], ['31209', '31201'], ['31210', '31203'],
+        ['31211', '31203'], ['31212', '31203'], ['31213', '31205'], ['31214', '31207'], ['31215', '31206'],
+        ['31216', '31206'], ['31217', '31208'], ['31218', '31208'], ['31219', '31208'], ['31220', '31210'],
+        ['31221', '31210'], ['31222', '31210'], ['31223', '31207'], ['31224', '31213'], ['31225', '312'],
+        ['31226', '31225'], ['31227', '312'], ['31228', '31227'], ['31229', '31209'],
+      ];
+      component.comments.set(links.map(([id, parentId]) => makeComment(id, parentId)));
+      const merge = (argumentId: string, ...ids: string[]): MergedArgument => ({ ...ARGUMENT, argumentId, publicationIds: ids });
+      fakeArgumentApi.arguments.set([
+        merge('312-1', '31201', '31202'),
+        merge('312-2', '31203', '31204'),
+        merge('312-3', '31211', '31212'),
+        merge('312-4', '31215', '31216'),
+        merge('312-5', '31221', '31222'),
+      ]);
+      await fixture.whenStable();
+
+      expect(fixture.nativeElement.querySelectorAll('app-argument-card')).toHaveLength(5);
     });
   });
 });

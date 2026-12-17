@@ -14,6 +14,8 @@
 }
 
 .error-item {
+  /* Espace sous chaque erreur, pour la détacher du contenu qui suit (la liste globale garde ses 16px) */
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
