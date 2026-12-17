@@ -103,10 +103,15 @@ export class CreateDebate {
 
   async ngOnInit()
   {
-    const forumId = localStorage.getItem("forumId");
+    const forumId = localStorage.getItem("newDebateForumId");
+    const debateTitle = localStorage.getItem("newDebateTitle")
     if(forumId)
     {
       await this.updateCurrentForum(forumId);
+    }
+    if(debateTitle)
+    {
+      this.debate.update((value) => ({...value, title: debateTitle}));
     }
   }
 }

@@ -1,13 +1,14 @@
-import { Component, inject, input, computed, signal, OnInit } from '@angular/core';
-import { ForumApiService } from '../../services/forum-api.service';
-import { Forum } from '../../models/forum.model';
-import { FormField, form } from '@angular/forms/signals';
-import { ForumRightBar } from '../forum-right-bar/forum-right-bar';
-import { DebateCard } from '../debate/debate';
-import { DebateApiService } from '../../services/debate-api.service';
-import { LastForumService } from '../../services/last-forum.service';
-import { UserApiService } from '../../services/user-api.service';
-import { Debate } from '../../models/debate.model';
+import {Component, computed, inject, input, OnInit, signal} from '@angular/core';
+import {ForumApiService} from '../../services/forum-api.service';
+import {Forum} from '../../models/forum.model';
+import {form, FormField} from '@angular/forms/signals';
+import {ForumRightBar} from '../forum-right-bar/forum-right-bar';
+import {DebateCard} from '../debate/debate';
+import {DebateApiService} from '../../services/debate-api.service';
+import {LastForumService} from '../../services/last-forum.service';
+import {UserApiService} from '../../services/user-api.service';
+import {Debate} from '../../models/debate.model';
+import {Router} from '@angular/router';
 
 type SortTab = 'relevant' | 'recent' | 'popular';
 
@@ -19,6 +20,7 @@ type SortTab = 'relevant' | 'recent' | 'popular';
   templateUrl: './forum-view.html',
 })
 export class ForumView implements OnInit {
+  private readonly router = inject(Router);
 
   apiForum = inject(ForumApiService);
   apiDebate = inject(DebateApiService);
@@ -55,7 +57,7 @@ export class ForumView implements OnInit {
   readonly describeForum = computed(() => this.forum()?.description);
 
   newTopic = signal<string>("");
-  formNewTopic = form(this.newTopic);
+  newTopicForm = form(this.newTopic);
 
   async ngOnInit(): Promise<void> {
     try {
@@ -76,5 +78,8 @@ export class ForumView implements OnInit {
 
   launchDebate(event: SubmitEvent): void {
     event.preventDefault();
+    if(this.newTopicForm().value()) localStorage.setItem("newDebateTitle", this.newTopicForm().value());
+    if(this.forum() && this.forumId()) localStorage.setItem("newDebateForumId", this.forumId());
+    this.router.navigateByUrl('/debate/create');
   }
 }
