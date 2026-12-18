@@ -7,8 +7,9 @@
         type="button"
         class="summary-toggle"
         (click)="toggle()"
-        [attr.aria-expanded]="expanded()"
-        aria-controls="summary-body"
+        [disabled]="!summary()"
+        [attr.aria-expanded]="summary() ? expanded() : null"
+        [attr.aria-controls]="summary() ? 'summary-body' : null"
       >
         <svg
           class="summary-star"
@@ -23,8 +24,8 @@
         <span class="summary-title">Synthèse</span>
         <span class="chip">Générée par IA</span>
         @if (!summary()) {
-          <span class="chip chip--unavailable">Analyse indisponible</span>
-        }
+          <span class="chip chip--unavailable">Analyse pas encore générée</span>
+        } @else {
         <svg
           class="summary-chevron"
           aria-hidden="true"
@@ -40,14 +41,13 @@
         >
           <path d="M6 15l6-6 6 6" />
         </svg>
+        }
       </button>
     </h2>
 
+    @if (summary()) {
     <div id="summary-body" class="summary-body" [hidden]="!expanded()">
-      @if (!summary()) {
-        <!-- Échec du chargement ou réponse illisible : badge « Analyse indisponible » et erreur non fermable (la carte resterait vide sinon ; l'erreur disparaît au chargement suivant). -->
-        <app-error-list [scope]="summaryScope" [closable]="false" />
-      } @else if (hasNoStanceArguments()) {
+      @if (hasNoStanceArguments()) {
         <!-- Synthèse sans argument pour ni contre : message d'ErrorService (fermable), enregistré par la carte. -->
         <app-error-list [scope]="summaryScope" />
       } @else if (parsed(); as debate) {
@@ -92,5 +92,6 @@
         </footer>
       }
     </div>
+    }
   </section>
 }

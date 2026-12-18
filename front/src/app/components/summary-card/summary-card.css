@@ -30,7 +30,11 @@
   cursor: pointer;
 }
 
-.summary-toggle:hover {
+.summary-toggle:disabled {
+  cursor: default;
+}
+
+.summary-toggle:not(:disabled):hover {
   background: var(--sand2);
 }
 
@@ -66,11 +70,11 @@
   font-weight: 700;
 }
 
-.summary-toggle:hover .chip {
+.summary-toggle:not(:disabled):hover .chip {
   border-color: var(--line);
 }
 
-/* Badge « Analyse indisponible » : même style que le badge IA, avec une bordure rouge de 1 px (aussi au survol). */
+/* Badge « Analyse pas encore générée » : même style que le badge IA, avec une bordure rouge de 1 px (aussi au survol). */
 .chip--unavailable,
 .summary-toggle:hover .chip--unavailable {
   border-color: var(--danger);

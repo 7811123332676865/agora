@@ -234,51 +234,27 @@ describe('SummaryCard', () => {
     element.remove();
   });
 
-  it('shows the error message when the summary cannot be loaded', async () => {
-    httpMock.expectOne(SUMMARY_URL).flush('Not found', { status: 404, statusText: 'Not Found' });
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(element.querySelector('app-error-list .error-text')?.textContent).toBe(
-      "Erreur : La synthèse n'a pas pu être chargée.",
-    );
-    expect(element.querySelector('section.summary')).not.toBeNull();
-  });
-
-  it('keeps the card header with an "Analyse indisponible" badge and a non-closable error when loading fails', async () => {
+  it('keeps the card header with an "Analyse pas encore générée" badge, no error and no chevron when loading fails', async () => {
     httpMock.expectOne(SUMMARY_URL).flush('Not found', { status: 404, statusText: 'Not Found' });
     await fixture.whenStable();
     fixture.detectChanges();
 
     expect(element.querySelector('.summary-title')?.textContent).toBe('Synthèse');
     expect(element.querySelector('.chip')?.textContent).toBe('Générée par IA');
-    expect(element.querySelector('.chip--unavailable')?.textContent).toBe('Analyse indisponible');
+    expect(element.querySelector('.chip--unavailable')?.textContent).toBe('Analyse pas encore générée');
     expect(element.querySelectorAll('#summary-heading').length).toBe(1);
-    expect(element.querySelector('#summary-body app-error-list .error-text')?.textContent).toBe(
-      "Erreur : La synthèse n'a pas pu être chargée.",
-    );
-    expect(element.querySelector('app-error-list .error-action')).toBeNull();
+    expect(element.querySelector('app-error-list')).toBeNull();
+    expect(element.textContent).not.toContain("n'a pas pu être chargée");
+    expect(element.querySelector('.summary-chevron')).toBeNull();
+    expect(element.querySelector('#summary-body')).toBeNull();
+    expect(element.querySelector<HTMLButtonElement>('.summary-toggle')?.disabled).toBe(true);
   });
 
-  it('lets the toggle collapse and expand the body when loading fails', async () => {
-    httpMock.expectOne(SUMMARY_URL).flush('Not found', { status: 404, statusText: 'Not Found' });
-    await fixture.whenStable();
-    fixture.detectChanges();
-    const toggle = element.querySelector<HTMLButtonElement>('.summary-toggle');
-    const body = element.querySelector<HTMLElement>('#summary-body');
-    const initial = body?.hidden;
-
-    toggle?.click();
-    fixture.detectChanges();
-
-    expect(body?.hidden).toBe(!initial);
-    expect(toggle?.getAttribute('aria-expanded')).toBe(String(initial));
-  });
-
-  it('does not show the "Analyse indisponible" badge in the normal case', async () => {
+  it('does not show the "Analyse pas encore générée" badge in the normal case', async () => {
     await respondWith({ summary: VALID_MARKDOWN });
 
     expect(element.querySelector('.chip--unavailable')).toBeNull();
-    expect(element.textContent).not.toContain('Analyse indisponible');
+    expect(element.querySelector('.summary-chevron')).not.toBeNull();
+    expect(element.textContent).not.toContain('Analyse pas encore générée');
   });
 });

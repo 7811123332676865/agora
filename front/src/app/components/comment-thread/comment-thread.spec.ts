@@ -179,7 +179,7 @@ describe('CommentThread', () => {
       await fixture.whenStable();
 
       const host: HTMLElement = fixture.nativeElement;
-      expect(host.querySelectorAll('app-error-list')[0].textContent).toContain(REJECTED_ARGUMENTS_MESSAGE);
+      expect(TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE)[0].message).toContain(REJECTED_ARGUMENTS_MESSAGE);
       expect(host.querySelectorAll('app-argument-card')).toHaveLength(0);
       expect(host.querySelectorAll('app-comment')).toHaveLength(2);
       expect(TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE)[0].details).toEqual(['302-9']);
@@ -191,9 +191,6 @@ describe('CommentThread', () => {
       await fixture.whenStable();
 
       expect(TestBed.inject(ErrorService).forScope(ARGUMENTS_SCOPE)).toHaveLength(0);
-      expect(fixture.nativeElement.querySelectorAll('app-error-list')[0].textContent).not.toContain(
-        REJECTED_ARGUMENTS_MESSAGE,
-      );
     });
 
     it('reports the message only once despite several recomputes', async () => {
@@ -304,17 +301,16 @@ describe('CommentThread errors', () => {
 
     expect(TestBed.inject(ErrorService).messageFor(COMMENTS_SCOPE)).toBe("Les commentaires n'ont pas pu être chargés.");
     const lists = (fixture.nativeElement as HTMLElement).querySelectorAll('app-error-list');
-    expect(lists[1].textContent).toContain("Les commentaires n'ont pas pu être chargés.");
+    expect(lists[0].textContent).toContain("Les commentaires n'ont pas pu être chargés.");
   });
 
-  it('displays an error of ARGUMENTS_SCOPE in the thread', async () => {
+  it('does not display errors of ARGUMENTS_SCOPE in the thread', async () => {
     fixture.componentRef.setInput('commentThread', []);
     await fixture.whenStable();
     TestBed.inject(ErrorService).report('Les arguments reçus sont illisibles.', ARGUMENTS_SCOPE);
     await fixture.whenStable();
 
-    const lists = (fixture.nativeElement as HTMLElement).querySelectorAll('app-error-list');
-    expect(lists[0].textContent).toContain('Les arguments reçus sont illisibles.');
+    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Les arguments reçus sont illisibles.');
   });
 });
 

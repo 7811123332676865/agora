@@ -25,7 +25,6 @@ export class CommentThread {
   private readonly commentApi = inject(CommentApiService);
   private readonly argumentApi = inject(ArgumentApiService);
   private readonly errors = inject(ErrorService);
-  protected readonly argumentsScope = ARGUMENTS_SCOPE;
   protected readonly commentsScope = COMMENTS_SCOPE;
   commentThread = input.required<Comment['publicationId'][]>();
   debateId = input.required<string>();
