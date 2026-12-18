@@ -1,0 +1,23 @@
+[
+  {
+    "argumentId": "1-1",
+    "argumentText": "Test temporaire : le barbecue entre amis reste le repas convivial préféré, quelle que soit la viande grillée.",
+    "mergedAt": "2026-12-10T10:00:00.000Z",
+    "sharedRelevanceScore": 21,
+    "publicationIds": ["1234", "1246"]
+  },
+  {
+    "argumentId": "1-2",
+    "argumentText": "Test temporaire (niveau 2) : deux réponses au même commentaire, fusionnées sous la réponse d'un argument racine.",
+    "mergedAt": "2026-12-16T10:00:00.000Z",
+    "sharedRelevanceScore": 12,
+    "publicationIds": ["1264", "1265"]
+  },
+  {
+    "argumentId": "1-3",
+    "argumentText": "Test temporaire (invalide) : deux réponses de parents différents, doit être rejeté et signalé.",
+    "mergedAt": "2026-12-16T10:00:00.000Z",
+    "sharedRelevanceScore": 8,
+    "publicationIds": ["1268", "1269"]
+  }
+]

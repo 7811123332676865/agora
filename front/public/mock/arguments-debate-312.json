@@ -1,0 +1,52 @@
+[
+  {
+    "argumentId": "312-1",
+    "argumentText": "Un revenu universel garantirait un minimum vital à chacun et ferait disparaître la pauvreté extrême.",
+    "mergedAt": "2026-12-08T10:00:00.000Z",
+    "sharedRelevanceScore": 507,
+    "publicationIds": [
+      "31201",
+      "31202"
+    ]
+  },
+  {
+    "argumentId": "312-2",
+    "argumentText": "Le financement d'un revenu universel serait irréaliste : il coûterait des centaines de milliards et imposerait de fortes hausses d'impôts.",
+    "mergedAt": "2026-12-08T10:00:00.000Z",
+    "sharedRelevanceScore": 253,
+    "publicationIds": [
+      "31203",
+      "31204"
+    ]
+  },
+  {
+    "argumentId": "312-3",
+    "argumentText": "Remplacer les aides existantes par un montant uniforme pénaliserait les personnes handicapées, dont les besoins spécifiques ne seraient pas couverts.",
+    "mergedAt": "2026-12-08T10:00:00.000Z",
+    "sharedRelevanceScore": 440,
+    "publicationIds": [
+      "31211",
+      "31212"
+    ]
+  },
+  {
+    "argumentId": "312-4",
+    "argumentText": "Un revenu universel apporterait une reconnaissance financière au travail gratuit des aidants familiaux, des bénévoles et des parents au foyer.",
+    "mergedAt": "2026-12-08T10:00:00.000Z",
+    "sharedRelevanceScore": 333,
+    "publicationIds": [
+      "31215",
+      "31216"
+    ]
+  },
+  {
+    "argumentId": "312-5",
+    "argumentText": "Supprimer les aides actuelles allégerait l'administration et ferait économiser des frais de gestion et de contrôle.",
+    "mergedAt": "2026-12-08T10:00:00.000Z",
+    "sharedRelevanceScore": 373,
+    "publicationIds": [
+      "31221",
+      "31222"
+    ]
+  }
+]
