@@ -1,0 +1,180 @@
+{
+  "version": "1.0",
+  "effectiveDate": "2026-11-01",
+  "updatedAt": "2026-10-30",
+  "preamble": "Agora est un espace de discussion où l'on confronte des idées pour construire, ensemble, de meilleurs arguments. Ce règlement garantit à chacun un cadre de débat respectueux, loyal et exigeant. Il est consultable à tout moment et s'impose à tous.",
+  "sections": [
+    {
+      "number": "I",
+      "title": "Dispositions générales",
+      "articles": [
+        {
+          "number": 1,
+          "title": "Objet et champ d'application",
+          "paragraphs": [
+            "Le présent règlement fixe les règles applicables à l'ensemble des membres et des visiteurs d'Agora, plateforme de débat en ligne dédiée à la construction collective d'arguments.",
+            "Il s'applique à tous les forums de la plateforme. Chaque forum peut le compléter par des règles de modération qui lui sont propres, sans jamais le contredire."
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Acceptation du règlement",
+          "paragraphs": [
+            "L'inscription sur Agora vaut acceptation du présent règlement et des Conditions d'utilisation. La simple consultation de la plateforme implique le respect des règles qui s'appliquent aux visiteurs."
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Évolution du règlement",
+          "paragraphs": [
+            "Agora peut modifier le présent règlement pour l'adapter à l'évolution de la plateforme ou de la loi. Les membres sont informés de toute modification substantielle par notification, au moins quinze jours avant son entrée en vigueur.",
+            "La poursuite de l'utilisation d'Agora après cette date vaut acceptation de la nouvelle version."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "II",
+      "title": "Accès et comptes",
+      "articles": [
+        {
+          "number": 4,
+          "title": "Création du compte",
+          "paragraphs": [
+            "Un compte est nécessaire pour publier un débat ou un commentaire. Les informations fournies lors de l'inscription doivent être exactes et tenues à jour.",
+            "Le pseudo choisi ne doit ni usurper l'identité d'un tiers, ni être injurieux ou trompeur."
+          ]
+        },
+        {
+          "number": 5,
+          "title": "Un compte par personne",
+          "paragraphs": [
+            "Chaque membre ne dispose que d'un seul compte. La création de comptes multiples est interdite, notamment pour voter plusieurs fois, multiplier ses interventions ou contourner une sanction."
+          ]
+        },
+        {
+          "number": 6,
+          "title": "Sécurité du compte",
+          "paragraphs": [
+            "Le membre est responsable de la confidentialité de ses identifiants. L'activation de la double authentification est recommandée.",
+            "Tout accès non autorisé doit être signalé sans délai à l'équipe d'Agora."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "III",
+      "title": "Règles de conduite",
+      "articles": [
+        {
+          "number": 7,
+          "title": "Respect des personnes",
+          "paragraphs": [
+            "On peut être en profond désaccord sans attaquer, moquer ou dénigrer son interlocuteur. Les arguments portent sur les idées, jamais sur les personnes.",
+            "Les propos discriminatoires, les insultes, le harcèlement et les menaces sont interdits, quelle que soit la personne visée."
+          ]
+        },
+        {
+          "number": 8,
+          "title": "Qualité de l'argumentation",
+          "paragraphs": ["Chaque membre s'engage à :"],
+          "list": [
+            "étayer son avis par des raisons, des exemples ou des chiffres ;",
+            "citer des sources que les autres membres peuvent vérifier ;",
+            "ne pas diffuser sciemment de fausses informations ;",
+            "rester dans le sujet du débat en cours."
+          ]
+        },
+        {
+          "number": 9,
+          "title": "Contenus interdits",
+          "paragraphs": ["Sont interdits et retirés dès leur constatation :"],
+          "list": [
+            "les contenus manifestement illicites, y compris la provocation à la haine ou à la violence ;",
+            "les données personnelles d'un tiers publiées sans son accord ;",
+            "la publicité, le démarchage commercial et les messages répétés (spam) ;",
+            "les contenus sexuellement explicites ou violents sans rapport avec le débat."
+          ]
+        },
+        {
+          "number": 10,
+          "title": "Votes et fusion des commentaires",
+          "paragraphs": [
+            "Les votes expriment la pertinence d'un commentaire. Ils ne doivent être ni achetés, ni échangés, ni organisés de manière coordonnée.",
+            "Lorsque plusieurs commentaires expriment une même idée, ils peuvent être fusionnés dans un argument. La fusion ne modifie pas la paternité des commentaires."
+          ]
+        },
+        {
+          "number": 11,
+          "title": "Débats et forums",
+          "paragraphs": [
+            "Un débat est publié dans le forum le plus approprié à son sujet. Il doit poser une question claire et ne pas dupliquer un débat existant.",
+            "Les modérateurs peuvent déplacer, regrouper ou clore un débat lorsque le présent règlement l'exige."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "IV",
+      "title": "Modération et sanctions",
+      "articles": [
+        {
+          "number": 12,
+          "title": "Rôle des modérateurs",
+          "paragraphs": [
+            "Les modérateurs veillent au respect du présent règlement et des règles propres à leur forum. Ils agissent de manière impartiale, sans tenir compte de la position défendue dans un débat."
+          ]
+        },
+        {
+          "number": 13,
+          "title": "Signalement",
+          "paragraphs": [
+            "Tout membre peut signaler un contenu qui lui paraît contraire au règlement, à l'aide du bouton prévu à cet effet. Les signalements sont examinés par les modérateurs.",
+            "Un signalement abusif peut lui-même être sanctionné."
+          ]
+        },
+        {
+          "number": 14,
+          "title": "Sanctions",
+          "paragraphs": [
+            "Selon la gravité et la répétition des manquements, les sanctions suivantes peuvent être prononcées, de façon graduée :"
+          ],
+          "list": [
+            "l'avertissement ;",
+            "la suppression du contenu concerné ;",
+            "la suspension temporaire du compte ;",
+            "le bannissement définitif."
+          ],
+          "closing": "Les manquements les plus graves peuvent entraîner une sanction immédiate et être transmis aux autorités compétentes."
+        },
+        {
+          "number": 15,
+          "title": "Contestation d'une sanction",
+          "paragraphs": [
+            "Le membre sanctionné est informé du motif de la sanction. Il dispose de trente jours pour la contester auprès de l'équipe d'Agora, qui réexamine la décision et lui répond dans un délai raisonnable."
+          ]
+        }
+      ]
+    },
+    {
+      "number": "V",
+      "title": "Dispositions finales",
+      "articles": [
+        {
+          "number": 16,
+          "title": "Données personnelles",
+          "paragraphs": [
+            "Le traitement des données personnelles est décrit dans la politique de confidentialité d'Agora. Chaque membre peut accéder à ses données, les rectifier, les exporter ou supprimer son compte depuis les paramètres de son profil."
+          ]
+        },
+        {
+          "number": 17,
+          "title": "Contact",
+          "paragraphs": [
+            "Pour toute question relative au présent règlement, vous pouvez écrire à contact@agora.example."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+<app-error-list [scope]="rulesScope" [closable]="false" />
+
+@if (rules(); as r) {
+  <article class="sheet" aria-labelledby="rules-title">
+    <div class="emblem">
+      <img src="logo-sagesse-chouette-x2_75-details-bruns.svg" alt="" />
+    </div>
+
+    <header class="heading">
+      <p class="kicker">Plateforme Agora</p>
+      <h1 id="rules-title">Règlement de la plateforme</h1>
+      <div class="ornament" aria-hidden="true"><span></span></div>
+      <p class="subtitle">Applicable à l’ensemble des forums et des membres</p>
+    </header>
+
+    <dl class="infos">
+      <div><dt>Version</dt><dd>{{ r.version }}</dd></div>
+      <div><dt>En vigueur depuis le</dt><dd>{{ longDate(r.effectiveDate) }}</dd></div>
+      <div><dt>Dernière mise à jour</dt><dd>{{ longDate(r.updatedAt) }}</dd></div>
+    </dl>
+
+    <section>
+      <h2 class="small-title">Préambule</h2>
+      <p class="preamble">{{ r.preamble }}</p>
+    </section>
+
+    <nav class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="small-title">Sommaire</h2>
+      <ol>
+        @for (section of r.sections; track section.number) {
+          <li>
+            <a [routerLink]="[]" [fragment]="'titre-' + section.number"
+               (click)="scrollTo('titre-' + section.number)">
+              <span class="summary-number">Titre {{ section.number }}</span>
+              {{ section.title }}
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    @for (section of r.sections; track section.number) {
+      <section [attr.aria-labelledby]="'titre-' + section.number">
+        <h2 class="section-title" [id]="'titre-' + section.number">
+          <span>Titre {{ section.number }}</span>
+          {{ section.title }}
+        </h2>
+
+        @for (article of section.articles; track article.number) {
+          <!-- Le premier article de chaque titre est ouvert, comme sur la maquette -->
+          <details [open]="$first">
+            <summary>
+              <span class="article-number">Article {{ article.number }}</span>
+              <span class="article-title">{{ article.title }}</span>
+            </summary>
+
+            <div class="article-body">
+              @for (paragraph of article.paragraphs; track $index) {
+                <p>{{ paragraph }}</p>
+              }
+              @if (article.list; as items) {
+                <ol>
+                  @for (item of items; track $index) {
+                    <li>{{ item }}</li>
+                  }
+                </ol>
+              }
+              @if (article.closing) {
+                <p>{{ article.closing }}</p>
+              }
+            </div>
+          </details>
+        }
+      </section>
+    }
+
+    <footer class="signature">
+      <p>
+        Le présent règlement est établi pour la plateforme Agora. Il entre en vigueur le
+        {{ longDate(r.effectiveDate) }}.
+      </p>
+      <p class="signed">
+        Fait le {{ longDate(r.updatedAt) }}
+        <strong>L’équipe d’Agora</strong>
+      </p>
+    </footer>
+  </article>
+}

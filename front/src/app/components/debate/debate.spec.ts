@@ -1,19 +1,26 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Debate } from './debate';
+import { provideRouter } from '@angular/router';
+import { DebateCard } from './debate';
 
-describe('Debate', () => {
-  let component: Debate;
-  let fixture: ComponentFixture<Debate>;
+describe('DebateCard', () => {
+  let component: DebateCard;
+  let fixture: ComponentFixture<DebateCard>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Debate]
+      imports: [DebateCard],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     })
       .compileComponents();
 
-    fixture = TestBed.createComponent(Debate);
+    fixture = TestBed.createComponent(DebateCard);
+    // Inputs obligatoires : à fournir avant le premier affichage
+    fixture.componentRef.setInput('debateId', '1');
+    fixture.componentRef.setInput('forumId', '1');
     component = fixture.componentInstance;
-    await fixture.whenStable();
+    fixture.detectChanges();
   });
 
   it('should create', () => {

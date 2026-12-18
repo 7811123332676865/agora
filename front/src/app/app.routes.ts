@@ -5,6 +5,8 @@ import { DebateDetails } from './components/pages/debate-details/debate-details'
 import { ForumView } from './components/forum-view/forum-view';
 import { HomeView } from './components/home-view/home-view';
 import { SearchView } from './components/search-view/search-view';
+import { ContentPage } from './components/content-page/content-page';
+import { PlatformRulesPage } from './components/platform-rules/platform-rules';
 
 export const routes: Routes = [
   // Pages d'authentification : plein écran, sans header ni side-navbar
@@ -32,6 +34,29 @@ export const routes: Routes = [
     children: [
       { path: '',component: HomeView, pathMatch: 'full', title: 'Accueil – Agora' },
       { path: 'search', component: SearchView, title: 'Recherche – Agora' },
+      {
+        path: 'legal-notice',
+        component: ContentPage,
+        data: { file: 'mentions-legales' },
+        title: 'Mentions légales – Agora',
+      },
+      {
+        path: 'terms',
+        component: ContentPage,
+        data: { file: 'conditions-utilisation' },
+        title: 'Conditions d’utilisation – Agora',
+      },
+      {
+        path: 'accessibility',
+        component: ContentPage,
+        data: { file: 'accessibilite' },
+        title: 'Accessibilité – Agora',
+      },
+      {
+        path: 'platform-rules',
+        component: PlatformRulesPage,
+        title: 'Règlement de la plateforme – Agora',
+      },
       { path: 'forum/create', component: CreateForum },
       { path: 'forum/:forumId', component: ForumView },
       { path: 'forum/:forumId/:debateId', component: DebateDetails },
