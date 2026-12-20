@@ -1,0 +1,51 @@
+{
+  "title": "Mentions légales",
+  "updatedAt": "2026-10-30",
+  "sections": [
+    {
+      "title": "Éditeur du site",
+      "paragraphs": [
+        "Agora est édité par [Nom de la structure], [forme juridique] au capital de [montant] €, immatriculée sous le numéro [SIREN/SIRET].",
+        "Siège social : [adresse postale]",
+        "Courriel : contact@agora.example"
+      ]
+    },
+    {
+      "title": "Directeur de la publication",
+      "paragraphs": [
+        "[Prénom Nom], en qualité de [fonction]."
+      ]
+    },
+    {
+      "title": "Hébergeur",
+      "paragraphs": [
+        "[Nom de l'hébergeur], [adresse], [pays].",
+        "Téléphone : [numéro]"
+      ]
+    },
+    {
+      "title": "Propriété intellectuelle",
+      "paragraphs": [
+        "La marque, le logo et la charte graphique d'Agora sont la propriété de l'éditeur. Les contenus publiés par les membres restent leur propriété ; ils accordent à Agora le droit de les afficher sur la plateforme."
+      ]
+    },
+    {
+      "title": "Données personnelles",
+      "paragraphs": [
+        "Le traitement des données personnelles est décrit dans la politique de confidentialité. Vous pouvez exercer vos droits d'accès, de rectification et de suppression depuis les paramètres de votre profil ou en écrivant à l'adresse ci-dessus."
+      ]
+    },
+    {
+      "title": "Cookies",
+      "paragraphs": [
+        "Agora utilise uniquement les cookies nécessaires à son fonctionnement (session, préférence de thème)."
+      ]
+    },
+    {
+      "title": "Signalement d'un contenu illicite",
+      "paragraphs": [
+        "Tout contenu manifestement illicite peut être signalé à l'aide du bouton de signalement présent sur chaque publication, ou à l'adresse de contact."
+      ]
+    }
+  ]
+}

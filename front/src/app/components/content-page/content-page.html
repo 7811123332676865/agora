@@ -1,2 +1,28 @@
 <app-error-list [scope]="contentScope" [closable]="false" />
-<markdown class="content-markdown" [src]="src()" (error)="onLoadError($event)"></markdown>
+
+@if (page(); as p) {
+  <article>
+    <h1>{{ p.title }}</h1>
+    <p class="updated">Dernière mise à jour : {{ longDate(p.updatedAt) }}</p>
+
+    @for (section of p.sections; track $index) {
+      @if (section.level === 3) {
+        <h3>{{ section.title }}</h3>
+      } @else {
+        <h2>{{ section.title }}</h2>
+      }
+
+      @for (paragraph of section.paragraphs ?? []; track $index) {
+        <p>{{ paragraph }}</p>
+      }
+
+      @if (section.list; as items) {
+        <ul>
+          @for (item of items; track $index) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+    }
+  </article>
+}
